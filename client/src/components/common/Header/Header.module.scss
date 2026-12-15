@@ -8,7 +8,10 @@
     color: var(--text-1);
     font-size: 13px;
     font-weight: 600;
+    height: 28px;
+    line-height: 28px;
     overflow: hidden;
+    padding: 0 4px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -16,24 +19,17 @@
   .breadcrumbs {
     align-items: center;
     display: flex;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
   }
 
-  .editButton:global(.ui.button) {
-    background: transparent;
-    border: none;
+  .editButton {
     color: var(--text-3);
     height: 24px;
-    line-height: 24px;
-    margin: 0 2px;
-    min-height: 24px;
-    padding: 0;
     width: 24px;
 
-    &:hover {
-      background: var(--bg-hover);
-      color: var(--text-1);
+    :global(.icon) {
+      font-size: 11px;
     }
   }
 
@@ -45,12 +41,31 @@
     color: var(--text-2);
     cursor: pointer;
     display: inline-flex;
+    flex: 0 0 auto;
     font-size: 13px;
     height: 28px;
     justify-content: center;
+    line-height: 1;
     padding: 0;
     position: relative;
+    transition: background 0.12s ease, color 0.12s ease;
     width: 28px;
+
+    :global(.icon) {
+      align-items: center;
+      display: inline-flex;
+      font-size: 13px;
+      height: 14px;
+      justify-content: center;
+      line-height: 1;
+      margin: 0;
+      width: 14px;
+    }
+  }
+
+  .itemActive {
+    background: var(--bg-surface-2);
+    color: var(--text-1);
   }
 
   .itemHoverable:hover {
@@ -58,8 +73,8 @@
     color: var(--text-1);
   }
 
-  .itemIconEnabled {
-    color: var(--accent);
+  .itemIconMuted {
+    color: var(--text-3);
   }
 
   .left {
@@ -84,25 +99,37 @@
     border-radius: var(--radius-pill);
     color: #fff;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
+    height: 14px;
     line-height: 14px;
     min-width: 14px;
     padding: 0 4px;
     position: absolute;
-    right: 0;
+    right: 1px;
     text-align: center;
     top: 1px;
+  }
+
+  .projectGroup {
+    align-items: center;
+    display: inline-flex;
+    gap: 2px;
+    min-width: 0;
   }
 
   .projectName {
     border-radius: var(--radius-sm);
     color: var(--text-2);
+    display: block;
     font-size: 13px;
     font-weight: 500;
+    height: 28px;
+    line-height: 28px;
     max-width: 220px;
     overflow: hidden;
-    padding: 4px 6px;
+    padding: 0 6px;
     text-overflow: ellipsis;
+    transition: background 0.12s ease, color 0.12s ease;
     white-space: nowrap;
 
     &:hover {
@@ -114,22 +141,38 @@
     align-items: center;
     display: flex;
     flex: 0 0 auto;
-    gap: 2px;
+    gap: 4px;
   }
 
   .searchIcon {
+    align-items: center;
     color: var(--text-3);
-    margin-right: 6px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 12px;
+    height: 14px;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    width: 14px;
   }
 
   .searchShortcut {
-    background: var(--bg-surface-2);
+    align-items: center;
+    background: var(--bg-surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-xs);
     color: var(--text-3);
+    display: inline-flex;
+    flex: 0 0 auto;
     font-family: var(--font-sans);
     font-size: 11px;
-    padding: 1px 5px;
+    font-weight: 500;
+    height: 18px;
+    justify-content: center;
+    line-height: 1;
+    padding: 0 5px;
+    white-space: nowrap;
   }
 
   .searchSlot {
@@ -139,15 +182,17 @@
     border-radius: var(--radius-sm);
     color: var(--text-3);
     display: flex;
-    flex: 0 1 280px;
+    flex: 0 1 260px;
     font-size: 12.5px;
+    gap: 6px;
     height: 28px;
-    margin: 0 16px;
-    padding: 0 8px;
+    margin: 0 12px;
+    padding: 0 5px 0 8px;
   }
 
   .searchText {
     flex: 1 1 auto;
+    line-height: 16px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -156,7 +201,9 @@
   .separator {
     color: var(--text-3);
     font-size: 13px;
-    margin: 0 2px;
+    height: 28px;
+    line-height: 28px;
+    padding: 0 4px;
   }
 
   .title {
@@ -165,13 +212,14 @@
 
   .userButton {
     gap: 6px;
-    padding: 0 4px;
+    padding: 0 4px 0 8px;
     width: auto;
   }
 
   .userName {
     font-size: 13px;
-    margin-right: 8px;
+    font-weight: 500;
+    line-height: 1;
     white-space: nowrap;
 
     @media only screen and (width < 768px) {

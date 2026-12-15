@@ -8,7 +8,7 @@ import classNames from 'classnames';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Icon } from 'semantic-ui-react';
+import { Icon } from 'semantic-ui-react';
 import { Tooltip } from '../../../lib/custom-ui';
 import { usePopup } from '../../../lib/popup';
 
@@ -16,6 +16,7 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import Paths from '../../../constants/Paths';
 import { BoardMembershipRoles, BoardViews, UserRoles } from '../../../constants/Enums';
+import Config from '../../../constants/Config';
 import UserAvatar from '../../users/UserAvatar';
 import UserActionsStep from '../../users/UserActionsStep';
 import NotificationsStep from '../../notifications/NotificationsStep';
@@ -85,6 +86,8 @@ const Header = React.memo(() => {
   const NotificationsPopup = usePopup(NotificationsStep, POPUP_PROPS);
   const UserActionsPopup = usePopup(UserActionsStep, POPUP_PROPS);
 
+  const shortcutLabel = Config.IS_MAC ? '⌘K' : 'Ctrl K';
+
   return (
     <header className={styles.wrapper}>
       <div className={styles.left}>
@@ -99,20 +102,27 @@ const Header = React.memo(() => {
                 <Icon fitted name="arrow left" />
               </Link>
             </Tooltip>
-            <Link
-              to={Paths.PROJECTS.replace(':id', project.id)}
-              className={classNames(styles.projectName, styles.itemHoverable)}
-              title={project.name}
-            >
-              {project.name}
-            </Link>
-            {canEditProject && (
-              <Tooltip content={t('common.openProjectSettings')}>
-                <Button className={styles.editButton} onClick={handleProjectSettingsClick}>
-                  <Icon fitted name="pencil" size="small" />
-                </Button>
-              </Tooltip>
-            )}
+            <div className={styles.projectGroup}>
+              <Link
+                to={Paths.PROJECTS.replace(':id', project.id)}
+                className={classNames(styles.projectName, styles.itemHoverable)}
+                title={project.name}
+              >
+                {project.name}
+              </Link>
+              {canEditProject && (
+                <Tooltip content={t('common.openProjectSettings')}>
+                  <button
+                    type="button"
+                    aria-label={t('common.openProjectSettings')}
+                    className={classNames(styles.item, styles.itemHoverable, styles.editButton)}
+                    onClick={handleProjectSettingsClick}
+                  >
+                    <Icon fitted name="pencil" />
+                  </button>
+                </Tooltip>
+              )}
+            </div>
             {board && (
               <>
                 <span className={styles.separator}>/</span>
@@ -125,9 +135,9 @@ const Header = React.memo(() => {
         )}
       </div>
       <div className={styles.searchSlot}>
-        <Icon name="search" className={styles.searchIcon} />
+        <Icon fitted name="search" className={styles.searchIcon} />
         <span className={styles.searchText}>{t('common.searchPlaceholder')}</span>
-        <kbd className={styles.searchShortcut}>⌘K</kbd>
+        <kbd className={styles.searchShortcut}>{shortcutLabel}</kbd>
       </div>
       <div className={styles.right}>
         {withEditModeToggler && (
@@ -136,13 +146,17 @@ const Header = React.memo(() => {
           >
             <button
               type="button"
-              className={classNames(styles.item, styles.itemHoverable)}
+              className={classNames(
+                styles.item,
+                styles.itemHoverable,
+                isEditModeEnabled && styles.itemActive,
+              )}
               onClick={handleToggleEditModeClick}
             >
               <Icon
                 fitted
                 name={isEditModeEnabled ? 'unlock' : 'lock'}
-                className={classNames(isEditModeEnabled && styles.itemIconEnabled)}
+                className={classNames(!isEditModeEnabled && styles.itemIconMuted)}
               />
             </button>
           </Tooltip>
