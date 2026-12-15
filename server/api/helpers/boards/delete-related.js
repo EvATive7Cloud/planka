@@ -29,6 +29,8 @@ module.exports = {
       boardId: boardIdOrIds,
     });
 
+    await sails.helpers.labelGroups.deleteRelated(await LabelGroup.qm.getByBoardIds(boardIdOrIds));
+
     const lists = await List.qm.delete({
       boardId: boardIdOrIds,
     });

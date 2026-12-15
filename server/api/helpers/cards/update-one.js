@@ -243,7 +243,7 @@ module.exports = {
       }
 
       if (values.board) {
-        const labels = await Label.qm.getByBoardId(card.boardId);
+        const labels = await Label.qm.getByBoardIdOrProjectId(card.boardId, project.id);
         const labelByName = _.keyBy(labels, 'name');
 
         const labelIds = await Promise.all(
@@ -256,7 +256,14 @@ module.exports = {
               project,
               webhooks,
               values: {
-                ..._.omit(label, ['id', 'boardId', 'createdAt', 'updatedAt']),
+                ..._.omit(label, [
+                  'id',
+                  'boardId',
+                  'projectId',
+                  'groupId',
+                  'createdAt',
+                  'updatedAt',
+                ]),
                 board,
               },
               actorUser: inputs.actorUser,

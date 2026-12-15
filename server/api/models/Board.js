@@ -192,5 +192,9 @@ module.exports = {
       collection: 'Label',
       via: 'boardId',
     },
+    labelGroups: {
+      collection: 'LabelGroup',
+      via: 'boardId',
+    },
   },
 };

@@ -155,7 +155,7 @@ module.exports = {
     if (list) {
       if (values.board) {
         if (prevLabels.length > 0) {
-          const labels = await Label.qm.getByBoardId(list.boardId);
+          const labels = await Label.qm.getByBoardIdOrProjectId(list.boardId, project.id);
           const labelByName = _.keyBy(labels, 'name');
 
           const cardLabelsValues = (
@@ -168,7 +168,14 @@ module.exports = {
                   ({ id: labelId } = await sails.helpers.labels.createOne.with({
                     project,
                     values: {
-                      ..._.omit(label, ['id', 'boardId', 'createdAt', 'updatedAt']),
+                      ..._.omit(label, [
+                        'id',
+                        'boardId',
+                        'projectId',
+                        'groupId',
+                        'createdAt',
+                        'updatedAt',
+                      ]),
                       board,
                     },
                     actorUser: inputs.actorUser,

@@ -23,11 +23,20 @@ const getByCardIds = (cardIds) =>
     cardId: cardIds,
   });
 
+const getOneById = (id) => CardLabel.findOne(id);
+
+const getByLabelId = (labelId) =>
+  defaultFind({
+    labelId,
+  });
+
 const getOneByCardIdAndLabelId = (cardId, labelId) =>
   CardLabel.findOne({
     cardId,
     labelId,
   });
+
+const updateOne = (criteria, values) => CardLabel.updateOne(criteria).set({ ...values });
 
 // eslint-disable-next-line no-underscore-dangle
 const delete_ = (criteria) => CardLabel.destroy(criteria).fetch();
@@ -40,7 +49,10 @@ module.exports = {
   getByIds,
   getByCardId,
   getByCardIds,
+  getOneById,
+  getByLabelId,
   getOneByCardIdAndLabelId,
+  updateOne,
   deleteOne,
   delete: delete_,
 };

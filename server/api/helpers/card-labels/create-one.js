@@ -95,6 +95,61 @@ module.exports = {
       list: inputs.list,
     });
 
-    return cardLabel;
+    // Labels of an exclusive group are mutually exclusive on a card: adding one
+    // removes the others from the same group, logging and broadcasting each
+    // removal like an explicit unassign would.
+    const removedCardLabels = [];
+
+    if (values.label.groupId) {
+      const labelGroup = await LabelGroup.qm.getOneById(values.label.groupId);
+
+      if (labelGroup && labelGroup.isExclusive) {
+        const cardLabels = await CardLabel.qm.getByCardId(values.card.id);
+        const otherCardLabels = cardLabels.filter(
+          (existingCardLabel) =>
+            existingCardLabel.id !== cardLabel.id && existingCardLabel.labelId !== values.label.id,
+        );
+        const otherLabelIds = sails.helpers.utils.mapRecords(
+          otherCardLabels,
+          'labelId',
+          true,
+          true,
+        );
+
+        if (otherLabelIds.length > 0) {
+          const otherLabels = await Label.qm.getByIds(otherLabelIds);
+          const otherLabelById = _.keyBy(otherLabels, 'id');
+
+          const conflictingCardLabels = otherCardLabels.filter(
+            (existingCardLabel) =>
+              otherLabelById[existingCardLabel.labelId] &&
+              otherLabelById[existingCardLabel.labelId].groupId === values.label.groupId,
+          );
+
+          // eslint-disable-next-line no-restricted-syntax
+          for (const conflictingCardLabel of conflictingCardLabels) {
+            // eslint-disable-next-line no-await-in-loop
+            const removedCardLabel = await sails.helpers.cardLabels.deleteOne.with({
+              project: inputs.project,
+              board: inputs.board,
+              list: inputs.list,
+              card: values.card,
+              record: conflictingCardLabel,
+              actorUser: inputs.actorUser,
+              request: inputs.request,
+            });
+
+            if (removedCardLabel) {
+              removedCardLabels.push(removedCardLabel);
+            }
+          }
+        }
+      }
+    }
+
+    return {
+      cardLabel,
+      removedCardLabels,
+    };
   },
 };

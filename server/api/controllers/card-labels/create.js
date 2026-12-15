@@ -121,15 +121,24 @@ module.exports = {
       throw Errors.NOT_ENOUGH_RIGHTS;
     }
 
-    const label = await Label.qm.getOneById(inputs.labelId, {
+    let label = await Label.qm.getOneById(inputs.labelId, {
       boardId: board.id,
     });
+
+    if (!label) {
+      // A project-level label is available on every board of its project
+      const projectLabel = await Label.qm.getOneById(inputs.labelId);
+
+      if (projectLabel && !projectLabel.boardId && projectLabel.projectId === project.id) {
+        label = projectLabel;
+      }
+    }
 
     if (!label) {
       throw Errors.LABEL_NOT_FOUND;
     }
 
-    const cardLabel = await sails.helpers.cardLabels.createOne
+    const { cardLabel, removedCardLabels } = await sails.helpers.cardLabels.createOne
       .with({
         project,
         board,
@@ -145,6 +154,9 @@ module.exports = {
 
     return {
       item: cardLabel,
+      included: {
+        removedCardLabels,
+      },
     };
   },
 };

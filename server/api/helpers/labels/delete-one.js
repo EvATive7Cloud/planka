@@ -15,7 +15,6 @@ module.exports = {
     },
     board: {
       type: 'ref',
-      required: true,
     },
     actorUser: {
       type: 'ref',
@@ -32,14 +31,25 @@ module.exports = {
     const label = await Label.qm.deleteOne(inputs.record.id);
 
     if (label) {
-      sails.sockets.broadcast(
-        `board:${label.boardId}`,
-        'labelDelete',
-        {
-          item: label,
-        },
-        inputs.request,
-      );
+      const broadcastData = {
+        item: label,
+      };
+
+      if (label.boardId) {
+        sails.sockets.broadcast(
+          `board:${label.boardId}`,
+          'labelDelete',
+          broadcastData,
+          inputs.request,
+        );
+      } else {
+        await sails.helpers.utils.broadcastToProject.with({
+          project: inputs.project,
+          event: 'labelDelete',
+          data: broadcastData,
+          request: inputs.request,
+        });
+      }
 
       const webhooks = await Webhook.qm.getAll();
 
@@ -50,7 +60,7 @@ module.exports = {
           item: label,
           included: {
             projects: [inputs.project],
-            boards: [inputs.board],
+            ...(inputs.board ? { boards: [inputs.board] } : {}),
           },
         }),
         user: inputs.actorUser,

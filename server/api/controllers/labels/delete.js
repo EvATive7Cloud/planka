@@ -8,7 +8,7 @@
  * /labels/{id}:
  *   delete:
  *     summary: Delete label
- *     description: Deletes a label. Requires board editor permissions.
+ *     description: Deletes a label. Requires board editor permissions for board labels and project manager permissions for project-level labels.
  *     tags:
  *       - Labels
  *     operationId: deleteLabel
@@ -80,17 +80,28 @@ module.exports = {
     let { label } = pathToProject;
     const { board, project } = pathToProject;
 
-    const boardMembership = await BoardMembership.qm.getOneByBoardIdAndUserId(
-      board.id,
-      currentUser.id,
-    );
+    if (board) {
+      const boardMembership = await BoardMembership.qm.getOneByBoardIdAndUserId(
+        board.id,
+        currentUser.id,
+      );
 
-    if (!boardMembership) {
-      throw Errors.LABEL_NOT_FOUND; // Forbidden
-    }
+      if (!boardMembership) {
+        throw Errors.LABEL_NOT_FOUND; // Forbidden
+      }
 
-    if (boardMembership.role !== BoardMembership.Roles.EDITOR) {
-      throw Errors.NOT_ENOUGH_RIGHTS;
+      if (boardMembership.role !== BoardMembership.Roles.EDITOR) {
+        throw Errors.NOT_ENOUGH_RIGHTS;
+      }
+    } else {
+      const isProjectManager = await sails.helpers.users.isProjectManager(
+        currentUser.id,
+        project.id,
+      );
+
+      if (!isProjectManager) {
+        throw Errors.LABEL_NOT_FOUND; // Forbidden
+      }
     }
 
     label = await sails.helpers.labels.deleteOne.with({

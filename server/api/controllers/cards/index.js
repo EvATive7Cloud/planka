@@ -245,7 +245,7 @@ module.exports = {
     let filterLabelIds;
     let filterExcludedLabelIds;
     if (inputs.labelIds) {
-      const labels = await Label.qm.getByBoardId(list.boardId);
+      const labels = await Label.qm.getByBoardIdOrProjectId(list.boardId, project.id);
       const availableLabelIdsSet = new Set(sails.helpers.utils.mapRecords(labels));
 
       filterLabelIds = _.uniq(inputs.labelIds.split(','));
@@ -258,7 +258,7 @@ module.exports = {
         );
       }
     } else if (inputs.excludedLabelIds) {
-      const labels = await Label.qm.getByBoardId(list.boardId);
+      const labels = await Label.qm.getByBoardIdOrProjectId(list.boardId, project.id);
       const availableLabelIdsSet = new Set(sails.helpers.utils.mapRecords(labels));
 
       filterExcludedLabelIds = _.uniq(inputs.excludedLabelIds.split(','));

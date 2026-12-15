@@ -47,6 +47,14 @@ module.exports = {
 
     await sails.helpers.boards.deleteRelated(boards);
 
+    await Label.qm.delete({
+      projectId: projectIdOrIds,
+    });
+
+    await sails.helpers.labelGroups.deleteRelated(
+      await LabelGroup.qm.getByProjectIds(projectIdOrIds),
+    );
+
     return { projectManagers };
   },
 };

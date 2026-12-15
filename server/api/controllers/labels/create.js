@@ -77,6 +77,9 @@ const Errors = {
   BOARD_NOT_FOUND: {
     boardNotFound: 'Board not found',
   },
+  LABEL_GROUP_NOT_FOUND: {
+    labelGroupNotFound: 'Label group not found',
+  },
 };
 
 module.exports = {
@@ -101,6 +104,10 @@ module.exports = {
       isIn: Label.COLORS,
       required: true,
     },
+    groupId: {
+      ...idInput,
+      allowNull: true,
+    },
   },
 
   exits: {
@@ -108,6 +115,9 @@ module.exports = {
       responseType: 'forbidden',
     },
     boardNotFound: {
+      responseType: 'notFound',
+    },
+    labelGroupNotFound: {
       responseType: 'notFound',
     },
   },
@@ -132,7 +142,18 @@ module.exports = {
       throw Errors.NOT_ENOUGH_RIGHTS;
     }
 
-    const values = _.pick(inputs, ['position', 'name', 'color']);
+    if (inputs.groupId) {
+      const labelGroup = await LabelGroup.qm.getOneById(inputs.groupId);
+
+      const isAvailableGroup =
+        labelGroup && (labelGroup.projectId === project.id || labelGroup.boardId === board.id);
+
+      if (!isAvailableGroup) {
+        throw Errors.LABEL_GROUP_NOT_FOUND;
+      }
+    }
+
+    const values = _.pick(inputs, ['position', 'name', 'color', 'groupId']);
 
     const label = await sails.helpers.labels.createOne.with({
       project,

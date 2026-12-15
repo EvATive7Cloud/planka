@@ -182,5 +182,13 @@ module.exports = {
       collection: 'Board',
       via: 'projectId',
     },
+    labels: {
+      collection: 'Label',
+      via: 'projectId',
+    },
+    labelGroups: {
+      collection: 'LabelGroup',
+      via: 'projectId',
+    },
   },
 };

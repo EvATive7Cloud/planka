@@ -3,6 +3,8 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+const { POSITION_GAP } = require('../../../constants');
+
 module.exports = {
   inputs: {
     values: {
@@ -28,12 +30,25 @@ module.exports = {
   async fn(inputs) {
     const { values } = inputs;
 
-    const labels = await Label.qm.getByBoardId(values.board.id);
+    const board = values.board || null;
+    const project = values.project || null;
 
-    const { position, repositions } = sails.helpers.utils.insertToPositionables(
-      values.position,
-      labels,
-    );
+    const labels = board
+      ? await Label.qm.getByBoardId(board.id)
+      : await Label.qm.getByProjectId(project.id);
+
+    let position;
+    let repositions = [];
+
+    if (_.isUndefined(values.position)) {
+      const lastLabel = labels[labels.length - 1];
+      position = lastLabel ? lastLabel.position + POSITION_GAP : POSITION_GAP;
+    } else {
+      ({ position, repositions } = sails.helpers.utils.insertToPositionables(
+        values.position,
+        labels,
+      ));
+    }
 
     // eslint-disable-next-line no-restricted-syntax
     for (const reposition of repositions) {
@@ -41,37 +56,63 @@ module.exports = {
       await Label.qm.updateOne(
         {
           id: reposition.record.id,
-          boardId: reposition.record.boardId,
+          ...(board ? { boardId: board.id } : { projectId: project.id }),
         },
         {
           position: reposition.position,
         },
       );
 
-      sails.sockets.broadcast(`board:${values.board.id}`, 'labelUpdate', {
-        item: {
-          id: reposition.record.id,
-          position: reposition.position,
-        },
-      });
+      if (board) {
+        sails.sockets.broadcast(`board:${board.id}`, 'labelUpdate', {
+          item: {
+            id: reposition.record.id,
+            position: reposition.position,
+          },
+        });
+      } else {
+        // eslint-disable-next-line no-await-in-loop
+        await sails.helpers.utils.broadcastToProject.with({
+          project,
+          event: 'labelUpdate',
+          data: {
+            item: {
+              id: reposition.record.id,
+              position: reposition.position,
+            },
+          },
+        });
+      }
 
       // TODO: send webhooks
     }
 
     const label = await Label.qm.createOne({
-      ...values,
+      ..._.omit(values, ['board', 'project']),
       position,
-      boardId: values.board.id,
+      boardId: board ? board.id : null,
+      projectId: project ? project.id : null,
     });
 
-    sails.sockets.broadcast(
-      `board:${label.boardId}`,
-      'labelCreate',
-      {
-        item: label,
-      },
-      inputs.request,
-    );
+    const broadcastData = {
+      item: label,
+    };
+
+    if (board) {
+      sails.sockets.broadcast(
+        `board:${label.boardId}`,
+        'labelCreate',
+        broadcastData,
+        inputs.request,
+      );
+    } else {
+      await sails.helpers.utils.broadcastToProject.with({
+        project,
+        event: 'labelCreate',
+        data: broadcastData,
+        request: inputs.request,
+      });
+    }
 
     const { webhooks = await Webhook.qm.getAll() } = inputs;
 
@@ -82,7 +123,7 @@ module.exports = {
         item: label,
         included: {
           projects: [inputs.project],
-          boards: [values.board],
+          ...(board ? { boards: [board] } : {}),
         },
       }),
       user: inputs.actorUser,
