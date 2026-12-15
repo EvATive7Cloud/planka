@@ -1,0 +1,37 @@
+import en from '../en-US/recurrence';
+
+export default {
+  common: {
+    ...en.common,
+    recurrence_title: '重复',
+    recurrenceTemplate: '重复模板',
+    recurrenceFrequency: '频率',
+    recurrenceDaily: '每天',
+    recurrenceWeekly: '每周',
+    recurrenceMonthly: '每月',
+    recurrenceYearly: '每年',
+    recurrenceInterval: '间隔',
+    recurrenceWeekdays: '星期',
+    recurrenceDayOfMonth: '每月日期',
+    recurrenceLastDay: '最后一天',
+    recurrenceMonth: '月份',
+    recurrenceTime: '时间',
+    recurrenceTimezone: '时区',
+    recurrenceTargetList: '目标列表',
+    recurrenceLeadDays: '提前生成（天）',
+    recurrenceEnabled: '启用',
+    recurrenceNextRuns: '接下来 3 次',
+    recurrenceNoPreview: '没有即将发生的时间',
+    recurrencePreviewLoading: '正在加载预览…',
+    recurrenceLoading: '正在加载重复规则…',
+    recurrenceLoadError: '加载重复规则失败',
+    recurrenceSaveError: '保存重复规则失败',
+  },
+  action: {
+    ...en.action,
+    setRecurrence_title: '设置重复',
+    pauseRecurrence_title: '暂停重复',
+    resumeRecurrence_title: '恢复重复',
+    deleteRecurrence_title: '删除重复规则',
+  },
+};

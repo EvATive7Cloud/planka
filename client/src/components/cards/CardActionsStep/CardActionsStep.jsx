@@ -19,6 +19,7 @@ import SelectCardTypeStep from '../SelectCardTypeStep';
 import EditDueDateStep from '../EditDueDateStep';
 import EditStopwatchStep from '../EditStopwatchStep';
 import MoveCardStep from '../MoveCardStep';
+import RecurrenceStep from '../RecurrenceStep';
 import ConfirmationStep from '../../common/ConfirmationStep';
 import BoardMembershipsStep from '../../board-memberships/BoardMembershipsStep';
 import LabelsStep from '../../labels/LabelsStep';
@@ -32,6 +33,7 @@ const StepTypes = {
   EDIT_DUE_DATE: 'EDIT_DUE_DATE',
   EDIT_STOPWATCH: 'EDIT_STOPWATCH',
   MOVE: 'MOVE',
+  RECURRENCE: 'RECURRENCE',
   ARCHIVE: 'ARCHIVE',
   DELETE: 'DELETE',
 };
@@ -60,6 +62,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     canEditName,
     canEditDueDate,
     canEditStopwatch,
+    canSetRecurrence,
     canCopy,
     canCut,
     canDuplicate,
@@ -81,6 +84,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
         canEditName: false,
         canEditDueDate: false,
         canEditStopwatch: false,
+        canSetRecurrence: isEditor,
         canCopy: isManager || isEditor,
         canCut: isEditor,
         canDuplicate: false,
@@ -98,6 +102,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
       canEditName: isEditor,
       canEditDueDate: isEditor,
       canEditStopwatch: isEditor,
+      canSetRecurrence: isEditor,
       canCopy: isManager || isEditor,
       canCut: isEditor,
       canDuplicate: isEditor,
@@ -124,6 +129,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     if (card.type === CardTypes.PROJECT && canEditDueDate) menuItemsTotal += 1;
     if (card.type === CardTypes.PROJECT && canEditStopwatch) menuItemsTotal += 1;
     if (canEditName) menuItemsTotal += 1;
+    if (canSetRecurrence) menuItemsTotal += 1;
     if (!board.limitCardTypesToDefaultOne && canEditType) menuItemsTotal += 1;
     if (canDuplicate) menuItemsTotal += 1;
     if (canMove) menuItemsTotal += 1;
@@ -156,6 +162,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     canEditName,
     canEditDueDate,
     canEditStopwatch,
+    canSetRecurrence,
     canCopy,
     canCut,
     canDuplicate,
@@ -192,6 +199,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     return (
       (canCopy && !withActionBar) ||
       (canCut && !withActionBar) ||
+      canSetRecurrence ||
       canDuplicate ||
       canMove ||
       (prevList && canRestore) ||
@@ -203,6 +211,7 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     prevList,
     canCopy,
     canCut,
+    canSetRecurrence,
     canDuplicate,
     canMove,
     canRestore,
@@ -312,6 +321,10 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     openStep(StepTypes.MOVE);
   }, [openStep]);
 
+  const handleRecurrenceClick = useCallback(() => {
+    openStep(StepTypes.RECURRENCE);
+  }, [openStep]);
+
   const handleArchiveClick = useCallback(() => {
     openStep(StepTypes.ARCHIVE);
   }, [openStep]);
@@ -359,6 +372,8 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
         return <EditStopwatchStep cardId={cardId} onBack={handleBack} onClose={onClose} />;
       case StepTypes.MOVE:
         return <MoveCardStep id={cardId} onBack={handleBack} onClose={onClose} />;
+      case StepTypes.RECURRENCE:
+        return <RecurrenceStep cardId={cardId} onBack={handleBack} onClose={onClose} />;
       case StepTypes.ARCHIVE:
         return (
           <ConfirmationStep
@@ -473,6 +488,14 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
             <Menu.Item className={styles.menuItem} onClick={handleDuplicateClick}>
               <Icon name="copy outline" className={styles.menuItemIcon} />
               {t('action.duplicateCard', {
+                context: 'title',
+              })}
+            </Menu.Item>
+          )}
+          {canSetRecurrence && (
+            <Menu.Item className={styles.menuItem} onClick={handleRecurrenceClick}>
+              <Icon name="redo" className={styles.menuItemIcon} />
+              {t('action.setRecurrence', {
                 context: 'title',
               })}
             </Menu.Item>

@@ -32,6 +32,7 @@ import DueDateChip from '../DueDateChip';
 import StopwatchChip from '../StopwatchChip';
 import EditDueDateStep from '../EditDueDateStep';
 import EditStopwatchStep from '../EditStopwatchStep';
+import RecurrenceStep from '../RecurrenceStep';
 import ExpandableMarkdown from '../../common/ExpandableMarkdown';
 import EditMarkdown from '../../common/EditMarkdown';
 import ConfirmationStep from '../../common/ConfirmationStep';
@@ -77,6 +78,7 @@ const ProjectContent = React.memo(() => {
     canEditDescription,
     canEditDueDate,
     canEditStopwatch,
+    canSetRecurrence,
     canSubscribe,
     canJoin,
     canDuplicate,
@@ -108,6 +110,7 @@ const ProjectContent = React.memo(() => {
         canEditDescription: false,
         canEditDueDate: false,
         canEditStopwatch: false,
+        canSetRecurrence: isEditor,
         canSubscribe: isMember,
         canJoin: false,
         canDuplicate: false,
@@ -130,6 +133,7 @@ const ProjectContent = React.memo(() => {
       canEditDescription: isEditor,
       canEditDueDate: isEditor,
       canEditStopwatch: isEditor,
+      canSetRecurrence: isEditor,
       canSubscribe: isMember,
       canJoin: isEditor,
       canDuplicate: isEditor,
@@ -348,6 +352,7 @@ const ProjectContent = React.memo(() => {
   const AddAttachmentPopup = usePopupInClosableContext(AddAttachmentStep);
   const AddCustomFieldGroupPopup = usePopupInClosableContext(AddCustomFieldGroupStep);
   const MoreActionsPopup = usePopupInClosableContext(MoreActionsStep);
+  const RecurrencePopup = usePopupInClosableContext(RecurrenceStep);
   const ConfirmationPopup = usePopupInClosableContext(ConfirmationStep);
 
   return (
@@ -643,6 +648,7 @@ const ProjectContent = React.memo(() => {
             </div>
             {(canEditDueDate ||
               canEditStopwatch ||
+              canSetRecurrence ||
               canUseMembers ||
               canUseLabels ||
               canAddTaskList ||
@@ -693,6 +699,16 @@ const ProjectContent = React.memo(() => {
                     </Button>
                   </EditStopwatchPopup>
                 )}
+                {canSetRecurrence && (
+                  <RecurrencePopup cardId={card.id}>
+                    <Button fluid className={classNames(styles.actionButton, styles.hidable)}>
+                      <Icon name="redo" className={styles.actionIcon} />
+                      {t('action.setRecurrence', {
+                        context: 'title',
+                      })}
+                    </Button>
+                  </RecurrencePopup>
+                )}
                 {canAddTaskList && (
                   <AddTaskListPopup>
                     <Button fluid className={classNames(styles.actionButton, styles.hidable)}>
@@ -728,6 +744,7 @@ const ProjectContent = React.memo(() => {
               canJoin ||
               canDuplicate ||
               canMove ||
+              canSetRecurrence ||
               (canRestore && (isInArchiveList || isInTrashList)) ||
               (canArchive && !isInArchiveList) ||
               canDelete) && (
@@ -820,7 +837,8 @@ const ProjectContent = React.memo(() => {
                 )}
                 {((!board.limitCardTypesToDefaultOne && canEditType) ||
                   canDuplicate ||
-                  canMove) && (
+                  canMove ||
+                  canSetRecurrence) && (
                   <MoreActionsPopup>
                     <Button fluid className={classNames(styles.moreActionsButton, styles.hidable)}>
                       <Icon name="ellipsis horizontal" className={styles.moreActionsButtonIcon} />

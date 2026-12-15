@@ -211,6 +211,8 @@ module.exports = {
 
     const cards = await Card.qm.getByListIds(finiteListIds);
     const cardIds = sails.helpers.utils.mapRecords(cards);
+    const cardRecurrences = await CardRecurrence.qm.getByCardIds(cardIds);
+    const recurrenceCardIdSet = new Set(sails.helpers.utils.mapRecords(cardRecurrences, 'cardId'));
 
     const userIds = _.union(
       sails.helpers.utils.mapRecords(boardMemberships, 'userId'),
@@ -252,6 +254,8 @@ module.exports = {
     cards.forEach((card) => {
       // eslint-disable-next-line no-param-reassign
       card.isSubscribed = isSubscribedByCardId[card.id] || false;
+      // eslint-disable-next-line no-param-reassign
+      card.isRecurrenceTemplate = recurrenceCardIdSet.has(card.id);
     });
 
     if (inputs.subscribe && this.req.isSocket) {

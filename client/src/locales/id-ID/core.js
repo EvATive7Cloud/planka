@@ -3,6 +3,7 @@ import timeAgo from 'javascript-time-ago/locale/id';
 
 import markdownEditor from './markdown-editor.json';
 import appearance from '../en-US/appearance';
+import recurrence from '../en-US/recurrence';
 import cardActivity from '../en-US/card-activity';
 
 export default {
@@ -24,6 +25,7 @@ export default {
     common: {
       ...cardActivity,
       ...appearance,
+      ...recurrence.common,
       aboutApp_title: 'Tentang aplikasi',
       aboutPlanka_title: 'Tentang PLANKA',
       accessToken: 'Token akses',
@@ -490,6 +492,7 @@ export default {
     },
 
     action: {
+      ...recurrence.action,
       activateUser: 'Aktifkan pengguna',
       activateUser_title: 'Aktifkan pengguna',
       addAnotherCard: 'Tambahkan kartu lain',

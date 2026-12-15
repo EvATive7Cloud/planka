@@ -1,0 +1,37 @@
+import en from '../en-US/recurrence';
+
+export default {
+  common: {
+    ...en.common,
+    recurrence_title: '繰り返し',
+    recurrenceTemplate: '繰り返しテンプレート',
+    recurrenceFrequency: '頻度',
+    recurrenceDaily: '毎日',
+    recurrenceWeekly: '毎週',
+    recurrenceMonthly: '毎月',
+    recurrenceYearly: '毎年',
+    recurrenceInterval: '間隔',
+    recurrenceWeekdays: '曜日',
+    recurrenceDayOfMonth: '日',
+    recurrenceLastDay: '月末',
+    recurrenceMonth: '月',
+    recurrenceTime: '時刻',
+    recurrenceTimezone: 'タイムゾーン',
+    recurrenceTargetList: '作成先リスト',
+    recurrenceLeadDays: '事前生成（日）',
+    recurrenceEnabled: '有効',
+    recurrenceNextRuns: '次の 3 回',
+    recurrenceNoPreview: '今後の予定はありません',
+    recurrencePreviewLoading: 'プレビューを読み込み中…',
+    recurrenceLoading: '繰り返しルールを読み込み中…',
+    recurrenceLoadError: '繰り返しルールの読み込みに失敗しました',
+    recurrenceSaveError: '繰り返しルールの保存に失敗しました',
+  },
+  action: {
+    ...en.action,
+    setRecurrence_title: '繰り返しを設定',
+    pauseRecurrence_title: '繰り返しを一時停止',
+    resumeRecurrence_title: '繰り返しを再開',
+    deleteRecurrence_title: '繰り返しを削除',
+  },
+};

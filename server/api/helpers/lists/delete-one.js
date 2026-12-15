@@ -45,6 +45,15 @@ module.exports = {
     const list = await List.qm.deleteOne(inputs.record.id);
 
     if (list) {
+      await CardRecurrence.qm.update(
+        {
+          targetListId: list.id,
+        },
+        {
+          isEnabled: false,
+          nextRunAt: null,
+        },
+      );
       sails.sockets.broadcast(
         `board:${list.boardId}`,
         'listDelete',

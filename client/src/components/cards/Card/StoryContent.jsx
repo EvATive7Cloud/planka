@@ -7,6 +7,7 @@ import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { shallowEqual, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { Icon } from 'semantic-ui-react';
 
 import selectors from '../../../selectors';
@@ -41,6 +42,7 @@ const StoryContent = React.memo(({ cardId }) => {
   const selectAttachmentById = useMemo(() => selectors.makeSelectAttachmentById(), []);
 
   const card = useSelector((state) => selectCardById(state, cardId));
+  const [t] = useTranslation();
   const list = useSelector((state) => selectListById(state, card.listId));
   const labelIds = useSelector((state) => selectLabelIdsByCardId(state, cardId));
   const attachmentsTotal = useSelector((state) => selectAttachmentsTotalByCardId(state, cardId));
@@ -103,6 +105,11 @@ const StoryContent = React.memo(({ cardId }) => {
         )}
         <div className={classNames(styles.name, card.isClosed && styles.nameClosed)}>
           {card.name}
+          {card.isRecurrenceTemplate && (
+            <span className={styles.recurrenceBadge} title={t('common.recurrenceTemplate')}>
+              ↻
+            </span>
+          )}
         </div>
         {card.description && <div className={styles.descriptionText}>{descriptionText}</div>}
         {(withAge || attachmentsTotal > 0 || notificationsTotal > 0 || listName) && (
