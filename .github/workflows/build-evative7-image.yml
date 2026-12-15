@@ -1,12 +1,15 @@
 name: Build EvATive7 Image
 
+# Release images only from version tags such as v2.3.1-e7.1
+# (upstream version + our patch number). Branch pushes run lint and tests only.
 on:
   push:
-    branches: [evative7]
-    paths-ignore:
-      - 'charts/**'
-      - '*.md'
+    tags: ['v*-e7.*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to build, e.g. v2.3.1-e7.1
+        required: true
 
 permissions:
   contents: read
@@ -17,8 +20,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Resolve version
+        id: version
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-e7\.[0-9]+$ ]] || { echo "::error::Bad version tag $TAG"; exit 1; }
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.version.outputs.tag }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Stamp version
+        run: |
+          npm version "${{ steps.version.outputs.version }}" --no-git-tag-version --allow-same-version
+          npx --yes genversion --source . --template server/version-template.ejs server/version.js
+          npx --yes genversion --source . --template client/version-template.ejs client/src/version.js
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -30,22 +55,15 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate Docker image tags
-        id: metadata
-        uses: docker/metadata-action@v5
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=sha,prefix=,format=short
-            type=raw,value=evative7
-
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.metadata.outputs.tags }}
-          labels: ${{ steps.metadata.outputs.labels }}
+          tags: ghcr.io/${{ github.repository }}:${{ steps.version.outputs.version }}
+          labels: |
+            org.opencontainers.image.version=${{ steps.version.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
