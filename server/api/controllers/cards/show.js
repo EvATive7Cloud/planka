@@ -154,6 +154,7 @@ module.exports = {
     }
 
     card.isSubscribed = await sails.helpers.users.isCardSubscriber(currentUser.id, card.id);
+    card.isRecurrenceTemplate = !!(await CardRecurrence.qm.getOneByCardId(card.id));
 
     const users = card.creatorUserId ? await User.qm.getByIds([card.creatorUserId]) : [];
     const cardMemberships = await CardMembership.qm.getByCardId(card.id);

@@ -21,6 +21,7 @@ import labels from './labels';
 import labelGroups from './label-groups';
 import lists from './lists';
 import cards from './cards';
+import cardRecurrences from './card-recurrences';
 import cardMemberships from './card-memberships';
 import cardLabels from './card-labels';
 import taskLists from './task-lists';
@@ -54,6 +55,7 @@ export default {
   ...labelGroups,
   ...lists,
   ...cards,
+  ...cardRecurrences,
   ...cardMemberships,
   ...cardLabels,
   ...taskLists,

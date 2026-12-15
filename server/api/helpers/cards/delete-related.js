@@ -67,5 +67,18 @@ module.exports = {
     await Action.qm.delete({
       cardId: cardIdOrIds,
     });
+
+    await CardRecurrence.qm.delete({
+      cardId: cardIdOrIds,
+    });
+
+    await CardRecurrence.qm.update(
+      {
+        lastGeneratedCardId: cardIdOrIds,
+      },
+      {
+        lastGeneratedCardId: null,
+      },
+    );
   },
 };

@@ -35,6 +35,9 @@ export default class extends BaseModel {
     isSubscribed: attr({
       getDefault: () => false,
     }),
+    isRecurrenceTemplate: attr({
+      getDefault: () => false,
+    }),
     lastCommentId: attr({
       getDefault: () => null,
     }),

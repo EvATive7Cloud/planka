@@ -1,0 +1,92 @@
+/*!
+ * Copyright (c) 2026 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+:global(#app) {
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .enabledField {
+    align-items: flex-end;
+    display: flex;
+    padding-bottom: 4px;
+  }
+
+  .field {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .fieldRow {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .label {
+    color: var(--text-2);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .preview {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    margin-top: 14px;
+    padding: 10px 12px;
+  }
+
+  .previewItem {
+    color: var(--text-1);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .weekday {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    cursor: pointer;
+    font-size: 12px;
+    min-width: 34px;
+    padding: 5px 6px;
+  }
+
+  .weekdayActive {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .weekdays {
+    display: flex;
+    gap: 4px;
+    justify-content: space-between;
+  }
+
+  .wrapper {
+    max-height: calc(100vh - 240px);
+    max-width: 340px;
+    overflow-y: auto;
+    padding-right: 4px;
+    width: 340px;
+  }
+
+  .wrapper > .field:first-of-type {
+    margin-top: 0;
+  }
+
+  .wrapper > .field {
+    margin-top: 12px;
+  }
+}

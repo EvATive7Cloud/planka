@@ -132,6 +132,8 @@ module.exports.custom = {
   backgroundImagesPathSegment: 'protected/background-images',
   attachmentsPathSegment: 'private/attachments',
 
+  defaultTimezone: process.env.DEFAULT_TIMEZONE || 'Asia/Tokyo',
+
   defaultAdminEmail:
     process.env.DEFAULT_ADMIN_EMAIL && process.env.DEFAULT_ADMIN_EMAIL.toLowerCase(),
 

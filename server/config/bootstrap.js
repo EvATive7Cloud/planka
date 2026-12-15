@@ -140,6 +140,14 @@ const reportRefusedSocketOrigins = () => {
 };
 
 module.exports.bootstrap = async () => {
+  // The adapter reads timestamp columns without a zone as UTC. Re-apply this
+  // after Sails has loaded every config module, whose require cache may be
+  // refreshed during startup.
+  // eslint-disable-next-line global-require
+  const pg = require('pg');
+
+  pg.types.setTypeParser(pg.types.builtins.TIMESTAMP, (value) => new Date(`${value}Z`));
+
   checkSecretKey();
   reportRefusedSocketOrigins();
 };

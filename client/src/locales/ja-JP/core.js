@@ -4,6 +4,7 @@ import timeAgo from 'javascript-time-ago/locale/ja';
 import markdownEditor from './markdown-editor.json';
 import appearance from './appearance';
 import labels from './labels';
+import recurrence from './recurrence';
 
 export default {
   dateFns,
@@ -24,6 +25,7 @@ export default {
     common: {
       ...appearance,
       ...labels,
+      ...recurrence.common,
       cardHistory: {
         updateCard: 'カードを更新しました',
         addLabelToCard: 'ラベルを追加しました',
@@ -505,6 +507,7 @@ export default {
     },
 
     action: {
+      ...recurrence.action,
       activateUser: 'ユーザーをアクティブにする',
       activateUser_title: 'ユーザーをアクティブにする',
       addAnotherCard: '別のカードを追加',

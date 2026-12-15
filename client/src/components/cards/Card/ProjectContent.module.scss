@@ -147,6 +147,13 @@
     text-decoration: line-through;
   }
 
+  .recurrenceBadge {
+    color: var(--text-3);
+    font-size: 12px;
+    margin-left: 4px;
+    vertical-align: top;
+  }
+
   .notification {
     background: #eb5a46;
     color: #fff;

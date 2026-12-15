@@ -4,6 +4,7 @@ import timeAgo from 'javascript-time-ago/locale/zh';
 import markdownEditor from './markdown-editor.json';
 import appearance from './appearance';
 import labels from './labels';
+import recurrence from './recurrence';
 
 export default {
   dateFns,
@@ -24,6 +25,7 @@ export default {
     common: {
       ...appearance,
       ...labels,
+      ...recurrence.common,
       cardHistory: {
         updateCard: '更新了卡片',
         addLabelToCard: '添加了标签',
@@ -476,6 +478,7 @@ export default {
     },
 
     action: {
+      ...recurrence.action,
       activateUser: '激活用户',
       activateUser_title: '激活用户',
       addAnotherCard: '添加别的卡片',

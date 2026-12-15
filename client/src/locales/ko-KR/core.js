@@ -4,6 +4,7 @@ import timeAgo from 'javascript-time-ago/locale/ko';
 import markdownEditor from './markdown-editor.json';
 import appearance from '../en-US/appearance';
 import labels from '../en-US/labels';
+import recurrence from '../en-US/recurrence';
 import cardActivity from '../en-US/card-activity';
 
 export default {
@@ -26,6 +27,7 @@ export default {
       ...cardActivity,
       ...appearance,
       ...labels,
+      ...recurrence.common,
       aboutApp_title: '앱 소개',
       aboutPlanka_title: 'PLANKA 소개',
       accessToken: '액세스 토큰',
@@ -484,6 +486,7 @@ export default {
     },
 
     action: {
+      ...recurrence.action,
       activateUser: '사용자 활성화',
       activateUser_title: '사용자 활성화',
       addAnotherCard: '카드 추가',
