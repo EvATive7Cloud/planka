@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Dôverovať tomuto prehliadaču počas 30 dní',
       twoFactorRequired_title: 'Vyžaduje sa dvojfaktorové overenie',
       unknownError: 'Neznáma chyba, skúste to neskôr',
+      useSingleSignOn: 'Použiť jednotné prihlásenie',
       usernameAlreadyInUse: 'Používateľské meno je zabrané',
       whoops_title: 'Ups!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Zrušiť a zavrieť',
       continue: 'Pokračovať',
+      debugSso: 'Ladiť SSO',
       goBack: 'Ísť späť',
       goHome: 'Ísť domov',
       logIn: 'Prihlásiť sa',
       verify: 'Overiť',
+      logInWithSso: 'Prihlásiť sa cez SSO',
     },
   },
 };

@@ -22,6 +22,7 @@ export default {
       trustThisBrowser: 'الوثوق بهذا المتصفح لمدة 30 يومًا',
       twoFactorRequired_title: 'المصادقة الثنائية مطلوبة',
       unknownError: 'خطأ غير معروف، يرجى المحاولة لاحقاً',
+      useSingleSignOn: 'استخدم تسجيل الدخول الموحد',
       usernameAlreadyInUse: 'اسم المستخدم تم استخدامه بالفعل',
       whoops_title: 'عفواً!',
     },
@@ -29,10 +30,12 @@ export default {
     action: {
       cancelAndClose: 'إلغاء وإغلاق',
       continue: 'متابعة',
+      debugSso: 'تصحيح أخطاء تسجيل الدخول الموحد',
       goBack: 'العودة',
       goHome: 'الذهاب للرئيسية',
       logIn: 'تسجيل الدخول',
       verify: 'تحقق',
+      logInWithSso: 'تسجيل الدخول باستخدام SSO',
     },
   },
 };

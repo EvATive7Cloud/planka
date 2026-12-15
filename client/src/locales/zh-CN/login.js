@@ -22,6 +22,7 @@ export default {
       trustThisBrowser: '信任此浏览器 30 天',
       twoFactorRequired_title: '需要双因素认证',
       unknownError: '未知错误，请稍后重试',
+      useSingleSignOn: '使用单点登录',
       usernameAlreadyInUse: '用户名已被占用',
       whoops_title: '哎呀！',
     },
@@ -29,10 +30,12 @@ export default {
     action: {
       cancelAndClose: '取消并关闭',
       continue: '继续',
+      debugSso: '调试SSO',
       goBack: '返回',
       goHome: '回到首页',
       logIn: '登录',
       verify: '验证',
+      logInWithSso: '使用SSO登录',
     },
   },
 };

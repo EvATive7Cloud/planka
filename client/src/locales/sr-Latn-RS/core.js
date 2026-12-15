@@ -91,6 +91,8 @@ export default {
         'Da li zaista želite da uklonite ovog rukovodioca iz ovog projekta?',
       areYouSureYouWantToRemoveThisMemberFromBoard:
         'Da li zaista želite da uklonite ovog člana iz ove table?',
+      areYouSureYouWantToUnlinkSsoFromThisUser:
+        'Da li ste sigurni da želite da odvojite SSO sa ovog korisnika? Ovo će omogućiti korisniku da se prijavi pomoću lozinke.',
       assignAsOwner_title: 'Dodeli kao vlasnika',
       atLeastOneListMustBePresent: 'Mora postojati najmanje jedan spisak',
       attachment: 'Prilog',
@@ -440,6 +442,7 @@ export default {
       typeNameToConfirm: 'Ukucaj ime za potvrdu.',
       typeTitleToConfirm: 'Ukucaj naslov za potvrdu.',
       unknownDevice: 'Nepoznat uređaj',
+      unlinkSso_title: 'Odvajanje SSO',
       unsavedChanges: 'Nesačuvane promene',
       uploadFailedFileIsTooBig: 'Slanje neuspešno: datoteka je prevelika.',
       uploadFailedNotEnoughStorageSpace:
@@ -636,6 +639,8 @@ export default {
       switchToGroupedProjectsView: 'Prikaži projekte grupisano',
       switchToKanbanView: 'Pređi na kanban prikaz',
       switchToListView: 'Pređi na prikaz spiska',
+      unlinkSso: 'Odvoji SSO',
+      unlinkSso_title: 'Odvoji SSO',
       unsubscribe: 'Ukini pretplatu',
       uploadNewAvatar: 'Postavi novi avatar',
       uploadNewImage: 'Postavi novu sliku',

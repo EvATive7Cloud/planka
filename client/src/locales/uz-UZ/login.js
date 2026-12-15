@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Ushbu brauzerga 30 kunga ishonish',
       twoFactorRequired_title: 'Ikki faktorli autentifikatsiya talab qilinadi',
       unknownError: "Noma'lum xatolik, qaytadan urinib ko'ring",
+      useSingleSignOn: 'Yagona kirish tizimidan foydalaning',
       usernameAlreadyInUse: 'Foydalanuvchi nomi allaqachon mavjud',
       whoops_title: 'Voy!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Bekor qilish va yopish',
       continue: 'Davom etish',
+      debugSso: 'SSO ni tuzatish',
       goBack: 'Orqaga',
       goHome: 'Bosh sahifaga',
       logIn: 'Kirish',
       verify: 'Tasdiqlash',
+      logInWithSso: 'SSO orqali kirish',
     },
   },
 };

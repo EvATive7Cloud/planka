@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Довіряти цьому браузеру протягом 30 днів',
       twoFactorRequired_title: 'Потрібна двофакторна аутентифікація',
       unknownError: 'Невідома помилка, спробуйте ще раз пізніше',
+      useSingleSignOn: 'Використовувати одночасний вхід',
       usernameAlreadyInUse: "Ім'я користувача вже використовується",
       whoops_title: 'Ой!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Скасувати та закрити',
       continue: 'Продовжити',
+      debugSso: 'Відлагодити SSO',
       goBack: 'Назад',
       goHome: 'На головну',
       logIn: 'Увійти',
       verify: 'Підтвердити',
+      logInWithSso: 'Увійти за допомогою SSO',
     },
   },
 };

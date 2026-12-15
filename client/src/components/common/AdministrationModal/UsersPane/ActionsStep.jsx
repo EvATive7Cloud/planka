@@ -20,6 +20,7 @@ import styles from './ActionsStep.module.scss';
 
 const StepTypes = {
   EDIT_ROLE: 'EDIT_ROLE',
+  UNLINK_SSO: 'UNLINK_SSO',
   ACTIVATE: 'ACTIVATE',
   DEACTIVATE: 'DEACTIVATE',
   DELETE: 'DELETE',
@@ -47,6 +48,16 @@ const ActionsStep = React.memo(({ userId, onEdit, onClose }) => {
     },
     [userId, dispatch],
   );
+
+  const handleUnlinkSsoConfirm = useCallback(() => {
+    dispatch(
+      entryActions.updateUser(userId, {
+        isSsoUser: false,
+      }),
+    );
+
+    onClose();
+  }, [userId, onClose, dispatch]);
 
   const handleActivateConfirm = useCallback(() => {
     dispatch(
@@ -81,6 +92,10 @@ const ActionsStep = React.memo(({ userId, onEdit, onClose }) => {
     openStep(StepTypes.EDIT_ROLE);
   }, [openStep]);
 
+  const handleUnlinkSsoClick = useCallback(() => {
+    openStep(StepTypes.UNLINK_SSO);
+  }, [openStep]);
+
   const handleActivateClick = useCallback(() => {
     openStep(StepTypes.ACTIVATE);
   }, [openStep]);
@@ -105,6 +120,16 @@ const ActionsStep = React.memo(({ userId, onEdit, onClose }) => {
             onSelect={handleRoleSelect}
             onBack={handleBack}
             onClose={onClose}
+          />
+        );
+      case StepTypes.UNLINK_SSO:
+        return (
+          <ConfirmationStep
+            title="common.unlinkSso"
+            content="common.areYouSureYouWantToUnlinkSsoFromThisUser"
+            buttonContent="action.unlinkSso"
+            onConfirm={handleUnlinkSsoConfirm}
+            onBack={handleBack}
           />
         );
       case StepTypes.ACTIVATE:
@@ -163,6 +188,14 @@ const ActionsStep = React.memo(({ userId, onEdit, onClose }) => {
             <Menu.Item className={styles.menuItem} onClick={handleEditRoleClick}>
               <Icon name="sun outline" className={styles.menuItemIcon} />
               {t('action.editRole', {
+                context: 'title',
+              })}
+            </Menu.Item>
+          )}
+          {user.isSsoUser && !user.lockedFieldNames.includes('isSsoUser') && !isCurrentUser && (
+            <Menu.Item className={styles.menuItem} onClick={handleUnlinkSsoClick}>
+              <Icon name="unlink" className={styles.menuItemIcon} />
+              {t('action.unlinkSso', {
                 context: 'title',
               })}
             </Menu.Item>

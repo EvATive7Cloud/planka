@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Confia en aquest navegador durant 30 dies',
       twoFactorRequired_title: 'Es requereix autenticació de dos factors',
       unknownError: 'Error desconegut, torna-ho a provar més tard',
+      useSingleSignOn: 'Utilitzar inici de sessió únic',
       usernameAlreadyInUse: "Nom d'usuari ja en ús",
       whoops_title: 'Ups!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Cancel·lar i tancar',
       continue: 'Continuar',
+      debugSso: 'Depurar SSO',
       goBack: 'Tornar',
       goHome: "Anar a l'inici",
       logIn: 'Iniciar sessió',
       verify: 'Verificar',
+      logInWithSso: 'Iniciar sessió amb SSO',
     },
   },
 };

@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Веруј овом веб прегледачу 30 дана',
       twoFactorRequired_title: 'Потребна је двофакторска аутентификација',
       unknownError: 'Непозната грешка, покушајте поново касније',
+      useSingleSignOn: 'Користи универзалну пријаву',
       usernameAlreadyInUse: 'Корисничко име је већ у употреби',
       whoops_title: 'Упс!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Откажи и затвори',
       continue: 'Настави',
+      debugSso: 'Дебагуј SSO',
       goBack: 'Назад',
       goHome: 'Иди кући',
       logIn: 'Пријава',
       verify: 'Потврди',
+      logInWithSso: 'Пријава са УП',
     },
   },
 };

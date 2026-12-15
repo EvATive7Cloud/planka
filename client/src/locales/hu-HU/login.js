@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Megbízom ebben a böngészőben 30 napig',
       twoFactorRequired_title: 'Kétfaktoros hitelesítés szükséges',
       unknownError: 'Ismeretlen hiba, próbáld meg később újra',
+      useSingleSignOn: 'Egyszeri bejelentkezés használata',
       usernameAlreadyInUse: 'A felhasználónév már használatban van',
       whoops_title: 'Hoppá!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Mégse és bezárás',
       continue: 'Folytatás',
+      debugSso: 'SSO hibakeresése',
       goBack: 'Vissza',
       goHome: 'Kezdőlapra',
       logIn: 'Belépés',
       verify: 'Ellenőrzés',
+      logInWithSso: 'Belépés SSO-val',
     },
   },
 };

@@ -91,6 +91,8 @@ export default {
         'Er du sikker på at du vil fjerne denne projektleder fra projektet?',
       areYouSureYouWantToRemoveThisMemberFromBoard:
         'Er du sikker på at du vil fjerne dette medlem fra tavlen?',
+      areYouSureYouWantToUnlinkSsoFromThisUser:
+        'Er du sikker på, at du vil fjerne SSO-forbindelsen fra denne bruger? Dette vil tillade brugeren at logge ind med en adgangskode.',
       assignAsOwner_title: 'Sæt som ejer',
       atLeastOneListMustBePresent: 'Mindst én liste skal være til stede',
       attachment: 'Vedhæftet fil',
@@ -442,6 +444,7 @@ export default {
       typeNameToConfirm: 'Skriv navnet for at bekræfte.',
       typeTitleToConfirm: 'Skriv overskriften for at bekræfte.',
       unknownDevice: 'Ukendt enhed',
+      unlinkSso_title: 'Fjernelse af SSO-forbindelse',
       unsavedChanges: 'Ikke-gemte ændringer',
       uploadFailedFileIsTooBig: 'Upload mislykkedes: Filen er for stor.',
       uploadFailedNotEnoughStorageSpace: 'Upload mislykkedes: Ikke nok lagerplads.',
@@ -637,6 +640,8 @@ export default {
       switchToGroupedProjectsView: 'Vis projekter grupperet',
       switchToKanbanView: 'Skift til kanbanvisning',
       switchToListView: 'Skift til listevisning',
+      unlinkSso: 'Fjern SSO-forbindelse',
+      unlinkSso_title: 'Fjern SSO-forbindelse',
       unsubscribe: 'Opsig abonnement',
       uploadNewAvatar: 'Tilføj nyt profilbillede',
       uploadNewImage: 'Tilføj nyt billede',

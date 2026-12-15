@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Να θεωρείται έμπιστο αυτό το πρόγραμμα περιήγησης για 30 ημέρες',
       twoFactorRequired_title: 'Απαιτείται ταυτοποίηση δύο παραγόντων',
       unknownError: 'Άγνωστο σφάλμα, δοκιμάστε ξανά αργότερα',
+      useSingleSignOn: 'Χρήση Single Sign-On',
       usernameAlreadyInUse: 'Το όνομα χρήστη χρησιμοποιείται ήδη',
       whoops_title: 'Ωχ!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Ακύρωση και κλείσιμο',
       continue: 'Συνέχεια',
+      debugSso: 'Αποσφαλμάτωση SSO',
       goBack: 'Επιστροφή',
       goHome: 'Αρχική σελίδα',
       logIn: 'Σύνδεση',
       verify: 'Επαλήθευση',
+      logInWithSso: 'Σύνδεση με SSO',
     },
   },
 };

@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Percayai peramban ini selama 30 hari',
       twoFactorRequired_title: 'Autentikasi dua faktor diperlukan',
       unknownError: 'Kesalahan tidak diketahui, coba lagi nanti.',
+      useSingleSignOn: 'Gunakan single sign-on',
       usernameAlreadyInUse: 'Username telah digunakan',
       whoops_title: 'Ups!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Batal dan tutup',
       continue: 'Lanjutkan',
+      debugSso: 'Debug SSO',
       goBack: 'Kembali',
       goHome: 'Ke beranda',
       logIn: 'Masuk',
       verify: 'Verifikasi',
+      logInWithSso: 'Masuk dengan SSO',
     },
   },
 };

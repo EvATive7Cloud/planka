@@ -94,6 +94,8 @@ export default {
         'Tem a certeza de que pretende remover este gestor do projeto?',
       areYouSureYouWantToRemoveThisMemberFromBoard:
         'Tem a certeza de que pretende remover este membro do quadro?',
+      areYouSureYouWantToUnlinkSsoFromThisUser:
+        'Tem a certeza de que pretende desvincular o SSO deste utilizador? Isto permitirá que o utilizador inicie sessão com uma palavra-passe.',
       assignAsOwner_title: 'Atribuir como proprietário',
       atLeastOneListMustBePresent: 'Pelo menos uma lista deve estar presente',
       attachment: 'Anexo',
@@ -448,6 +450,7 @@ export default {
       typeNameToConfirm: 'Digite o nome para confirmar.',
       typeTitleToConfirm: 'Digite o título para confirmar.',
       unknownDevice: 'Dispositivo desconhecido',
+      unlinkSso_title: 'Desvinculação de SSO',
       unsavedChanges: 'Alterações não guardadas',
       uploadFailedFileIsTooBig: 'Carregamento falhado - ficheiro demasiado grande.',
       uploadFailedNotEnoughStorageSpace:
@@ -644,6 +647,8 @@ export default {
       switchToGroupedProjectsView: 'Mostrar projetos agrupados',
       switchToKanbanView: 'Mudar para vista Kanban',
       switchToListView: 'Mudar para vista de lista',
+      unlinkSso: 'Desvincular SSO',
+      unlinkSso_title: 'Desvincular SSO',
       unsubscribe: 'Cancelar subscrição',
       uploadNewAvatar: 'Carregar novo avatar',
       uploadNewImage: 'Carregar nova imagem',

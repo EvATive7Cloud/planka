@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Confiar en este navegador durante 30 días',
       twoFactorRequired_title: 'Autenticación de dos factores requerida',
       unknownError: 'Error desconocido, inténtalo más tarde',
+      useSingleSignOn: 'Usar inicio de sesión único',
       usernameAlreadyInUse: 'Nombre de usuario ya en uso',
       whoops_title: '¡Ups!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Cancelar y cerrar',
       continue: 'Continuar',
+      debugSso: 'Depurar SSO',
       goBack: 'Volver',
       goHome: 'Ir al inicio',
       logIn: 'Iniciar sesión',
       verify: 'Verificar',
+      logInWithSso: 'Iniciar sesión con SSO',
     },
   },
 };

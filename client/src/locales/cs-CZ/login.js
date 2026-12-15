@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Důvěřovat tomuto prohlížeči po dobu 30 dnů',
       twoFactorRequired_title: 'Je vyžadováno dvoufaktorové ověření',
       unknownError: 'Neznámá chyba, zkuste to později',
+      useSingleSignOn: 'Použít jednorázové přihlášení',
       usernameAlreadyInUse: 'Uživatelské jméno se již používá',
       whoops_title: 'Jejda!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Zrušit a zavřít',
       continue: 'Pokračovat',
+      debugSso: 'Ladit SSO',
       goBack: 'Zpět',
       goHome: 'Domů',
       logIn: 'Přihlásit se',
       verify: 'Ověřit',
+      logInWithSso: 'Přihlásit se pomocí SSO',
     },
   },
 };

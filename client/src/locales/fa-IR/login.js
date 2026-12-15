@@ -22,6 +22,7 @@ export default {
       trustThisBrowser: 'به این مرورگر به مدت ۳۰ روز اعتماد کن',
       twoFactorRequired_title: 'احراز هویت دو مرحله‌ای الزامی است',
       unknownError: 'خطای ناشناخته، بعداً دوباره تلاش کنید',
+      useSingleSignOn: 'استفاده از ورود یکپارچه',
       usernameAlreadyInUse: 'نام کاربری قبلا استفاده شده است',
       whoops_title: 'اوه!',
     },
@@ -29,10 +30,12 @@ export default {
     action: {
       cancelAndClose: 'لغو و بستن',
       continue: 'ادامه',
+      debugSso: 'اشکال‌زدایی SSO',
       goBack: 'بازگشت',
       goHome: 'رفتن به خانه',
       logIn: 'ورود',
       verify: 'تأیید',
+      logInWithSso: 'ورود با SSO',
     },
   },
 };

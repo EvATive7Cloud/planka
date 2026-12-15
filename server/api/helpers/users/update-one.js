@@ -111,6 +111,10 @@ module.exports = {
         sails.helpers.utils.removeUnreferencedUploadedFiles(uploadedFile);
       }
 
+      if (inputs.record.isSsoUser && values.isSsoUser === false) {
+        await IdentityProviderUser.qm.delete({ userId: user.id });
+      }
+
       if (!_.isUndefined(values.password) || isDeactivatedChangeToTrue) {
         sails.sockets.broadcast(`user:${user.id}`, 'logout', undefined, inputs.request);
 

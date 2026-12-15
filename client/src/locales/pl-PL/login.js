@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Zaufaj tej przeglądarce przez 30 dni',
       twoFactorRequired_title: 'Wymagane uwierzytelnianie dwuskładnikowe',
       unknownError: 'Nieznany błąd, spróbuj ponownie później',
+      useSingleSignOn: 'Użyj logowania SSO',
       usernameAlreadyInUse: 'Nazwa użytkownika nie jest dostępna',
       whoops_title: 'Ups!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Anuluj i zamknij',
       continue: 'Kontynuuj',
+      debugSso: 'Debuguj SSO',
       goBack: 'Wróć',
       goHome: 'Idź do domu',
       logIn: 'Zaloguj',
       verify: 'Zweryfikuj',
+      logInWithSso: 'Zaloguj z SSO',
     },
   },
 };

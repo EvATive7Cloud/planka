@@ -93,6 +93,8 @@ export default {
         'Estàs segur que vols eliminar aquest gestor del projecte?',
       areYouSureYouWantToRemoveThisMemberFromBoard:
         'Estàs segur que vols eliminar aquest membre del tauler?',
+      areYouSureYouWantToUnlinkSsoFromThisUser:
+        "Estàs segur que vols desvincular SSO d'aquest usuari? Això permetrà que l'usuari iniciï sessió amb una contrasenya.",
       assignAsOwner_title: 'Assignar com a propietari',
       atLeastOneListMustBePresent: "Hi ha d'haver com a mínim una llista",
       attachment: 'Fitxer adjunt',
@@ -448,6 +450,7 @@ export default {
       typeNameToConfirm: 'Escriu el nom per confirmar.',
       typeTitleToConfirm: 'Escriu el títol per confirmar.',
       unknownDevice: 'Dispositiu desconegut',
+      unlinkSso_title: 'Desvinculació de SSO',
       unsavedChanges: 'Canvis sense desar',
       uploadFailedFileIsTooBig: 'Error en pujar: El fitxer és massa gran.',
       uploadFailedNotEnoughStorageSpace: "Error en pujar: No hi ha prou espai d'emmagatzematge.",
@@ -645,6 +648,8 @@ export default {
       switchToGroupedProjectsView: 'Mostrar projectes agrupats',
       switchToKanbanView: 'Canviar a la vista Kanban',
       switchToListView: 'Canviar a la vista de llista',
+      unlinkSso: 'Desvincular SSO',
+      unlinkSso_title: 'Desvincular SSO',
       unsubscribe: 'Cancel·lar subscripció',
       uploadNewAvatar: 'Pujar nou avatar',
       uploadNewImage: 'Pujar nova imatge',

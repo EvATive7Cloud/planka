@@ -95,6 +95,8 @@ export default {
         'Сигурни ли сте, че искате да премахнете този мениджър от проекта?',
       areYouSureYouWantToRemoveThisMemberFromBoard:
         'Сигурни ли сте, че искате да премахнете този член от таблото?',
+      areYouSureYouWantToUnlinkSsoFromThisUser:
+        'Сигурни ли сте, че искате да премахнете SSO връзката от този потребител? Това ще позволи на потребителя да влиза с парола.',
       assignAsOwner_title: 'Назначаване като собственик',
       atLeastOneListMustBePresent: 'Трябва да присъства поне един списък',
       attachment: 'Прикачен файл',
@@ -446,6 +448,7 @@ export default {
       typeNameToConfirm: 'Въведете име за потвърждение.',
       typeTitleToConfirm: 'Въведете заглавие за потвърждение.',
       unknownDevice: 'Неизвестно устройство',
+      unlinkSso_title: 'Премахване на SSO връзка',
       unsavedChanges: 'Незапазени промени',
       uploadFailedFileIsTooBig: 'Качването неуспешно: файлът е твърде голям.',
       uploadFailedNotEnoughStorageSpace:
@@ -642,6 +645,8 @@ export default {
       switchToGroupedProjectsView: 'Показване на проектите по групи',
       switchToKanbanView: 'Превключване към изглед Канбан',
       switchToListView: 'Превключване към изглед Списък',
+      unlinkSso: 'Премахни SSO връзка',
+      unlinkSso_title: 'Премахни SSO връзка',
       unsubscribe: 'Отписване',
       uploadNewAvatar: 'Качване на нов аватар',
       uploadNewImage: 'Качване на ново изображение',

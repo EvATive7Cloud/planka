@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Lita på den här webbläsaren i 30 dagar',
       twoFactorRequired_title: 'Tvåfaktorsautentisering krävs',
       unknownError: 'Okänt fel, försök igen senare',
+      useSingleSignOn: 'Använd enkel inloggning',
       usernameAlreadyInUse: 'Användarnamnet används redan',
       whoops_title: 'Hoppsan!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Avbryt och stäng',
       continue: 'Fortsätt',
+      debugSso: 'Felsök SSO',
       goBack: 'Gå tillbaka',
       goHome: 'Gå hem',
       logIn: 'Logga in',
       verify: 'Verifiera',
+      logInWithSso: 'Logga in med SSO',
     },
   },
 };

@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Considera attendibile questo browser per 30 giorni',
       twoFactorRequired_title: 'Autenticazione a due fattori richiesta',
       unknownError: 'Errore sconosciuto, prova ancora',
+      useSingleSignOn: 'Accedi con SSO',
       usernameAlreadyInUse: 'Username già in uso',
       whoops_title: 'Ops!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Annulla e chiudi',
       continue: 'Continua',
+      debugSso: 'Debug SSO',
       goBack: 'Torna indietro',
       goHome: 'Vai alla home',
       logIn: 'Accedi',
       verify: 'Verifica',
+      logInWithSso: 'Accedi con SSO',
     },
   },
 };

@@ -22,6 +22,7 @@ export default {
       trustThisBrowser: 'Tin cậy trình duyệt này trong 30 ngày',
       twoFactorRequired_title: 'Yêu cầu xác thực hai yếu tố',
       unknownError: 'Lỗi không xác định, thử lại sau',
+      useSingleSignOn: 'Sử dụng đăng nhập một lần (SSO)',
       usernameAlreadyInUse: 'Tên đăng nhập đã được sử dụng',
       whoops_title: 'Ôi thôi chếcccc!',
     },
@@ -29,10 +30,12 @@ export default {
     action: {
       cancelAndClose: 'Hủy và đóng',
       continue: 'Tiếp tục',
+      debugSso: 'Gỡ lỗi SSO',
       goBack: 'Quay lại',
       goHome: 'Về trang chủ',
       logIn: 'Đăng nhập',
       verify: 'Xác minh',
+      logInWithSso: 'Đăng nhập bằng SSO',
     },
   },
 };

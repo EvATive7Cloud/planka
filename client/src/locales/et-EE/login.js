@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Usalda seda brauserit 30 päeva',
       twoFactorRequired_title: 'Nõutav on kaheastmeline autentimine',
       unknownError: 'Tundmatu viga, proovi hiljem uuesti',
+      useSingleSignOn: 'Kasuta ühekordset sisselogimist',
       usernameAlreadyInUse: 'Kasutajanimi on juba kasutusel',
       whoops_title: 'Ups!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Tühista ja sulge',
       continue: 'Jätka',
+      debugSso: 'Siluda SSO',
       goBack: 'Tagasi',
       goHome: 'Koju',
       logIn: 'Logi sisse',
       verify: 'Kinnita',
+      logInWithSso: 'Logi sisse SSO-ga',
     },
   },
 };

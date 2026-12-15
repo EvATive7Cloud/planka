@@ -22,6 +22,7 @@ export default {
       trustThisBrowser: 'Bu tarayıcıya 30 gün boyunca güven',
       twoFactorRequired_title: 'İki faktörlü kimlik doğrulama gerekli',
       unknownError: 'Bilinmeyen hata, daha sonra tekrar deneyin',
+      useSingleSignOn: 'Tek oturum açma kullan',
       usernameAlreadyInUse: 'Kullanıcı adı zaten kullanımda',
       whoops_title: 'Hata!',
     },
@@ -29,10 +30,12 @@ export default {
     action: {
       cancelAndClose: 'İptal et ve kapat',
       continue: 'Devam et',
+      debugSso: 'SSO hatalarını ayıkla',
       goBack: 'Geri dön',
       goHome: 'Ana sayfaya git',
       logIn: 'Giriş yap',
       verify: 'Doğrula',
+      logInWithSso: 'SSO ile giriş yap',
     },
   },
 };

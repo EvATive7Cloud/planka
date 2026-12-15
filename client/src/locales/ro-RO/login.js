@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Consideră acest browser de încredere timp de 30 de zile',
       twoFactorRequired_title: 'Este necesară autentificarea cu doi factori',
       unknownError: 'Eroarea necunoscuta, mai incercați',
+      useSingleSignOn: 'Folosiți autentificarea unica',
       usernameAlreadyInUse: 'Nume utilizator deja exista',
       whoops_title: 'Ups!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Anulează și închide',
       continue: 'Continuă',
+      debugSso: 'Depanează SSO',
       goBack: 'Înapoi',
       goHome: 'Acasă',
       logIn: 'Autentificarea',
       verify: 'Verifică',
+      logInWithSso: 'Autentificarea cu SSO',
     },
   },
 };

@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'このブラウザーを30日間信頼する',
       twoFactorRequired_title: '二要素認証が必要です',
       unknownError: '不明なエラーです。後でもう一度試してください。',
+      useSingleSignOn: 'SSOを使用',
       usernameAlreadyInUse: 'ユーザー名は既に使われています',
       whoops_title: 'おっと！',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'キャンセルして閉じる',
       continue: '続行',
+      debugSso: 'SSOをデバッグ',
       goBack: '戻る',
       goHome: 'ホームへ',
       logIn: 'ログイン',
       verify: '確認',
+      logInWithSso: 'SSOでログイン',
     },
   },
 };

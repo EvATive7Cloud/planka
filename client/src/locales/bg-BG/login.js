@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Отбележи този браузър като доверен за 30 дни',
       twoFactorRequired_title: 'Изисква се двуфакторно удостоверяване',
       unknownError: 'Неизвестна грешка, опитайте отново по-късно',
+      useSingleSignOn: 'Използване на single sign-on',
       usernameAlreadyInUse: 'Потребителското име вече се използва',
       whoops_title: 'Опа!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Отказ и затваряне',
       continue: 'Продължи',
+      debugSso: 'Дебъгване на SSO',
       goBack: 'Назад',
       goHome: 'Към началото',
       logIn: 'Вход',
       verify: 'Потвърждаване',
+      logInWithSso: 'Вход чрез SSO',
     },
   },
 };

@@ -23,6 +23,7 @@ export default {
       trustThisBrowser: 'Luota tähän selaimeen 30 päivän ajan',
       twoFactorRequired_title: 'Kaksivaiheinen tunnistautuminen vaaditaan',
       unknownError: 'Tuntematon virhe, yritä myöhemmin uudelleen',
+      useSingleSignOn: 'Käytä kertakirjautumista',
       usernameAlreadyInUse: 'Käyttäjänimi on jo käytössä',
       whoops_title: 'Hups!',
     },
@@ -30,10 +31,12 @@ export default {
     action: {
       cancelAndClose: 'Peruuta ja sulje',
       continue: 'Jatka',
+      debugSso: 'Korjaa SSO-virheitä',
       goBack: 'Takaisin',
       goHome: 'Kotiin',
       logIn: 'Kirjaudu sisään',
       verify: 'Vahvista',
+      logInWithSso: 'Kirjaudu SSO:lla',
     },
   },
 };

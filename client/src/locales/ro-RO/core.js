@@ -89,6 +89,8 @@ export default {
       areYouSureYouWantToRemoveThisMemberFromBoard:
         'Sigur doriți să eliminați acest membru din consiliu?',
       assignAsOwner_title: 'Atribuiți ca proprietar',
+      areYouSureYouWantToUnlinkSsoFromThisUser:
+        'Sigur doriți să deconectați SSO de la acest utilizator? Acest lucru va permite utilizatorului să se conecteze cu o parolă.',
       atLeastOneListMustBePresent: 'Cel puțin o listă trebuie să fie prezentă',
       attachment: 'Atașament',
       attachments: 'Atasamente',
@@ -441,6 +443,7 @@ export default {
       turnOffRecentCardHighlighting: 'Oprește evidențierea cardurilor recente',
       typeNameToConfirm: 'Tastează numele pentru confirmare.',
       typeTitleToConfirm: 'Tastează titlul pentru confirmare.',
+      unlinkSso_title: 'Deconectarea SSO',
       unsavedChanges: 'Modificări nesalvate',
       uploadFailedFileIsTooBig: 'Încărcarea a eșuat: fișierul este prea mare.',
       uploadFailedNotEnoughStorageSpace: 'Încărcarea a eșuat: spațiu de stocare insuficient.',
@@ -638,6 +641,8 @@ export default {
       switchToGroupedProjectsView: 'Afișează proiectele grupate',
       switchToKanbanView: 'Comută la vizualizarea kanban',
       switchToListView: 'Comută la vizualizarea listă',
+      unlinkSso: 'Deconectează SSO',
+      unlinkSso_title: 'Deconectează SSO',
       unsubscribe: 'Dezabonați-vă',
       uploadNewAvatar: 'Încărcați un avatar nou',
       uploadNewImage: 'Încărcați o nouă imagine',
