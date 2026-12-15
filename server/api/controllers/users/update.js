@@ -95,6 +95,17 @@
  *                 enum: [byDefault, alphabetically, byCreationTime]
  *                 description: Default sort order for projects display
  *                 example: byDefault
+ *               appearance:
+ *                 type: string
+ *                 enum: [system, light, dark]
+ *               accentColor:
+ *                 type: string
+ *                 enum: [indigo, blue, violet, rose, orange, teal]
+ *               density:
+ *                 type: string
+ *                 enum: [comfortable, compact]
+ *               isSidebarCollapsed:
+ *                 type: boolean
  *               autoLogoutMode:
  *                 type: string
  *                 enum: [never, 2m, 5m, 10m, 30m, 12h]
@@ -210,6 +221,21 @@ module.exports = {
       type: 'string',
       isIn: Object.values(User.ProjectOrders),
     },
+    appearance: {
+      type: 'string',
+      isIn: User.Appearances,
+    },
+    accentColor: {
+      type: 'string',
+      isIn: User.AccentColors,
+    },
+    density: {
+      type: 'string',
+      isIn: User.Densities,
+    },
+    isSidebarCollapsed: {
+      type: 'boolean',
+    },
     autoLogoutMode: {
       type: 'string',
       isIn: Object.values(User.AutoLogoutModes),
@@ -292,6 +318,10 @@ module.exports = {
         'defaultEditorMode',
         'defaultHomeView',
         'defaultProjectsOrder',
+        'appearance',
+        'accentColor',
+        'density',
+        'isSidebarCollapsed',
         'autoLogoutMode',
         'isSsoUser',
         'isDeactivated',

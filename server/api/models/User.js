@@ -142,6 +142,17 @@
  *           default: byDefault
  *           description: Default sort order for projects display (personal field)
  *           example: byDefault
+ *         appearance:
+ *           type: string
+ *           enum: [system, light, dark]
+ *         accentColor:
+ *           type: string
+ *           enum: [indigo, blue, violet, rose, orange, teal]
+ *         density:
+ *           type: string
+ *           enum: [comfortable, compact]
+ *         isSidebarCollapsed:
+ *           type: boolean
  *         autoLogoutMode:
  *           type: string
  *           enum: [never, 2m, 5m, 10m, 30m, 12h]
@@ -208,6 +219,10 @@ const EditorModes = {
   WYSIWYG: 'wysiwyg',
   MARKUP: 'markup',
 };
+
+const Appearances = ['system', 'light', 'dark'];
+const AccentColors = ['indigo', 'blue', 'violet', 'rose', 'orange', 'teal'];
+const Densities = ['comfortable', 'compact'];
 
 const HomeViews = {
   GRID_PROJECTS: 'gridProjects',
@@ -293,6 +308,10 @@ const PERSONAL_FIELD_NAMES = [
   'defaultEditorMode',
   'defaultHomeView',
   'defaultProjectsOrder',
+  'appearance',
+  'accentColor',
+  'density',
+  'isSidebarCollapsed',
   'autoLogoutMode',
 ];
 
@@ -317,6 +336,9 @@ const OIDC = {
 module.exports = {
   Roles,
   EditorModes,
+  Appearances,
+  AccentColors,
+  Densities,
   HomeViews,
   ProjectOrders,
   AutoLogoutModes,
@@ -454,6 +476,29 @@ module.exports = {
     termsAcceptedAt: {
       type: 'ref',
       columnName: 'terms_accepted_at',
+    },
+    appearance: {
+      type: 'string',
+      isIn: Appearances,
+      defaultsTo: 'system',
+      columnName: 'appearance',
+    },
+    accentColor: {
+      type: 'string',
+      isIn: AccentColors,
+      defaultsTo: 'indigo',
+      columnName: 'accent_color',
+    },
+    density: {
+      type: 'string',
+      isIn: Densities,
+      defaultsTo: 'comfortable',
+      columnName: 'density',
+    },
+    isSidebarCollapsed: {
+      type: 'boolean',
+      defaultsTo: false,
+      columnName: 'is_sidebar_collapsed',
     },
     autoLogoutMode: {
       type: 'string',
