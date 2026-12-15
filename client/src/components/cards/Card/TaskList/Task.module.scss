@@ -21,10 +21,10 @@
 
   .wrapper {
     display: block;
-    font-size: 12px;
+    font-size: var(--card-task-font-size);
     line-height: 14px;
     overflow-wrap: break-word;
-    padding-bottom: 6px;
+    padding-bottom: var(--card-task-padding-bottom);
     padding-left: 14px;
 
     &:before {

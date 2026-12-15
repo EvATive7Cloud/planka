@@ -11,13 +11,13 @@
     box-shadow: 0 0 0 2px var(--focus-ring);
     color: var(--text-1);
     display: block;
-    font-size: 13px;
+    font-size: var(--list-header-font-size);
     font-weight: 500;
-    line-height: 18px;
+    line-height: var(--list-header-line-height);
     margin: 0;
     outline: none;
     overflow: hidden;
-    padding: 4px 8px;
+    padding: var(--list-header-name-padding-y) var(--list-header-name-padding-x);
     resize: none;
     width: 100%;
   }

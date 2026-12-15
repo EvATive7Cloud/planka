@@ -5,21 +5,21 @@
 
 :global(#app) {
   .search {
-    height: 28px;
+    height: var(--toolbar-control-height);
     max-width: 420px;
     transition: max-width 0.14s ease;
     width: 100%;
 
     input {
       border-radius: var(--radius-sm);
-      font-size: 13px;
-      height: 28px;
-      line-height: 26px;
+      font-size: var(--header-font-size);
+      height: var(--toolbar-control-height);
+      line-height: calc(var(--toolbar-control-height) - 2px);
       padding: 0 28px 0 10px;
     }
 
     :global(.icon) {
-      height: 28px;
+      height: var(--toolbar-control-height);
       line-height: 1;
     }
   }

@@ -5,7 +5,7 @@
 
 :global(#app) {
   .fieldWrapper {
-    margin-bottom: 8px;
+    margin-bottom: var(--card-gap);
 
     textarea.field {
       background: var(--bg-card);
@@ -14,12 +14,12 @@
       box-shadow: var(--shadow-1);
       color: var(--text-1);
       display: block;
-      font-size: 13px;
+      font-size: var(--card-title-font-size);
       line-height: 1.45;
       margin: 0;
       outline: none;
       overflow: hidden;
-      padding: 8px 10px;
+      padding: var(--add-card-padding-y) var(--add-card-padding-x);
       resize: none;
       transition: border-color 140ms ease, box-shadow 140ms ease;
       width: 100%;

@@ -24,6 +24,10 @@ import styles from './GridView.module.scss';
 const GridView = React.memo(
   ({ cardIds, isCardsFetching, isAllCardsFetched, onCardsFetch, onCardCreate, onCardPaste }) => {
     const clipboard = useSelector(selectors.selectClipboard);
+    const density = useSelector((state) => {
+      const user = selectors.selectCurrentUser(state);
+      return user ? user.density : 'comfortable';
+    });
 
     const { canAddCard, canPasteCard } = useSelector((state) => {
       const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
@@ -56,11 +60,12 @@ const GridView = React.memo(
       setIsAddCardOpened(false);
     }, []);
 
-    const columns = Math.floor(windowWidth / 300); // TODO: move to constant?
+    const isCompact = density === 'compact';
+    const columns = Math.max(1, Math.floor(windowWidth / (isCompact ? 240 : 300))); // TODO: move to constant?
 
     return (
       <div className={styles.wrapper}>
-        <Masonry columns={columns} spacing={20}>
+        <Masonry columns={columns} spacing={isCompact ? 10 : 20}>
           {canAddCard &&
             (onCardCreate && isAddCardOpened ? (
               <div className={styles.card}>

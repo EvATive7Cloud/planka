@@ -57,10 +57,10 @@
   }
 
   .wrapperSmall {
-    font-size: 12px;
-    height: 28px;
-    padding: 8px 0;
-    width: 28px;
+    font-size: var(--avatar-small-font-size);
+    height: var(--avatar-small-size);
+    padding: var(--avatar-small-padding-y) 0;
+    width: var(--avatar-small-size);
   }
 
   .wrapperMedium {

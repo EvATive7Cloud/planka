@@ -8,18 +8,18 @@
     align-items: center;
     display: flex;
     flex: 0 0 auto;
-    min-height: 28px;
+    min-height: var(--toolbar-control-height);
 
     &:first-child {
-      padding-left: 12px;
+      padding-left: var(--toolbar-edge-padding);
     }
 
     &:last-child {
-      padding-right: 12px;
+      padding-right: var(--toolbar-edge-padding);
     }
 
     &:not(:last-child) {
-      margin-right: 8px;
+      margin-right: var(--toolbar-gap);
     }
   }
 
@@ -30,13 +30,13 @@
   .actions {
     align-items: center;
     display: flex;
-    min-height: 28px;
+    min-height: var(--toolbar-control-height);
   }
 
   .memberships {
     align-items: center;
     display: inline-flex;
-    margin-right: 10px;
+    margin-right: var(--toolbar-memberships-gap);
   }
 
   .contextTitle {
@@ -46,11 +46,11 @@
     border-radius: var(--radius-sm);
     color: var(--text-1);
     display: inline-flex;
-    font-size: 12.5px;
+    font-size: var(--toolbar-font-size);
     font-weight: 500;
-    height: 28px;
+    height: var(--toolbar-control-height);
     line-height: 1;
-    padding: 0 10px;
+    padding: 0 var(--toolbar-control-padding-x);
   }
 
   .contextTitleIcon {
@@ -61,7 +61,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     -ms-overflow-style: none;
-    padding: 3px 0;
+    padding: var(--toolbar-padding-y) 0;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {

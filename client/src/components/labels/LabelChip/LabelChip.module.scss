@@ -28,7 +28,7 @@
   }
 
   .wrapperNameless {
-    width: 40px;
+    width: var(--label-nameless-width);
   }
 
   .wrapperHoverable:hover {
@@ -48,20 +48,20 @@
     border-radius: var(--radius-pill);
     color: var(--text-2);
     display: inline-flex;
-    font-size: 11px;
-    gap: 4px;
-    line-height: 18px;
+    font-size: var(--label-tiny-font-size);
+    gap: var(--label-tiny-gap);
+    line-height: var(--label-tiny-line-height);
     max-width: 150px;
     overflow: hidden;
-    padding: 0 7px 0 5px;
+    padding: var(--label-tiny-padding);
     text-shadow: none;
   }
 
   .dot {
     border-radius: 50%;
     flex: 0 0 auto;
-    height: 7px;
-    width: 7px;
+    height: var(--label-tiny-dot-size);
+    width: var(--label-tiny-dot-size);
   }
 
   .tinyText {

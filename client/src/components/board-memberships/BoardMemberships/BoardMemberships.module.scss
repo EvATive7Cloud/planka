@@ -28,13 +28,13 @@
     cursor: pointer;
     display: inline-flex;
     font-family: inherit;
-    gap: 5px;
-    height: 28px;
+    gap: var(--toolbar-chip-gap);
+    height: var(--toolbar-control-height);
     justify-content: center;
     line-height: 1;
-    margin-right: 8px;
-    min-width: 28px;
-    padding: 0 7px;
+    margin-right: var(--toolbar-gap);
+    min-width: var(--toolbar-control-height);
+    padding: 0 var(--toolbar-members-padding-x);
     transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
 
     &:hover {

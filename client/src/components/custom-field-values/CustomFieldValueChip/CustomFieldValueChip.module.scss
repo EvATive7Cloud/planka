@@ -34,10 +34,10 @@
   /* Sizes */
 
   .wrapperTiny {
-    font-size: 12px;
-    line-height: 20px;
+    font-size: var(--chip-tiny-font-size);
+    line-height: var(--chip-tiny-line-height);
     max-width: 176px;
-    padding: 0px 6px;
+    padding: 0px var(--chip-tiny-padding-x);
   }
 
   .wrapperSmall {

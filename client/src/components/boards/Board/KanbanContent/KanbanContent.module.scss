@@ -13,8 +13,8 @@
     display: block;
     fill: var(--text-2);
     font-weight: 500;
-    height: 38px;
-    padding: 8px 12px;
+    height: var(--add-list-button-height);
+    padding: var(--add-list-button-padding-y) var(--add-list-button-padding-x);
     text-align: left;
     transition: background 85ms ease-in, opacity 40ms ease-in,
       border-color 85ms ease-in;
@@ -32,15 +32,15 @@
   }
 
   .addListButtonIcon {
-    height: 20px;
+    height: var(--add-list-button-icon-size);
     padding: 0.64px;
-    width: 20px;
+    width: var(--add-list-button-icon-size);
   }
 
   .addListButtonText {
     display: inline-block;
-    font-size: 14px;
-    line-height: 20px;
+    font-size: var(--add-list-button-font-size);
+    line-height: var(--add-list-button-line-height);
     vertical-align: top;
   }
 
@@ -68,7 +68,7 @@
     min-width: 0;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 8px 16px 10px;
+    padding: var(--board-padding-top) var(--board-padding-x) var(--board-padding-bottom);
     scrollbar-color: var(--border-2) transparent;
     scrollbar-width: thin;
   }

@@ -17,11 +17,11 @@
     align-items: center;
     color: var(--text-2);
     display: inline-flex;
-    font-size: 11.5px;
+    font-size: var(--card-meta-font-size);
     font-variant-numeric: tabular-nums;
     gap: 3px;
-    height: 18px;
-    line-height: 18px;
+    height: var(--card-meta-height);
+    line-height: var(--card-meta-height);
     max-width: 176px;
     outline: none;
     overflow: hidden;
@@ -33,12 +33,12 @@
     :global(.icon) {
       align-items: center;
       display: inline-flex;
-      font-size: 11px;
-      height: 13px;
+      font-size: var(--card-meta-sem-icon-size);
+      height: var(--card-meta-icon-size);
       justify-content: center;
       line-height: 1;
       margin: 0;
-      width: 13px;
+      width: var(--card-meta-icon-size);
     }
   }
 
@@ -55,7 +55,7 @@
     display: flex;
     flex: 1 1 auto;
     flex-wrap: wrap;
-    gap: 4px 8px;
+    gap: var(--card-attachments-gap-y) var(--card-attachments-gap-x);
     min-width: 0;
   }
 
@@ -63,7 +63,7 @@
     align-items: center;
     display: inline-flex;
     flex: 0 0 auto;
-    gap: 4px;
+    gap: var(--card-attachments-right-gap);
     justify-content: flex-end;
     line-height: 0;
     margin-left: auto;
@@ -72,7 +72,7 @@
   .compactRow {
     align-items: center;
     display: flex;
-    gap: 8px;
+    gap: var(--card-footer-gap);
     justify-content: space-between;
   }
 
@@ -87,14 +87,14 @@
 
   .coverWrapper {
     border-radius: 3px;
-    margin-bottom: 8px;
+    margin-bottom: var(--card-cover-margin-bottom);
     overflow: hidden;
   }
 
   .creatorDivider {
     background: var(--bg-surface-3);
     display: inline-block;
-    height: 24px;
+    height: var(--card-creator-divider-height);
     margin: 2px 2px 0 4px;
     width: 1px;
   }
@@ -102,9 +102,9 @@
   .footer {
     align-items: center;
     display: flex;
-    gap: 8px;
+    gap: var(--card-footer-gap);
     justify-content: space-between;
-    margin-top: 6px;
+    margin-top: var(--card-footer-margin-top);
   }
 
   .labels {
@@ -112,7 +112,7 @@
     display: flex;
     flex: 1 1 auto;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--card-labels-gap);
     max-width: 100%;
     min-width: 0;
     overflow: hidden;
@@ -120,22 +120,22 @@
 
   .labelsFull {
     flex: none;
-    margin-bottom: 4px;
+    margin-bottom: var(--card-labels-margin-bottom);
   }
 
   .metaIcon {
     display: block;
     flex: 0 0 auto;
-    height: 13px;
-    width: 13px;
+    height: var(--card-meta-icon-size);
+    width: var(--card-meta-icon-size);
   }
 
   .name {
     color: var(--text-1);
-    font-size: 13px;
+    font-size: var(--card-title-font-size);
     font-weight: 500;
-    line-height: 17px;
-    margin-bottom: 6px;
+    line-height: var(--card-title-line-height);
+    margin-bottom: var(--card-title-margin-bottom);
     word-wrap: break-word;
 
     &:last-child {
@@ -157,9 +157,9 @@
   .notification {
     background: #eb5a46;
     color: #fff;
-    font-size: 12px;
-    line-height: 20px;
-    padding: 0px 6px;
+    font-size: var(--card-notification-font-size);
+    line-height: var(--card-notification-line-height);
+    padding: 0px var(--card-notification-padding-x);
     border: none;
     border-radius: 3px;
     display: inline-block;

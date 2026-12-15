@@ -11,8 +11,8 @@
 
   .attachmentContent {
     color: var(--text-2);
-    font-size: 12px;
-    line-height: 20px;
+    font-size: var(--chip-tiny-font-size);
+    line-height: var(--chip-tiny-line-height);
     max-width: 176px;
     outline: none;
     overflow: hidden;
@@ -30,8 +30,15 @@
     white-space: nowrap;
 
     &:not(:last-child) {
-      margin-right: 20px;
+      margin-right: var(--inline-card-attachments-gap);
     }
+  }
+
+  .avatar > span {
+    font-size: var(--inline-avatar-font-size);
+    height: var(--inline-avatar-size);
+    padding: var(--inline-avatar-padding-y) 0;
+    width: var(--inline-avatar-size);
   }
 
   .descriptionText {
@@ -46,7 +53,7 @@
 
   .name {
     color: var(--text-1);
-    font-size: 14px;
+    font-size: var(--inline-card-name-font-size);
     max-width: 30%;
   }
 
@@ -64,9 +71,9 @@
   .notification {
     background: #eb5a46;
     color: #fff;
-    font-size: 12px;
-    line-height: 20px;
-    padding: 0px 6px;
+    font-size: var(--card-notification-font-size);
+    line-height: var(--card-notification-line-height);
+    padding: 0px var(--card-notification-padding-x);
     border: none;
     border-radius: 3px;
     outline: none;
@@ -76,6 +83,6 @@
   .wrapper {
     align-items: center;
     display: flex;
-    padding: 6px 8px;
+    padding: var(--inline-card-padding-y) var(--inline-card-padding-x);
   }
 }

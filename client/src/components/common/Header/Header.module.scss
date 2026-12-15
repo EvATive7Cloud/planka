@@ -13,14 +13,14 @@
     cursor: pointer;
     display: inline-flex;
     font-family: inherit;
-    font-size: 13px;
+    font-size: var(--header-font-size);
     font-weight: 600;
     gap: 4px;
-    height: 28px;
+    height: var(--header-control-height);
     line-height: 1;
     max-width: 240px;
     min-width: 0;
-    padding: 0 6px;
+    padding: 0 var(--header-crumb-padding-x);
     transition: background 0.12s ease, color 0.12s ease;
   }
 
@@ -71,14 +71,14 @@
     cursor: pointer;
     display: inline-flex;
     flex: 0 0 auto;
-    font-size: 13px;
-    height: 28px;
+    font-size: var(--header-font-size);
+    height: var(--header-control-height);
     justify-content: center;
     line-height: 1;
     padding: 0;
     position: relative;
     transition: background 120ms ease, color 120ms ease, transform 90ms ease;
-    width: 28px;
+    width: var(--header-control-height);
 
     &:active {
       transform: scale(0.94);
@@ -159,13 +159,13 @@
     cursor: pointer;
     display: inline-flex;
     font-family: inherit;
-    font-size: 13px;
+    font-size: var(--header-font-size);
     font-weight: 500;
-    height: 28px;
+    height: var(--header-control-height);
     line-height: 1;
     max-width: 220px;
     min-width: 0;
-    padding: 0 6px;
+    padding: 0 var(--header-crumb-padding-x);
     transition: background 0.12s ease, color 0.12s ease;
 
     &:hover {
@@ -204,7 +204,7 @@
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 500;
-    height: 18px;
+    height: var(--header-search-shortcut-height);
     justify-content: center;
     line-height: 1;
     padding: 0 5px;
@@ -224,8 +224,8 @@
     text-align: left;
     font-size: 12.5px;
     gap: 6px;
-    height: 28px;
-    margin: 0 12px;
+    height: var(--header-control-height);
+    margin: 0 var(--header-search-margin-x);
     padding: 0 5px 0 8px;
     transition: border-color 140ms ease, background 140ms ease;
 
@@ -244,10 +244,10 @@
 
   .separator {
     color: var(--text-3);
-    font-size: 13px;
-    height: 28px;
-    line-height: 28px;
-    padding: 0 4px;
+    font-size: var(--header-font-size);
+    height: var(--header-control-height);
+    line-height: var(--header-control-height);
+    padding: 0 var(--header-separator-padding-x);
   }
 
   .title {
@@ -261,7 +261,7 @@
   }
 
   .userName {
-    font-size: 13px;
+    font-size: var(--header-font-size);
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
@@ -280,7 +280,7 @@
     height: var(--header-height);
     justify-content: space-between;
     left: 0;
-    padding: 0 10px;
+    padding: 0 var(--header-padding-x);
     position: fixed;
     right: 0;
     top: 0;

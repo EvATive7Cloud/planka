@@ -5,7 +5,7 @@
 
 :global(#app) {
   .button {
-    min-height: 30px;
+    min-height: var(--add-list-control-height);
     white-space: nowrap;
   }
 
@@ -24,8 +24,8 @@
       border: 1px solid var(--border-1);
       border-radius: var(--radius-sm);
       color: var(--text-1);
-      font-size: 13px;
-      height: 34px;
+      font-size: var(--list-header-font-size);
+      height: var(--control-height);
       padding: 6px 10px;
       transition: border-color 140ms ease, box-shadow 140ms ease;
 
@@ -44,13 +44,13 @@
     box-shadow: none;
     color: var(--text-2);
     display: inline-flex;
-    font-size: 12.5px;
+    font-size: var(--toolbar-font-size);
     font-weight: 500;
     gap: 4px;
-    height: 30px;
+    height: var(--add-list-control-height);
     margin-left: auto;
     margin-right: 0;
-    min-height: 30px;
+    min-height: var(--add-list-control-height);
     overflow: hidden;
     padding: 0 8px;
     text-align: left;
@@ -74,7 +74,7 @@
     background: var(--bg-column);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
-    padding: 8px;
+    padding: var(--list-padding-x);
     width: var(--list-width);
   }
 }

@@ -67,7 +67,7 @@ const Masonry = React.memo(({ children, columns, spacing }) => {
         }
       });
     },
-    [children, handleChildResize], // eslint-disable-line react-hooks/exhaustive-deps
+    [children, spacing, handleChildResize], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const styledChildren = React.Children.map(

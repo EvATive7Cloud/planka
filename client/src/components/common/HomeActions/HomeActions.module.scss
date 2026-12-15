@@ -10,15 +10,15 @@
     flex: 0 0 auto;
 
     &:first-child {
-      padding-left: 20px;
+      padding-left: var(--home-actions-edge-padding);
     }
 
     &:last-child {
-      padding-right: 20px;
+      padding-right: var(--home-actions-edge-padding);
     }
 
     &:not(:last-child) {
-      margin-right: 20px;
+      margin-right: var(--home-actions-gap);
     }
   }
 
@@ -44,7 +44,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     -ms-overflow-style: none;
-    padding: 8px 0;
+    padding: var(--home-actions-padding-y) 0;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {

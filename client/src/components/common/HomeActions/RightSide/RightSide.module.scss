@@ -5,7 +5,7 @@
 
 :global(#app) {
   .action:not(:last-child) {
-    margin-right: 8px;
+    margin-right: var(--toolbar-gap);
   }
 
   .button {
@@ -16,15 +16,15 @@
     color: var(--text-2);
     cursor: pointer;
     display: inline-flex;
-    font-size: 13px;
-    height: 28px;
+    font-size: var(--header-font-size);
+    height: var(--toolbar-control-height);
     justify-content: center;
     line-height: 1;
     outline: none;
     padding: 0;
     transition: background 120ms ease, border-color 120ms ease, color 120ms ease,
       transform 90ms ease;
-    width: 30px;
+    width: var(--toolbar-button-width);
 
     :global(.icon) {
       margin: 0;

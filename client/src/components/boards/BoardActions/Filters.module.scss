@@ -13,13 +13,13 @@
     cursor: pointer;
     display: inline-flex;
     font-family: inherit;
-    font-size: 12px;
+    font-size: var(--font-size-small);
     font-weight: 500;
-    gap: 5px;
-    height: 28px;
+    gap: var(--toolbar-chip-gap);
+    height: var(--toolbar-control-height);
     line-height: 1;
     max-width: 180px;
-    padding: 0 8px;
+    padding: 0 var(--toolbar-chip-padding-x);
     transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
 
     &:hover {
@@ -69,7 +69,7 @@
   .chips {
     align-items: center;
     display: inline-flex;
-    gap: 6px;
+    gap: var(--toolbar-chips-gap);
     min-width: 0;
   }
 
@@ -86,9 +86,9 @@
     color: var(--text-3);
     cursor: pointer;
     font-family: inherit;
-    font-size: 12px;
+    font-size: var(--font-size-small);
     font-weight: 500;
-    height: 28px;
+    height: var(--toolbar-control-height);
     padding: 0 6px;
     transition: background 110ms ease, color 110ms ease;
     white-space: nowrap;
@@ -123,12 +123,12 @@
     cursor: pointer;
     display: inline-flex;
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: var(--toolbar-font-size);
     font-weight: 500;
-    gap: 5px;
-    height: 28px;
+    gap: var(--toolbar-chip-gap);
+    height: var(--toolbar-control-height);
     line-height: 1;
-    padding: 0 10px;
+    padding: 0 var(--toolbar-control-padding-x);
     transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
     white-space: nowrap;
 
@@ -168,11 +168,11 @@
     border: 1px solid var(--border-2);
     border-radius: var(--radius-sm);
     display: inline-flex;
-    gap: 5px;
-    height: 28px;
+    gap: var(--toolbar-chip-gap);
+    height: var(--toolbar-control-height);
     padding: 0 4px 0 7px;
     transition: border-color 140ms ease, box-shadow 140ms ease;
-    width: 180px;
+    width: var(--toolbar-search-width);
 
     &:focus-within {
       border-color: var(--accent);
@@ -217,11 +217,11 @@
     color: var(--text-2);
     cursor: pointer;
     display: inline-flex;
-    height: 28px;
+    height: var(--toolbar-control-height);
     justify-content: center;
     padding: 0;
     transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
-    width: 28px;
+    width: var(--toolbar-control-height);
 
     &:hover {
       background: var(--bg-hover);
@@ -242,9 +242,9 @@
     color: var(--text-1);
     flex: 1 1 auto;
     font-family: inherit;
-    font-size: 12px;
-    height: 26px;
-    line-height: 26px;
+    font-size: var(--font-size-small);
+    height: calc(var(--toolbar-control-height) - 2px);
+    line-height: calc(var(--toolbar-control-height) - 2px);
     min-width: 0;
     outline: none;
     padding: 0;
@@ -257,6 +257,6 @@
   .wrapper {
     align-items: center;
     display: flex;
-    gap: 6px;
+    gap: var(--toolbar-chips-gap);
   }
 }

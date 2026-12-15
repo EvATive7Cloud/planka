@@ -15,7 +15,7 @@
 
   .statusIcon {
     line-height: 1;
-    margin: 0 0 0 8px;
+    margin: var(--chip-status-icon-margin);
   }
 
   .wrapper {
@@ -35,9 +35,9 @@
   /* Sizes */
 
   .wrapperTiny {
-    font-size: 12px;
-    line-height: 20px;
-    padding: 0px 6px;
+    font-size: var(--chip-tiny-font-size);
+    line-height: var(--chip-tiny-line-height);
+    padding: 0px var(--chip-tiny-padding-x);
   }
 
   .wrapperSmall {
