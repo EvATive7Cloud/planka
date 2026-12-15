@@ -85,7 +85,11 @@ module.exports = {
     }
 
     const email = _.get(claims, sails.config.custom.oidcEmailAttribute);
-    const name = _.get(claims, sails.config.custom.oidcNameAttribute);
+    // Identity providers may omit the display name when first and last names are empty.
+    const name =
+      _.get(claims, sails.config.custom.oidcNameAttribute) ||
+      _.get(claims, sails.config.custom.oidcUsernameAttribute) ||
+      email;
 
     // Linking a local account requires a verified address from the configured issuer.
     if (!claims.sub || claims.email_verified !== true || !_.isString(email) || !email || !name) {

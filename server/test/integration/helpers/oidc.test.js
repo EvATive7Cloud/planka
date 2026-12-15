@@ -36,6 +36,12 @@ describe('OIDC account matching', () => {
     });
   });
 
+  it('matches when the identity provider omits the display name', async () => {
+    delete claims.name;
+    expect(await login()).to.include({ id: user.id, name: 'Local' });
+    claims.name = 'Remote';
+  });
+
   it('requires a verified email', async () => {
     claims.email_verified = false;
     expect(await login().tolerate('missingValues', () => null)).to.equal(null);
