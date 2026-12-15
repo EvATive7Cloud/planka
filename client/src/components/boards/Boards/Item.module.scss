@@ -5,22 +5,32 @@
 
 :global(#app) {
   .editButton:global(.ui.button) {
+    align-items: center;
     background: transparent;
     border: none;
+    border-radius: var(--radius-xs);
     box-shadow: none;
     color: var(--text-3);
-    line-height: 24px;
+    display: inline-flex;
+    height: 22px;
+    justify-content: center;
+    line-height: 1;
     margin: 0;
-    min-height: 24px;
+    min-height: 22px;
     opacity: 0;
     padding: 0;
     position: absolute;
-    right: 2px;
-    top: 3px;
-    width: 26px;
+    right: 4px;
+    top: 5px;
+    width: 22px;
+
+    :global(.icon) {
+      font-size: 11px;
+      margin: 0;
+    }
 
     &:hover {
-      background: var(--bg-hover);
+      background: var(--bg-active);
       color: var(--text-1);
     }
   }
@@ -28,11 +38,14 @@
   .link {
     cursor: pointer;
     display: block;
-    line-height: 18px;
-    padding: 6px 30px 6px 10px;
-    text-overflow: ellipsis;
-    max-width: 400px;
+    font-size: 12.5px;
+    height: 32px;
+    line-height: 32px;
+    max-width: 320px;
     overflow: hidden;
+    padding: 0 28px 0 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .name {
@@ -40,25 +53,26 @@
   }
 
   .notifications {
-    background: #eb5a46;
+    background: var(--danger);
     border: none;
-    border-radius: 3px;
+    border-radius: var(--radius-pill);
     color: #fff;
     display: inline-block;
     font-size: 10px;
-    line-height: 18px;
+    font-weight: 600;
+    line-height: 16px;
     margin-right: 6px;
     outline: none;
-    padding: 0px 6px;
-    transition: background 0.3s ease;
-    vertical-align: text-bottom;
+    padding: 0 5px;
+    transition: background 0.14s ease;
+    vertical-align: middle;
   }
 
   .tab {
     border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-    min-width: 90px;
+    min-width: 84px;
     position: relative;
-    transition: all 0.1s ease;
+    transition: background 0.12s ease, color 0.12s ease;
 
     &:hover {
       background: var(--bg-hover);

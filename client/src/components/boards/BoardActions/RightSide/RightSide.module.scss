@@ -5,48 +5,60 @@
 
 :global(#app) {
   .action:not(:last-child) {
-    margin-right: 10px;
+    margin-right: 8px;
   }
 
   .button {
+    align-items: center;
     background: var(--bg-surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
     color: var(--text-2);
     cursor: pointer;
-    display: inline-block;
-    font-size: 13px;
-    line-height: 20px;
+    display: inline-flex;
+    font-size: 12.5px;
+    height: 26px;
+    justify-content: center;
+    line-height: 1;
     outline: none;
-    padding: 5px 12px;
+    padding: 0;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    width: 28px;
+
+    :global(.icon) {
+      margin: 0;
+    }
 
     &:hover {
-      background: var(--bg-surface-3);
+      background: var(--bg-hover);
+      color: var(--text-1);
     }
   }
 
   .buttonGroup {
+    display: inline-flex;
+
     .button {
       border-radius: 0;
+      margin-left: -1px;
 
-      &:enabled {
-        background: var(--bg-surface);
-        color: var(--text-2);
-
-        &:hover {
-          background: var(--bg-hover);
-          color: var(--text-1);
-        }
+      &:disabled {
+        background: var(--bg-selected);
+        color: var(--accent);
+        cursor: default;
+        position: relative;
+        z-index: 1;
       }
 
       &:first-child {
-        border-top-left-radius: 3px;
-        border-bottom-left-radius: 3px;
+        border-bottom-left-radius: var(--radius-sm);
+        border-top-left-radius: var(--radius-sm);
+        margin-left: 0;
       }
 
       &:last-child {
-        border-top-right-radius: 3px;
-        border-bottom-right-radius: 3px;
+        border-bottom-right-radius: var(--radius-sm);
+        border-top-right-radius: var(--radius-sm);
       }
     }
   }

@@ -587,6 +587,16 @@
     color: var(--text-1);
   }
 
+  .ui.divider {
+    border-top-color: var(--border-1);
+    color: var(--text-3);
+
+    &.horizontal::before,
+    &.horizontal::after {
+      border-top-color: var(--border-1);
+    }
+  }
+
   /* Third-party widgets that ship their own surface colours */
 
   .react-datepicker {

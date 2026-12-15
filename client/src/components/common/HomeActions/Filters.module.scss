@@ -5,19 +5,28 @@
 
 :global(#app) {
   .search {
-    height: 32px;
-    transition: max-width 0.2s ease;
-    max-width: 500px;
+    height: 28px;
+    max-width: 420px;
+    transition: max-width 0.14s ease;
     width: 100%;
 
     input {
+      border-radius: var(--radius-sm);
       font-size: 13px;
+      height: 28px;
+      line-height: 26px;
+      padding: 0 28px 0 10px;
+    }
+
+    :global(.icon) {
+      height: 28px;
+      line-height: 28px;
     }
   }
 
   .searchInactive {
     color: var(--text-2);
-    max-width: 400px;
+    max-width: 320px;
 
     input {
       background: var(--bg-surface);
@@ -25,7 +34,7 @@
       color: var(--text-1);
 
       &::placeholder {
-        color: var(--text-2);
+        color: var(--text-3);
       }
     }
   }
