@@ -39,8 +39,12 @@
 
   .savedFilterTabs {
     align-items: center;
+    border-left: 1px solid var(--border-1);
     display: flex;
     gap: 4px;
+    margin-left: 4px;
+    min-width: 0;
+    padding-left: 8px;
     overflow-x: auto;
     scrollbar-width: none;
 

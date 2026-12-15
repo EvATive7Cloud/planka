@@ -757,28 +757,33 @@ const Filters = React.memo(() => {
             </button>
           </SavedFiltersPopup>
         </span>
-      </div>
-      <div className={styles.savedFilterTabs}>
-        <button
-          type="button"
-          className={classNames(styles.savedFilterTab, !hasFilter && styles.savedFilterTabActive)}
-          onClick={handleAllSavedFiltersClick}
-        >
-          {t('common.all')}
-        </button>
-        {savedFilters.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={classNames(
-              styles.savedFilterTab,
-              item.id === activeSavedFilterId && styles.savedFilterTabActive,
-            )}
-            onClick={() => handleSavedFilterApply(item)}
-          >
-            {item.name}
-          </button>
-        ))}
+        {savedFilters.length > 0 && (
+          <div className={styles.savedFilterTabs}>
+            <button
+              type="button"
+              className={classNames(
+                styles.savedFilterTab,
+                !hasFilter && styles.savedFilterTabActive,
+              )}
+              onClick={handleAllSavedFiltersClick}
+            >
+              {t('common.all')}
+            </button>
+            {savedFilters.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={classNames(
+                  styles.savedFilterTab,
+                  item.id === activeSavedFilterId && styles.savedFilterTabActive,
+                )}
+                onClick={() => handleSavedFilterApply(item)}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
