@@ -22,6 +22,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+    transition: opacity 120ms ease, transform 90ms ease;
     vertical-align: top;
     white-space: nowrap;
   }

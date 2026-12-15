@@ -15,7 +15,7 @@
     position: absolute;
     right: 0;
     top: 0;
-    transition: filter 0.14s ease;
+    transition: filter 160ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 
     &::after {
       background: #000;
@@ -142,10 +142,14 @@
     border-radius: var(--radius-lg);
     overflow: hidden;
     position: relative;
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
 
     &:hover {
+      transform: translateY(-2px);
+
       .cover {
-        filter: brightness(0.8);
+        filter: brightness(0.86);
+        transform: scale(1.03);
       }
 
       .description {

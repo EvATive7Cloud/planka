@@ -42,6 +42,7 @@
   }
 
   .boards {
+    animation: plankaSlideUpFade 140ms cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -83,11 +84,17 @@
     justify-content: center;
     line-height: 1;
     margin: 0;
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
     width: 12px;
+  }
+
+  .caretIconExpanded {
+    transform: rotate(90deg);
   }
 
   .collapsedProjectLink {
     align-items: center;
+    animation: plankaFadeIn 150ms ease;
     background: var(--bg-surface-2);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
@@ -98,13 +105,18 @@
     height: 30px;
     justify-content: center;
     margin: 0 auto;
-    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease,
+      transform 90ms ease;
     width: 30px;
 
     &:hover {
       background: var(--bg-hover);
       border-color: var(--border-2);
       color: var(--text-1);
+    }
+
+    &:active {
+      transform: scale(0.94);
     }
   }
 
@@ -232,8 +244,11 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     line-height: 16px;
+    overflow: hidden;
     padding: 6px 6px 4px;
+    text-overflow: ellipsis;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .sectionTitle {
@@ -241,6 +256,9 @@
     font-size: 12px;
     font-weight: 600;
     line-height: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .settingsButton {
@@ -332,9 +350,10 @@
     display: flex;
     flex-direction: column;
     left: 0;
+    overflow: hidden;
     position: fixed;
     top: var(--header-height);
-    transition: width 0.14s ease;
+    transition: width 180ms cubic-bezier(0.16, 1, 0.3, 1);
     width: var(--sidebar-width);
     z-index: 15;
   }

@@ -22,7 +22,8 @@
     line-height: 1;
     outline: none;
     padding: 0;
-    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease,
+      transform 90ms ease;
     width: 28px;
 
     :global(.icon) {
@@ -32,6 +33,10 @@
     &:hover {
       background: var(--bg-hover);
       color: var(--text-1);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.95);
     }
   }
 

@@ -127,8 +127,11 @@ const ProjectItem = React.memo(
           >
             <Icon
               fitted
-              name={isProjectExpanded ? 'caret down' : 'caret right'}
-              className={styles.caretIcon}
+              name="caret right"
+              className={classNames(
+                styles.caretIcon,
+                isProjectExpanded && styles.caretIconExpanded,
+              )}
             />
           </button>
           <Link to={projectTarget} className={styles.projectLink} title={project.name}>

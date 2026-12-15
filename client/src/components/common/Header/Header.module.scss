@@ -48,8 +48,12 @@
     line-height: 1;
     padding: 0;
     position: relative;
-    transition: background 0.12s ease, color 0.12s ease;
+    transition: background 120ms ease, color 120ms ease, transform 90ms ease;
     width: 28px;
+
+    &:active {
+      transform: scale(0.94);
+    }
 
     :global(.icon) {
       align-items: center;
@@ -188,6 +192,11 @@
     height: 28px;
     margin: 0 12px;
     padding: 0 5px 0 8px;
+    transition: border-color 140ms ease, background 140ms ease;
+
+    &:hover {
+      border-color: var(--border-2);
+    }
   }
 
   .searchText {
