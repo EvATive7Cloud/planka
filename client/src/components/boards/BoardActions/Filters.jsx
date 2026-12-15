@@ -9,23 +9,16 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Icon } from 'semantic-ui-react';
 import { useDidUpdate } from '../../../lib/hooks';
 import { usePopup } from '../../../lib/popup';
-import { Input, Tooltip } from '../../../lib/custom-ui';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import api from '../../../api';
-import { useNestedRef } from '../../../hooks';
 import { BoardViews, DueFilterModes, LabelFilterModes } from '../../../constants/Enums';
 import UserAvatar from '../../users/UserAvatar';
-import BoardMembershipsStep from '../../board-memberships/BoardMembershipsStep';
 import LabelChip from '../../labels/LabelChip';
-import LabelsStep from '../../labels/LabelsStep';
-import ListsFilterStep from '../../lists/ListsFilterStep';
-import SaveFilterStep from './SaveFilterStep';
-import SavedFiltersStep from './SavedFiltersStep';
+import FilterMenuStep from './FilterMenuStep';
 import {
   clearLastFilter,
   clearSavedFilters,
@@ -50,29 +43,82 @@ const toSavedFilterFromServer = (item) => ({
   ...normalizeFilter(item.criteria || {}),
 });
 
-const FilterListChip = React.memo(({ id, onClick }) => {
+const DUE_FILTER_TRANSLATION_KEYS = {
+  [DueFilterModes.OVERDUE]: 'common.dueFilterOverdue',
+  [DueFilterModes.TODAY]: 'common.dueFilterToday',
+  [DueFilterModes.THIS_WEEK]: 'common.dueFilterThisWeek',
+  [DueFilterModes.NO_DUE_DATE]: 'common.dueFilterNoDueDate',
+  [DueFilterModes.DUE_COMPLETED]: 'common.dueFilterCompleted',
+};
+
+function CloseIcon() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={styles.chipCloseIcon}
+    >
+      <path d="M3 3l6 6M9 3l-6 6" />
+    </svg>
+  );
+}
+
+const FilterUserChip = React.memo(({ id, onRemove }) => {
+  const selectUserById = useMemo(() => selectors.makeSelectUserById(), []);
+  const user = useSelector((state) => selectUserById(state, id));
+
+  const handleClick = useCallback(() => {
+    onRemove(id);
+  }, [id, onRemove]);
+
+  if (!user) {
+    return null;
+  }
+
+  return (
+    <button type="button" className={styles.chip} title={user.name} onClick={handleClick}>
+      <UserAvatar id={id} size="tiny" className={styles.chipAvatar} />
+      <span className={styles.chipText}>{user.name}</span>
+      <CloseIcon />
+    </button>
+  );
+});
+
+FilterUserChip.propTypes = {
+  id: PropTypes.string.isRequired,
+  onRemove: PropTypes.func.isRequired,
+};
+
+const FilterListChip = React.memo(({ id, onRemove }) => {
   const selectListById = useMemo(() => selectors.makeSelectListById(), []);
   const list = useSelector((state) => selectListById(state, id));
   const [t] = useTranslation();
 
   const handleClick = useCallback(() => {
-    onClick(id);
-  }, [id, onClick]);
+    onRemove(id);
+  }, [id, onRemove]);
 
   if (!list) {
     return null;
   }
 
+  const label = list.name || t(`common.${list.type}`);
+
   return (
-    <button type="button" className={styles.filterButton} onClick={handleClick}>
-      <span className={styles.filterLabel}>{list.name || t(`common.${list.type}`)}</span>
+    <button type="button" className={styles.chip} title={label} onClick={handleClick}>
+      <span className={styles.chipText}>{label}</span>
+      <CloseIcon />
     </button>
   );
 });
 
 FilterListChip.propTypes = {
   id: PropTypes.string.isRequired,
-  onClick: PropTypes.func.isRequired,
+  onRemove: PropTypes.func.isRequired,
 };
 
 const Filters = React.memo(() => {
@@ -92,13 +138,12 @@ const Filters = React.memo(() => {
   const dispatch = useDispatch();
   const [t] = useTranslation();
   const [search, setSearch] = useState(board.search);
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [isSearchExpanded, setIsSearchExpanded] = useState(Boolean(board.search));
   const [savedFilters, setSavedFilters] = useState([]);
-  // Cache-buster for the localStorage last-filter snapshot. Bumping it after a
-  // write re-runs the memo that reads it, which is all the syncing it needs —
-  // nothing here watches storage, so another window's snapshot never arrives
-  // uninvited.
+  // Cache-buster for the localStorage last-filter snapshot.
   const [storageRev, setStorageRev] = useState(0);
+
+  const searchInputRef = useRef(null);
 
   const debouncedSearch = useMemo(
     () =>
@@ -108,12 +153,9 @@ const Filters = React.memo(() => {
     [dispatch],
   );
 
-  const [searchFieldRef, handleSearchFieldRef] = useNestedRef('inputRef');
-
   // The `f` shortcut asks for the caret through the store, since it fires from
   // outside this tree. Watching the counter rather than a flag means a second
-  // press brings the focus back even though nothing else changed. The ref
-  // starts at the current value so arriving on a board does not steal focus.
+  // press brings the focus back even though nothing else changed.
   const filterFocusNonce = useSelector(selectors.selectFilterFocusNonce);
   const handledFocusNonceRef = useRef(filterFocusNonce);
 
@@ -123,11 +165,18 @@ const Filters = React.memo(() => {
     }
 
     handledFocusNonceRef.current = filterFocusNonce;
+    setIsSearchExpanded(true);
 
-    if (searchFieldRef.current) {
-      searchFieldRef.current.focus();
+    if (searchInputRef.current) {
+      searchInputRef.current.focus();
     }
-  }, [filterFocusNonce, searchFieldRef]);
+  }, [filterFocusNonce]);
+
+  useEffect(() => {
+    if (isSearchExpanded && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [isSearchExpanded]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -221,8 +270,6 @@ const Filters = React.memo(() => {
     [labelIds, excludedLabelIds],
   );
 
-  // Everything the board is currently filtered by, in the shape the storage
-  // helpers read and write.
   const currentFilter = useMemo(
     () => ({
       userIds,
@@ -245,16 +292,21 @@ const Filters = React.memo(() => {
     !!dueFilter ||
     currentFilter.search.length > 0;
 
-  // Only looked up while the board is unfiltered, and only to decide whether
-  // the restore button is worth showing. Reading it never applies it.
+  const isListView = board.view === BoardViews.LIST;
+  const labelsCount = labelIds.length + excludedLabelIds.length;
+  const activeFilterCount =
+    userIds.length +
+    labelsCount +
+    (isListView ? listIds.length : 0) +
+    (board.filterNoMember ? 1 : 0) +
+    (dueFilter ? 1 : 0);
+
   const lastFilter = useMemo(
     () => (hasFilter ? null : readLastFilter(currentUserId, board.id)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [board.id, currentUserId, hasFilter, storageRev],
   );
 
-  // Which saved filter, if any, matches the board exactly. Drives both the
-  // highlight in the list and the second-click-to-deactivate behaviour.
   const activeSavedFilterId = useMemo(() => {
     const match = savedFilters.find(
       (item) =>
@@ -270,9 +322,6 @@ const Filters = React.memo(() => {
     return match && match.id;
   }, [currentFilter, savedFilters]);
 
-  // Taking a filter apart chip by chip says "these values are not what I
-  // want", so every such deselect drops the recall snapshot. Only the clear
-  // button, which sets the snapshot on its way out, preserves it.
   const invalidateLastFilter = useCallback(() => {
     clearLastFilter(currentUserId, board.id);
     setStorageRev((prevStorageRev) => prevStorageRev + 1);
@@ -281,10 +330,10 @@ const Filters = React.memo(() => {
   const cancelSearch = useCallback(() => {
     debouncedSearch.cancel();
     setSearch('');
+    setIsSearchExpanded(false);
     dispatch(entryActions.searchInCurrentBoard(''));
     invalidateLastFilter();
-    searchFieldRef.current.blur();
-  }, [dispatch, debouncedSearch, invalidateLastFilter, searchFieldRef]);
+  }, [dispatch, debouncedSearch, invalidateLastFilter]);
 
   const handleUserSelect = useCallback(
     (userId) => {
@@ -292,10 +341,6 @@ const Filters = React.memo(() => {
     },
     [dispatch],
   );
-
-  const handleCurrentUserSelect = useCallback(() => {
-    dispatch(entryActions.addUserToFilterInCurrentBoard(currentUserId));
-  }, [currentUserId, dispatch]);
 
   const handleUserDeselect = useCallback(
     (userId) => {
@@ -305,17 +350,16 @@ const Filters = React.memo(() => {
     [dispatch, invalidateLastFilter],
   );
 
-  const handleUserClick = useCallback(
-    ({
-      currentTarget: {
-        dataset: { id: userId },
-      },
-    }) => {
-      dispatch(entryActions.removeUserFromFilterInCurrentBoard(userId));
+  const isOnlyMine = userIds.includes(currentUserId);
+
+  const handleToggleOnlyMine = useCallback(() => {
+    if (isOnlyMine) {
+      dispatch(entryActions.removeUserFromFilterInCurrentBoard(currentUserId));
       invalidateLastFilter();
-    },
-    [dispatch, invalidateLastFilter],
-  );
+    } else {
+      dispatch(entryActions.addUserToFilterInCurrentBoard(currentUserId));
+    }
+  }, [currentUserId, dispatch, invalidateLastFilter, isOnlyMine]);
 
   const handleListSelect = useCallback(
     (listId) => {
@@ -348,8 +392,6 @@ const Filters = React.memo(() => {
     (labelId, mode) => {
       dispatch(entryActions.updateLabelFilterInCurrentBoard(labelId, mode));
 
-      // Switching a label between include and exclude is still filtering;
-      // only dropping it altogether counts as a deselect.
       if (mode === LabelFilterModes.NONE) {
         invalidateLastFilter();
       }
@@ -365,17 +407,22 @@ const Filters = React.memo(() => {
     [dispatch, invalidateLastFilter],
   );
 
+  const handleDueFilterClear = useCallback(() => {
+    dispatch(entryActions.updateDueFilterInCurrentBoard(null));
+    invalidateLastFilter();
+  }, [dispatch, invalidateLastFilter]);
+
+  const handleSearchOpenClick = useCallback(() => {
+    setIsSearchExpanded(true);
+  }, []);
+
   const handleSearchChange = useCallback(
-    (_, { value }) => {
+    ({ currentTarget: { value } }) => {
       setSearch(value);
       debouncedSearch(value);
     },
     [debouncedSearch],
   );
-
-  const handleSearchFocus = useCallback(() => {
-    setIsSearchFocused(true);
-  }, []);
 
   const handleSearchKeyDown = useCallback(
     (event) => {
@@ -387,14 +434,12 @@ const Filters = React.memo(() => {
   );
 
   const handleSearchBlur = useCallback(() => {
-    setIsSearchFocused(false);
-  }, []);
+    if (!search) {
+      setIsSearchExpanded(false);
+    }
+  }, [search]);
 
-  const handleCancelSearchClick = useCallback(() => {
-    cancelSearch();
-  }, [cancelSearch]);
-
-  const handleNoMemberClick = useCallback(() => {
+  const handleNoMemberToggle = useCallback(() => {
     if (board.filterNoMember) {
       dispatch(entryActions.removeNoMemberFromFilterInCurrentBoard());
       invalidateLastFilter();
@@ -403,9 +448,6 @@ const Filters = React.memo(() => {
     }
   }, [board.filterNoMember, dispatch, invalidateLastFilter]);
 
-  // Take the board back to unfiltered, one existing entry action per
-  // dimension — the same path the controls above use, so other sessions see
-  // it exactly as they always have.
   const clearCurrentFilter = useCallback(() => {
     userIds.forEach((userId) => {
       dispatch(entryActions.removeUserFromFilterInCurrentBoard(userId));
@@ -429,6 +471,7 @@ const Filters = React.memo(() => {
 
     debouncedSearch.cancel();
     setSearch('');
+    setIsSearchExpanded(false);
 
     if (board.search) {
       dispatch(entryActions.searchInCurrentBoard(''));
@@ -445,9 +488,6 @@ const Filters = React.memo(() => {
     userIds,
   ]);
 
-  // The mirror image, used by both the restore button and the saved-filter
-  // list. "No member" goes first because setting it clears the member
-  // selection, which would otherwise undo the users we just added.
   const applyFilter = useCallback(
     (filter) => {
       if (filter.noMember) {
@@ -477,14 +517,13 @@ const Filters = React.memo(() => {
       if (filter.search) {
         debouncedSearch.cancel();
         setSearch(filter.search);
+        setIsSearchExpanded(true);
         dispatch(entryActions.searchInCurrentBoard(filter.search));
       }
     },
     [debouncedSearch, dispatch],
   );
 
-  // Clearing everything at once leaves the snapshot behind, so the very next
-  // click of the restore button can put it back.
   const handleClearClick = useCallback(() => {
     writeLastFilter(currentUserId, board.id, currentFilter);
     clearCurrentFilter();
@@ -497,8 +536,6 @@ const Filters = React.memo(() => {
     }
   }, [applyFilter, lastFilter]);
 
-  // Saved filters replace rather than merge. Picking the one already on the
-  // board turns it off instead, so the same row toggles both ways.
   const handleSavedFilterApply = useCallback(
     (item) => {
       clearCurrentFilter();
@@ -555,236 +592,168 @@ const Filters = React.memo(() => {
     [accessToken, board.id, currentFilter, savedFilters],
   );
 
-  const handleAllSavedFiltersClick = useCallback(() => {
-    if (hasFilter) {
-      clearCurrentFilter();
-    }
-  }, [clearCurrentFilter, hasFilter]);
-
   useDidUpdate(() => {
     setSearch(board.search);
+    if (board.search) {
+      setIsSearchExpanded(true);
+    }
   }, [board.search]);
 
-  const BoardMembershipsPopup = usePopup(BoardMembershipsStep);
-  const LabelsPopup = usePopup(LabelsStep);
-  const ListsFilterPopup = usePopup(ListsFilterStep);
-  const SaveFilterPopup = usePopup(SaveFilterStep);
-  const SavedFiltersPopup = usePopup(SavedFiltersStep);
-
-  const isSearchActive = search || isSearchFocused;
-  const isListView = board.view === BoardViews.LIST;
+  const FilterMenuPopup = usePopup(FilterMenuStep);
+  const showSearchInput = isSearchExpanded || Boolean(search);
 
   return (
-    <div className={styles.filters}>
-      <div className={styles.filterRow}>
-        <span className={styles.filter}>
-          <BoardMembershipsPopup
-            currentUserIds={userIds}
-            title="common.filterByMembers"
-            onUserSelect={handleUserSelect}
-            onUserDeselect={handleUserDeselect}
+    <div className={styles.wrapper}>
+      <FilterMenuPopup
+        userIds={userIds}
+        labelModes={labelModes}
+        labelsCount={labelsCount}
+        listIds={listIds}
+        isListView={isListView}
+        noMember={!!board.filterNoMember}
+        isOnlyMine={isOnlyMine}
+        withCurrentUserSelector={withCurrentUserSelector}
+        dueFilter={dueFilter}
+        hasFilter={hasFilter}
+        hasLastFilter={!!lastFilter}
+        savedFilters={savedFilters}
+        activeSavedFilterId={activeSavedFilterId}
+        onToggleOnlyMine={handleToggleOnlyMine}
+        onToggleNoMember={handleNoMemberToggle}
+        onUserSelect={handleUserSelect}
+        onUserDeselect={handleUserDeselect}
+        onLabelModeChange={handleLabelModeChange}
+        onListSelect={handleListSelect}
+        onListDeselect={handleListDeselect}
+        onDueFilterChange={handleDueFilterChange}
+        onClear={handleClearClick}
+        onRestore={handleRestoreClick}
+        onSaveFilter={handleSaveFilter}
+        onSavedFilterApply={handleSavedFilterApply}
+        onSavedFilterRemove={handleSavedFilterRemove}
+      >
+        <button
+          type="button"
+          className={classNames(
+            styles.filterTrigger,
+            activeFilterCount > 0 && styles.filterTriggerActive,
+          )}
+        >
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={styles.filterTriggerIcon}
           >
-            <button type="button" className={styles.filterButton}>
-              <span className={styles.filterTitle}>{`${t('common.members')}:`}</span>
-              {userIds.length === 0 && (
-                <span className={styles.filterLabel}>{t('common.all')}</span>
-              )}
+            <path d="M2.25 3.25h11.5L9.5 8.25v4l-3 1.5v-5.5L2.25 3.25z" />
+          </svg>
+          <span>{t('common.filter')}</span>
+          {activeFilterCount > 0 && <span className={styles.filterBadge}>{activeFilterCount}</span>}
+        </button>
+      </FilterMenuPopup>
+
+      {activeFilterCount > 0 && (
+        <div className={styles.chips}>
+          {board.filterNoMember && (
+            <button type="button" className={styles.chip} onClick={handleNoMemberToggle}>
+              <span className={styles.chipText}>{t('common.noMember')}</span>
+              <CloseIcon />
             </button>
-          </BoardMembershipsPopup>
-          <button
-            type="button"
-            className={classNames(styles.filterButton, styles.filterLabel)}
-            onClick={handleNoMemberClick}
-          >
-            {t('common.noMember')}
-          </button>
-          {userIds.length === 0 && withCurrentUserSelector && (
-            <Tooltip content={t('action.filterByCurrentUser')}>
-              <button
-                type="button"
-                className={styles.filterButton}
-                onClick={handleCurrentUserSelect}
-              >
-                <span className={styles.filterLabel}>
-                  <Icon fitted name="target" className={styles.filterLabelIcon} />
-                </span>
-              </button>
-            </Tooltip>
           )}
           {userIds.map((userId) => (
-            <span key={userId} className={styles.filterItem}>
-              <UserAvatar id={userId} size="tiny" onClick={handleUserClick} />
-            </span>
+            <FilterUserChip key={userId} id={userId} onRemove={handleUserDeselect} />
           ))}
-        </span>
-        <span className={styles.filter}>
-          <LabelsPopup
-            currentIds={[]}
-            currentModes={labelModes}
-            isFilterModeEnabled
-            title="common.filterByLabels"
-            onModeChange={handleLabelModeChange}
-          >
-            <button type="button" className={styles.filterButton}>
-              <span className={styles.filterTitle}>{`${t('common.labels')}:`}</span>
-              {labelIds.length === 0 && excludedLabelIds.length === 0 && (
-                <span className={styles.filterLabel}>{t('common.all')}</span>
-              )}
-            </button>
-          </LabelsPopup>
           {labelIds.map((labelId) => (
-            <span key={labelId} className={styles.filterItem}>
+            <span key={labelId} className={styles.labelChipItem}>
               <LabelChip id={labelId} size="small" onClick={handleLabelClick} />
             </span>
           ))}
           {excludedLabelIds.map((labelId) => (
-            <span key={labelId} className={styles.filterItem}>
+            <span key={labelId} className={styles.labelChipItem}>
               <LabelChip id={labelId} size="small" isExcluded onClick={handleLabelClick} />
             </span>
           ))}
-        </span>
-        {isListView && (
-          <span className={styles.filter}>
-            <ListsFilterPopup
-              currentIds={listIds}
-              title="common.filterByLists"
-              onSelect={handleListSelect}
-              onDeselect={handleListDeselect}
-            >
-              <button type="button" className={styles.filterButton}>
-                <span className={styles.filterTitle}>{`${t('common.lists')}:`}</span>
-                {listIds.length === 0 && (
-                  <span className={styles.filterLabel}>{t('common.all')}</span>
-                )}
-              </button>
-            </ListsFilterPopup>
-            {listIds.map((listId) => (
-              <FilterListChip key={listId} id={listId} onClick={handleListDeselect} />
+          {isListView &&
+            listIds.map((listId) => (
+              <FilterListChip key={listId} id={listId} onRemove={handleListDeselect} />
             ))}
-          </span>
-        )}
-        <span className={styles.filter}>
-          <span className={styles.filterTitle}>{`${t('common.dueFilter')}:`}</span>
-          <select
-            value={dueFilter || ''}
-            title={t('common.dueFilter')}
-            className={styles.dueSelect}
-            onChange={handleDueFilterChange}
+          {dueFilter && (
+            <button type="button" className={styles.chip} onClick={handleDueFilterClear}>
+              <span className={styles.chipText}>
+                {`${t('common.dueFilter')}: ${t(DUE_FILTER_TRANSLATION_KEYS[dueFilter])}`}
+              </span>
+              <CloseIcon />
+            </button>
+          )}
+          <button type="button" className={styles.clearButton} onClick={handleClearClick}>
+            {t('common.filterClear')}
+          </button>
+        </div>
+      )}
+
+      {showSearchInput ? (
+        <div className={styles.searchBox}>
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.55"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={styles.searchBoxIcon}
           >
-            <option value="">{t('common.all')}</option>
-            <option value={DueFilterModes.OVERDUE}>{t('common.dueFilterOverdue')}</option>
-            <option value={DueFilterModes.TODAY}>{t('common.dueFilterToday')}</option>
-            <option value={DueFilterModes.THIS_WEEK}>{t('common.dueFilterThisWeek')}</option>
-            <option value={DueFilterModes.NO_DUE_DATE}>{t('common.dueFilterNoDueDate')}</option>
-            <option value={DueFilterModes.DUE_COMPLETED}>{t('common.dueFilterCompleted')}</option>
-          </select>
-        </span>
-        <span className={styles.filter}>
-          <Input
-            ref={handleSearchFieldRef}
+            <circle cx="7.25" cy="7.25" r="4.5" />
+            <path d="M10.75 10.75L13.75 13.75" />
+          </svg>
+          <input
+            ref={searchInputRef}
+            type="text"
             value={search}
-            placeholder={t('common.searchCards')}
             maxLength={128}
-            icon={
-              isSearchActive ? (
-                <Icon link name="cancel" onClick={handleCancelSearchClick} />
-              ) : (
-                'search'
-              )
-            }
-            className={classNames(styles.search, !isSearchActive && styles.searchInactive)}
-            onFocus={handleSearchFocus}
-            onKeyDown={handleSearchKeyDown}
+            placeholder={t('common.searchCards')}
+            className={styles.searchInput}
             onChange={handleSearchChange}
+            onKeyDown={handleSearchKeyDown}
             onBlur={handleSearchBlur}
           />
-        </span>
-        <span className={styles.filter}>
-          {hasFilter && (
-            <Tooltip content={t('common.clearFilter')}>
-              <button type="button" className={styles.filterButton} onClick={handleClearClick}>
-                <span className={styles.filterLabel}>
-                  <Icon fitted name="close" className={styles.filterLabelIcon} />
-                </span>
-              </button>
-            </Tooltip>
-          )}
-          {/* Takes the place of the clear button once the filter is gone, and
-            only while there is something to put back. */}
-          {!hasFilter && !!lastFilter && (
-            <Tooltip content={t('common.restoreFilter')}>
-              <button type="button" className={styles.filterButton} onClick={handleRestoreClick}>
-                <span className={styles.filterLabel}>
-                  <Icon fitted name="undo" className={styles.filterLabelIcon} />
-                </span>
-              </button>
-            </Tooltip>
-          )}
-          {/* No Tooltip around either popup trigger: usePopup clones its
-            immediate child to attach the click handler, so anything wrapped
-            around the button swallows the open. */}
-          {hasFilter && (
-            <SaveFilterPopup onSave={handleSaveFilter}>
-              <button
-                type="button"
-                title={t('common.saveFilter', {
-                  context: 'title',
-                })}
-                className={styles.filterButton}
-              >
-                <span className={styles.filterLabel}>
-                  <Icon fitted name="bookmark outline" className={styles.filterLabelIcon} />
-                </span>
-              </button>
-            </SaveFilterPopup>
-          )}
-          <SavedFiltersPopup
-            items={savedFilters}
-            activeId={activeSavedFilterId}
-            onApply={handleSavedFilterApply}
-            onRemove={handleSavedFilterRemove}
+          <button
+            type="button"
+            aria-label={t('action.close')}
+            className={styles.searchClearButton}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={cancelSearch}
           >
-            <button
-              type="button"
-              title={t('common.savedFilters', {
-                context: 'title',
-              })}
-              className={styles.filterButton}
-            >
-              <span className={styles.filterLabel}>
-                <Icon fitted name="bookmark" className={styles.filterLabelIcon} />
-              </span>
-            </button>
-          </SavedFiltersPopup>
-        </span>
-        {savedFilters.length > 0 && (
-          <div className={styles.savedFilterTabs}>
-            <button
-              type="button"
-              className={classNames(
-                styles.savedFilterTab,
-                !hasFilter && styles.savedFilterTabActive,
-              )}
-              onClick={handleAllSavedFiltersClick}
-            >
-              {t('common.all')}
-            </button>
-            {savedFilters.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={classNames(
-                  styles.savedFilterTab,
-                  item.id === activeSavedFilterId && styles.savedFilterTabActive,
-                )}
-                onClick={() => handleSavedFilterApply(item)}
-              >
-                {item.name}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+            <CloseIcon />
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          title={t('common.searchCards')}
+          aria-label={t('common.searchCards')}
+          className={styles.searchIconButton}
+          onClick={handleSearchOpenClick}
+        >
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.55"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={styles.searchIconSvg}
+          >
+            <circle cx="7.25" cy="7.25" r="4.5" />
+            <path d="M10.75 10.75L13.75 13.75" />
+          </svg>
+        </button>
+      )}
     </div>
   );
 });

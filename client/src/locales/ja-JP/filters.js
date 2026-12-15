@@ -8,4 +8,7 @@ export default {
   dueFilterOverdue: '期限切れ',
   dueFilterThisWeek: '今週が期限',
   dueFilterToday: '今日が期限',
+  filter: 'フィルター',
+  filterClear: 'クリア',
+  filterOnlyMine: '自分のカードのみ',
 };

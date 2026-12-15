@@ -160,18 +160,15 @@
     box-sizing: border-box;
     overflow: hidden;
     position: relative;
-    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease,
-      border-color 160ms ease, background 160ms ease;
+    transition: box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
 
     &:hover {
       background: var(--bg-card-hover);
       border-color: var(--border-2);
       box-shadow: var(--shadow-2);
-      transform: translateY(-2px);
 
       .cover {
         filter: brightness(0.86);
-        transform: scale(1.03);
       }
 
       .description {

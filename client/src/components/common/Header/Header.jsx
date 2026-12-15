@@ -38,7 +38,6 @@ const Header = React.memo(() => {
   const project = useSelector(selectors.selectCurrentProject);
   const board = useSelector(selectors.selectCurrentBoard);
   const notificationIds = useSelector(selectors.selectNotificationIdsForCurrentUser);
-  const favoriteProjectIds = useSelector(selectors.selectFavoriteProjectIdsForCurrentUser);
   const isEditModeEnabled = useSelector(selectors.selectIsEditModeEnabled);
 
   const { withEditModeToggler, canEditProject } = useSelector((state) => {
@@ -101,30 +100,9 @@ const Header = React.memo(() => {
     <header className={styles.wrapper}>
       <div className={styles.left}>
         {!project ? (
-          <div className={styles.homeNav}>
-            <Link to={Paths.ROOT} className={classNames(styles.logo, styles.title)}>
-              PLANKA
-            </Link>
-            {favoriteProjectIds.length > 0 && (
-              <ProjectsPopup>
-                <button
-                  type="button"
-                  className={classNames(styles.item, styles.itemHoverable, styles.favoritesButton)}
-                  title={t('common.favorites')}
-                  aria-label={t('common.favorites')}
-                >
-                  <svg
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                    aria-hidden="true"
-                    className={styles.favoritesIcon}
-                  >
-                    <path d="M8 2.2l1.72 3.49 3.85.56-2.78 2.71.66 3.83L8 10.98l-3.45 1.81.66-3.83-2.78-2.71 3.85-.56L8 2.2z" />
-                  </svg>
-                </button>
-              </ProjectsPopup>
-            )}
-          </div>
+          <Link to={Paths.ROOT} className={classNames(styles.logo, styles.title)}>
+            PLANKA
+          </Link>
         ) : (
           <nav className={styles.breadcrumbs} aria-label="breadcrumb">
             <Tooltip content={t('action.returnToProjects')}>

@@ -60,26 +60,6 @@
     }
   }
 
-  .item.favoritesButton {
-    color: var(--warning);
-
-    &:hover {
-      color: var(--warning);
-    }
-  }
-
-  .favoritesIcon {
-    display: block;
-    height: 14px;
-    width: 14px;
-  }
-
-  .homeNav {
-    align-items: center;
-    display: flex;
-    gap: 4px;
-  }
-
   .item {
     align-items: center;
     background: transparent;

@@ -17,7 +17,7 @@ import styles from './SaveFilterStep.module.scss';
 // the board right now, so this step only hands the name back through
 // `onSave` — Filters does the writing, which also lets it kick the
 // re-render that exposes the new entry in the saved-filters list.
-const SaveFilterStep = React.memo(({ defaultName, onSave, onClose }) => {
+const SaveFilterStep = React.memo(({ defaultName, onSave, onBack, onClose }) => {
   const [t] = useTranslation();
   const [name, setName] = useState(defaultName);
 
@@ -49,7 +49,7 @@ const SaveFilterStep = React.memo(({ defaultName, onSave, onClose }) => {
 
   return (
     <>
-      <Popup.Header>
+      <Popup.Header onBack={onBack}>
         {t('common.saveFilter', {
           context: 'title',
         })}
@@ -76,11 +76,13 @@ const SaveFilterStep = React.memo(({ defaultName, onSave, onClose }) => {
 SaveFilterStep.propTypes = {
   defaultName: PropTypes.string,
   onSave: PropTypes.func.isRequired,
+  onBack: PropTypes.func,
   onClose: PropTypes.func.isRequired,
 };
 
 SaveFilterStep.defaultProps = {
   defaultName: '',
+  onBack: undefined,
 };
 
 export default SaveFilterStep;

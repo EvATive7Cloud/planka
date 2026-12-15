@@ -5,4 +5,7 @@ export default {
   dueFilterOverdue: 'Overdue',
   dueFilterThisWeek: 'Due this week',
   dueFilterToday: 'Due today',
+  filter: 'Filter',
+  filterClear: 'Clear',
+  filterOnlyMine: 'Only my cards',
 };

@@ -77,6 +77,7 @@
       background: var(--bg-card-hover);
       border-color: var(--border-2);
       box-shadow: var(--shadow-2);
+      z-index: 2;
 
       .actionsButton:global(.ui.button) {
         opacity: 1;

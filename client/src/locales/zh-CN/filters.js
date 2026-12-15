@@ -8,4 +8,7 @@ export default {
   dueFilterOverdue: '已逾期',
   dueFilterThisWeek: '本周到期',
   dueFilterToday: '今天到期',
+  filter: '筛选',
+  filterClear: '清除',
+  filterOnlyMine: '只看我的',
 };

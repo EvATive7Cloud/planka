@@ -4,65 +4,81 @@
  */
 
 :global(#app) {
-  .filters {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .filterRow {
+  .chip {
     align-items: center;
-    display: flex;
-  }
-
-  .filter {
-    align-items: center;
-    display: inline-flex;
-    margin-right: 8px;
-  }
-
-  .dueSelect {
     background: var(--bg-surface);
     border: 1px solid var(--border-1);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill);
     color: var(--text-1);
     cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
     font-size: 12px;
-    height: 22px;
-    line-height: 18px;
-    padding: 0 4px;
+    font-weight: 500;
+    gap: 5px;
+    height: 24px;
+    line-height: 1;
+    max-width: 180px;
+    padding: 0 7px 0 8px;
+    transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
 
     &:hover {
-      background: var(--bg-surface-3);
+      background: var(--bg-hover);
+      border-color: var(--border-2);
+
+      .chipCloseIcon {
+        color: var(--text-1);
+      }
     }
   }
 
-  .savedFilterTabs {
-    align-items: center;
-    border-left: 1px solid var(--border-1);
-    display: flex;
-    gap: 4px;
-    margin-left: 4px;
-    min-width: 0;
-    padding-left: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-
-  .savedFilterTab {
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    color: var(--text-2);
-    cursor: pointer;
+  .chipAvatar {
+    display: inline-flex;
     flex: 0 0 auto;
+    margin-left: -3px;
+
+    > span {
+      font-size: 8.5px;
+      height: 16px;
+      line-height: 12px;
+      width: 16px;
+    }
+  }
+
+  .chipCloseIcon {
+    color: var(--text-3);
+    display: block;
+    flex: 0 0 auto;
+    height: 10px;
+    transition: color 110ms ease;
+    width: 10px;
+  }
+
+  .chips {
+    align-items: center;
+    display: inline-flex;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .chipText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .clearButton {
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-xs);
+    color: var(--text-3);
+    cursor: pointer;
+    font-family: inherit;
     font-size: 12px;
-    line-height: 18px;
-    padding: 1px 8px;
+    font-weight: 500;
+    height: 24px;
+    padding: 0 6px;
+    transition: background 110ms ease, color 110ms ease;
     white-space: nowrap;
 
     &:hover {
@@ -71,118 +87,169 @@
     }
   }
 
-  .savedFilterTabActive {
-    background: var(--bg-active);
-    border-color: var(--border-1);
-    color: var(--text-1);
-    font-weight: 500;
-  }
-
-  .filterButton {
+  .filterBadge {
     align-items: center;
-    background: transparent;
-    border: none;
-    cursor: pointer;
+    background: var(--accent);
+    border-radius: var(--radius-pill);
+    color: var(--accent-contrast);
     display: inline-flex;
-    outline: none;
-    padding: 0;
-
-    &:not(:first-of-type) {
-      margin-left: 4px;
-    }
+    font-size: 10.5px;
+    font-weight: 600;
+    height: 16px;
+    justify-content: center;
+    line-height: 1;
+    min-width: 16px;
+    padding: 0 4px;
   }
 
-  .filterItem {
-    align-items: center;
-    display: inline-flex;
-    font-size: 0;
-    line-height: 0;
-    margin-left: 4px;
-    max-width: 190px;
-  }
-
-  .filterLabel {
+  .filterTrigger {
     align-items: center;
     background: var(--bg-surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
     color: var(--text-1);
+    cursor: pointer;
     display: inline-flex;
-    font-size: 12px;
+    font-family: inherit;
+    font-size: 12.5px;
     font-weight: 500;
+    gap: 5px;
     height: 26px;
-    justify-content: center;
     line-height: 1;
-    min-width: 26px;
-    padding: 0 8px;
-    transition: background 120ms ease, border-color 120ms ease, transform 90ms ease;
+    padding: 0 9px;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    white-space: nowrap;
 
     &:hover {
       background: var(--bg-hover);
       border-color: var(--border-2);
     }
+  }
 
-    &:active {
-      transform: scale(0.96);
+  .filterTriggerActive {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+
+    &:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .filterTriggerIcon {
+      color: var(--accent);
     }
   }
 
-  .filterLabelIcon {
+  .filterTriggerIcon {
     color: var(--text-2);
-    font-size: 12px;
-    line-height: 1;
-    margin: 0;
+    display: block;
+    flex: 0 0 auto;
+    height: 13px;
+    width: 13px;
   }
 
-  .filterTitle {
+  .labelChipItem {
+    align-items: center;
+    display: inline-flex;
+    line-height: 1;
+  }
+
+  .searchBox {
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    gap: 5px;
+    height: 26px;
+    padding: 0 4px 0 7px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+    width: 180px;
+
+    &:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+  }
+
+  .searchBoxIcon {
+    color: var(--text-3);
+    display: block;
+    flex: 0 0 auto;
+    height: 13px;
+    width: 13px;
+  }
+
+  .searchClearButton {
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-xs);
+    color: var(--text-3);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 18px;
+    justify-content: center;
+    padding: 0;
+    transition: background 110ms ease, color 110ms ease;
+    width: 18px;
+
+    &:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
+  }
+
+  .searchIconButton {
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
     color: var(--text-2);
+    cursor: pointer;
     display: inline-flex;
-    align-items: center;
-    font-size: 12px;
     height: 26px;
-    line-height: 1;
-    padding: 0 4px;
-  }
+    justify-content: center;
+    padding: 0;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    width: 26px;
 
-  .search {
-    height: 26px;
-    margin: 0 4px;
-    transition: width 0.14s ease;
-    width: 230px;
-
-    @media only screen and (width < 768px) {
-      width: 200px;
-    }
-
-    input {
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      height: 26px;
-      line-height: 24px;
-      padding: 0 26px 0 8px;
-    }
-
-    :global(.icon) {
-      height: 26px;
-      line-height: 1;
-    }
-  }
-
-  .searchInactive {
-    color: var(--text-2);
-    height: 26px;
-    width: 190px;
-
-    input {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-1);
+    &:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-2);
       color: var(--text-1);
-      font-size: 12px;
-
-      &::placeholder {
-        color: var(--text-3);
-      }
     }
+  }
+
+  .searchIconSvg {
+    display: block;
+    height: 13px;
+    width: 13px;
+  }
+
+  .searchInput {
+    background: transparent;
+    border: none;
+    color: var(--text-1);
+    flex: 1 1 auto;
+    font-family: inherit;
+    font-size: 12px;
+    height: 24px;
+    line-height: 24px;
+    min-width: 0;
+    outline: none;
+    padding: 0;
+
+    &::placeholder {
+      color: var(--text-3);
+    }
+  }
+
+  .wrapper {
+    align-items: center;
+    display: flex;
+    gap: 6px;
   }
 }

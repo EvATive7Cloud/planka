@@ -80,6 +80,10 @@
     font-size: 13px;
     transition: background 110ms ease, color 110ms ease;
 
+    & + .row {
+      margin-top: 3px;
+    }
+
     &:hover {
       background: var(--bg-hover);
 

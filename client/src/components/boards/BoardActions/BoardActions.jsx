@@ -50,15 +50,15 @@ const BoardActions = React.memo(() => {
             </div>
           </div>
         )}
-        {withMemberships && (
-          <div className={styles.action}>
-            <BoardMemberships />
-          </div>
-        )}
         <div className={styles.action}>
           <Filters />
         </div>
         <div className={classNames(styles.action, styles.actionRightSide)}>
+          {withMemberships && (
+            <div className={styles.memberships}>
+              <BoardMemberships />
+            </div>
+          )}
           <RightSide />
         </div>
       </div>

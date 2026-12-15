@@ -28,9 +28,15 @@
   }
 
   .actions {
-    align-items: flex-start;
+    align-items: center;
     display: flex;
     min-height: 28px;
+  }
+
+  .memberships {
+    align-items: center;
+    display: inline-flex;
+    margin-right: 10px;
   }
 
   .contextTitle {
