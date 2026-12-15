@@ -10,10 +10,22 @@ import { Loader } from 'semantic-ui-react';
 import selectors from '../../../selectors';
 import Content from './Content';
 
+import styles from './Login.module.scss';
+
 const Login = React.memo(() => {
   const isInitializing = useSelector(selectors.selectIsInitializing);
 
-  return isInitializing ? <Loader active size="massive" /> : <Content />;
+  return (
+    <div className={styles.wrapper}>
+      {isInitializing ? (
+        <div className={styles.loaderWrap}>
+          <Loader active inline="centered" size="small" />
+        </div>
+      ) : (
+        <Content />
+      )}
+    </div>
+  );
 });
 
 export default Login;

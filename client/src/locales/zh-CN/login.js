@@ -30,12 +30,12 @@ export default {
     action: {
       cancelAndClose: '取消并关闭',
       continue: '继续',
-      debugSso: '调试SSO',
+      debugSso: '调试 SSO',
       goBack: '返回',
       goHome: '回到首页',
       logIn: '登录',
       verify: '验证',
-      logInWithSso: '使用SSO登录',
+      logInWithSso: '使用 SSO 登录',
     },
   },
 };
