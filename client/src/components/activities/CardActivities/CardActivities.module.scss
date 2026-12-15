@@ -11,6 +11,11 @@
   .itemsWrapper {
     margin-left: -40px;
     margin-top: 12px;
+
+    // Avatars are hidden on phones (see Item), so the text starts at the section's left edge.
+    @media only screen and (width <= 768px) {
+      margin-left: 0;
+    }
   }
 
   .loaderWrapper {

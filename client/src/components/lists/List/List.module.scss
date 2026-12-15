@@ -90,6 +90,10 @@
     scrollbar-color: var(--border-2) transparent;
     scrollbar-width: thin;
     width: 100%;
+    // See KanbanContent: lists must not scroll on their own on phones.
+    @media only screen and (width <= 768px) {
+      overflow: visible;
+    }
   }
 
   .cardsOuterWrapper {
@@ -185,6 +189,7 @@
     width: var(--list-width);
 
     @media only screen and (width <= 768px) {
+      height: auto;
       margin-right: 8px;
       scroll-snap-align: center;
       scroll-snap-stop: always;
@@ -205,5 +210,10 @@
     flex-direction: column;
     max-height: 100%;
     overflow: hidden;
+
+    @media only screen and (width <= 768px) {
+      max-height: none;
+      overflow: visible;
+    }
   }
 }

@@ -23,6 +23,8 @@ import PlusMathIcon from '../../../../assets/images/plus-math-icon.svg?react';
 import styles from './KanbanContent.module.scss';
 import globalStyles from '../../../../styles.module.scss';
 
+const MOBILE_MEDIA_QUERY = '(max-width: 768px)';
+
 const KanbanContent = React.memo(() => {
   const listIds = useSelector(selectors.selectKanbanListIdsForCurrentBoard);
   const availableLists = useSelector(selectors.selectAvailableListsForCurrentBoard);
@@ -258,10 +260,12 @@ const KanbanContent = React.memo(() => {
     };
   }, [handleWindowMouseMove, handleWindowMouseRelease]);
 
-  // Auto-scroll the horizontal board scroller when dragging near the left/right edges
-  // (react-beautiful-dnd stops at each column's vertical scroller and won't scroll the board).
+  // On phones each list is almost as wide as the screen, so react-beautiful-dnd's own auto-scroll
+  // (driven by the centre of the dragged card) stops once that centre leaves the screen. Scroll by
+  // the finger position instead; the board is the lists' only scroll container there (see the
+  // stylesheet), so react-beautiful-dnd follows the scroll and keeps drop targets in sync.
   useEffect(() => {
-    if (!isDragging) {
+    if (!isDragging || !window.matchMedia(MOBILE_MEDIA_QUERY).matches) {
       return undefined;
     }
 

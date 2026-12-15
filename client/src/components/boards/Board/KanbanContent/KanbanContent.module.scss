@@ -185,7 +185,18 @@
       padding: 0 18px;
     }
 
+    // On phones the board is the only scroll container (both axes), so react-beautiful-dnd
+    // can track it and auto-scroll to neighbouring lists while dragging; it does not support
+    // the nested per-list scrollers used on desktop.
+    .innerWrapper,
+    .lists {
+      align-items: flex-start;
+      height: auto;
+      min-height: 100%;
+    }
+
     .wrapper {
+      overflow-y: auto;
       padding: var(--board-padding-top) 0 var(--board-padding-bottom);
       scroll-snap-type: x mandatory;
       scrollbar-width: none;

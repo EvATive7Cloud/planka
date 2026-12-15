@@ -17,6 +17,10 @@
     vertical-align: top;
     width: calc(100% - 40px);
     word-wrap: break-word;
+
+    @media only screen and (width <= 768px) {
+      width: 100%;
+    }
   }
 
   .date {
@@ -28,5 +32,10 @@
     display: inline-block;
     padding: 4px 8px 0 0;
     vertical-align: top;
+
+    // Phones show the author's name only, to keep the text full width.
+    @media only screen and (width <= 768px) {
+      display: none;
+    }
   }
 }

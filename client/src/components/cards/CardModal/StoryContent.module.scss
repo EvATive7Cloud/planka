@@ -232,8 +232,9 @@
     margin: 12px 48px 12px 56px;
     position: relative;
 
+    // Lines the title icon up with the section icons below (module wrappers sit 4px further right).
     @media only screen and (width <= 768px) {
-      margin: 12px 16px 12px 44px;
+      margin: 12px 16px 12px 48px;
     }
   }
 
