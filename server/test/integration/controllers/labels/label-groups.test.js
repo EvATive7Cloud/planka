@@ -160,29 +160,7 @@ describe('Project-level labels and label groups', () => {
     return cardLabel;
   };
 
-  const originalCreateOneByModel = new Map();
-
-  // sails-disk generates integer ids when a record is created without one, and
-  // such ids cannot be looked up again through Waterline. Inject the same kind
-  // of string id the PostgreSQL default produces so the API endpoints can be
-  // exercised end to end.
-  const wrapCreateOne = (Model) => {
-    if (originalCreateOneByModel.has(Model)) {
-      return;
-    }
-
-    const originalCreateOne = Model.qm.createOne.bind(Model.qm);
-    originalCreateOneByModel.set(Model, originalCreateOne);
-
-    // eslint-disable-next-line no-param-reassign
-    Model.qm.createOne = (values) => originalCreateOne({ id: nextId(), ...values });
-  };
-
   before(async () => {
-    wrapCreateOne(LabelGroup);
-    wrapCreateOne(Label);
-    wrapCreateOne(CardLabel);
-
     manager = await createUser(User.Roles.BOARD_USER);
     editor = await createUser(User.Roles.BOARD_USER);
     outsider = await createUser(User.Roles.BOARD_USER);
@@ -214,11 +192,6 @@ describe('Project-level labels and label groups', () => {
   });
 
   after(async () => {
-    originalCreateOneByModel.forEach((originalCreateOne, Model) => {
-      // eslint-disable-next-line no-param-reassign
-      Model.qm.createOne = originalCreateOne;
-    });
-
     await Action.destroy({ cardId: cleanup.cards });
     await CardLabel.destroy({ cardId: cleanup.cards });
     await CardLabel.destroy({ id: cleanup.cardLabels });
