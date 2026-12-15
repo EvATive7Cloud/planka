@@ -8,6 +8,7 @@
     align-items: center;
     display: flex;
     flex: 0 0 auto;
+    min-height: 28px;
 
     &:first-child {
       padding-left: 12px;
@@ -27,9 +28,9 @@
   }
 
   .actions {
-    align-items: center;
+    align-items: flex-start;
     display: flex;
-    height: 28px;
+    min-height: 28px;
   }
 
   .contextTitle {

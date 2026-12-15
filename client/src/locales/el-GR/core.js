@@ -3,6 +3,7 @@ import timeAgo from 'javascript-time-ago/locale/el';
 
 import markdownEditor from './markdown-editor.json';
 import appearance from '../en-US/appearance';
+import filters from '../en-US/filters';
 import cardActivity from '../en-US/card-activity';
 
 export default {
@@ -24,6 +25,7 @@ export default {
     common: {
       ...cardActivity,
       ...appearance,
+      ...filters,
       aboutApp_title: 'Σχετικά με την εφαρμογή',
       aboutPlanka_title: 'Σχετικά με το PLANKA',
       accessToken: 'Διακριτικό πρόσβασης',

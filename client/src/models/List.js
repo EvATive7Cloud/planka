@@ -8,6 +8,7 @@ import { attr, fk } from 'redux-orm';
 import BaseModel from './BaseModel';
 import buildSearchParts from '../utils/build-search-parts';
 import filterCardLabels from '../utils/filter-card-labels';
+import filterCardsByDue from '../utils/filter-cards-by-due';
 import { isListFinite } from '../utils/record-helpers';
 import ActionTypes from '../constants/ActionTypes';
 import Config from '../constants/Config';
@@ -101,6 +102,7 @@ export default class extends BaseModel {
       case ActionTypes.LABEL_TO_BOARD_FILTER_ADD:
       case ActionTypes.LABEL_FROM_BOARD_FILTER_REMOVE:
       case ActionTypes.LABEL_FILTER_IN_BOARD_UPDATE:
+      case ActionTypes.DUE_FILTER_IN_BOARD_UPDATE:
         if (payload.currentListId) {
           List.withId(payload.currentListId).update({
             lastCard: null,
@@ -389,9 +391,12 @@ export default class extends BaseModel {
       cardModels = filterCardLabels(cardModels, filterLabelIds, filterExcludedLabelIds);
     }
 
+    if (this.board.filterDueFilter) {
+      cardModels = filterCardsByDue(cardModels, this.board.filterDueFilter);
+    }
+
     if (this.board.filterNoMember) {
       cardModels = cardModels.filter((cardModel) => cardModel.users.toRefArray().length === 0);
-      return cardModels;
     }
 
     return cardModels;

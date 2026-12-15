@@ -3,27 +3,19 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-// LocalStorage helpers behind the two filter-recall behaviours:
+// LocalStorage helpers behind the filter-recall behaviours:
 //
 //   • "last filter" — clearing the whole filter via the X leaves a
 //     snapshot here, so the next click of the restore button can put
 //     it back.
-//   • "saved filters" — named filter recipes, per user and per board.
+//   • "saved filters" — named filter recipes. Saved filters now live on
+//     the server; the local bucket is only read once to upload filters
+//     saved by older versions, and then cleared.
 //
 // NOTHING IN HERE IS EVER APPLIED ON ITS OWN. There is no effect that
 // reads a stored filter when a board opens; every read below happens
 // inside a click handler, or to decide whether a button is worth
-// rendering. That restraint is what makes localStorage the right home
-// for this: two windows on the same board hold their own live filter
-// (which still lives on the Board model in redux-orm and still travels
-// over the existing entry actions) and neither one is ever overwritten
-// by what the other stashed away.
-//
-// The keys and the `{ userIds, labelIds, search }` core of the payload
-// are deliberately identical to PLANKA Pro's, so a user's saved filters
-// survive an upgrade: same origin, same database, same user ids.
-// Community's own filter dimensions are stored alongside as extra
-// fields, which Pro simply reads as absent.
+// rendering.
 
 const LAST_KEY_PREFIX = 'planka:filter:last';
 const SAVED_KEY_PREFIX = 'planka:filter:saved';
@@ -36,20 +28,6 @@ const buildKey = (prefix, userId, boardId) => {
   return `${prefix}:${userId}:${boardId}`;
 };
 
-// Stable-ish id for a saved filter. It doesn't need to be globally
-// unique — just unique inside one (user, board) bucket. Time plus a
-// short random suffix is plenty, and reads cleanly when inspecting
-// localStorage by hand.
-const createSavedFilterId = () => {
-  const time = Date.now().toString(36);
-
-  const random = Math.floor(Math.random() * 1e6)
-    .toString(36)
-    .padStart(4, '0');
-
-  return `f-${time}-${random}`;
-};
-
 // A filter worth remembering. Every dimension Community can filter on
 // counts, including the ones Pro has no equivalent for — otherwise a
 // "cards without a member" filter could never be saved.
@@ -60,17 +38,19 @@ const isFilterMeaningful = (filter) =>
     (filter.excludedLabelIds && filter.excludedLabelIds.length > 0) ||
     (filter.listIds && filter.listIds.length > 0) ||
     !!filter.noMember ||
+    !!filter.dueFilter ||
     (filter.search && filter.search.length > 0));
 
 // One shape for both buckets. `userIds` / `labelIds` / `search` are the
 // fields Pro reads; the rest are Community-only and additive.
-const normalizeFilter = (filter) => ({
+export const normalizeFilter = (filter) => ({
   userIds: filter.userIds || [],
   labelIds: filter.labelIds || [],
   search: filter.search || '',
   excludedLabelIds: filter.excludedLabelIds || [],
   listIds: filter.listIds || [],
   noMember: !!filter.noMember,
+  dueFilter: filter.dueFilter || null,
 });
 
 export const readLastFilter = (userId, boardId) => {
@@ -129,9 +109,8 @@ export const clearLastFilter = (userId, boardId) => {
   }
 };
 
-// A list of { id, name, ...filter } per (user, board). The id is local
-// to this bucket and lets us address one entry for removal. Order:
-// most recently saved first, so the user's last save is easy to spot.
+// A list of { id, name, ...filter } saved by older versions of the app in
+// this browser. Read once for upload, then removed.
 export const readSavedFilters = (userId, boardId) => {
   const key = buildKey(SAVED_KEY_PREFIX, userId, boardId);
 
@@ -164,7 +143,7 @@ export const readSavedFilters = (userId, boardId) => {
   }
 };
 
-const writeSavedFilters = (userId, boardId, entries) => {
+export const clearSavedFilters = (userId, boardId) => {
   const key = buildKey(SAVED_KEY_PREFIX, userId, boardId);
 
   if (!key) {
@@ -172,54 +151,8 @@ const writeSavedFilters = (userId, boardId, entries) => {
   }
 
   try {
-    if (entries.length > 0) {
-      window.localStorage.setItem(key, JSON.stringify(entries));
-    } else {
-      window.localStorage.removeItem(key);
-    }
+    window.localStorage.removeItem(key);
   } catch {
     // See writeLastFilter.
   }
-};
-
-export const addSavedFilter = (userId, boardId, { name, ...filter }) => {
-  if (!userId || !boardId) {
-    return null;
-  }
-
-  const cleanName = name.trim();
-
-  if (!cleanName) {
-    return null;
-  }
-
-  const cleanFilter = normalizeFilter(filter);
-
-  if (!isFilterMeaningful(cleanFilter)) {
-    return null;
-  }
-
-  const entry = {
-    id: createSavedFilterId(),
-    name: cleanName,
-    ...cleanFilter,
-  };
-
-  const current = readSavedFilters(userId, boardId);
-
-  // Newest first, and re-saving under an existing name overwrites that
-  // entry rather than adding a duplicate.
-  writeSavedFilters(userId, boardId, [entry, ...current.filter((item) => item.name !== cleanName)]);
-
-  return entry;
-};
-
-export const removeSavedFilter = (userId, boardId, id) => {
-  const current = readSavedFilters(userId, boardId);
-
-  writeSavedFilters(
-    userId,
-    boardId,
-    current.filter((entry) => entry.id !== id),
-  );
 };

@@ -52,5 +52,8 @@ export default function* boardsWatchers() {
       EntryActionTypes.NO_MEMBER_FROM_FILTER_IN_CURRENT_BOARD_REMOVE,
       services.removeNoMemberFromFilterInCurrentBoard,
     ),
+    takeEvery(EntryActionTypes.DUE_FILTER_IN_CURRENT_BOARD_UPDATE, ({ payload: { value } }) =>
+      services.updateDueFilterInCurrentBoard(value),
+    ),
   ]);
 }

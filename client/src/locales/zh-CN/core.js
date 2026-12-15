@@ -3,6 +3,7 @@ import timeAgo from 'javascript-time-ago/locale/zh';
 
 import markdownEditor from './markdown-editor.json';
 import appearance from './appearance';
+import filters from './filters';
 
 export default {
   dateFns,
@@ -22,6 +23,7 @@ export default {
   translation: {
     common: {
       ...appearance,
+      ...filters,
       cardHistory: {
         updateCard: '更新了卡片',
         addLabelToCard: '添加了标签',

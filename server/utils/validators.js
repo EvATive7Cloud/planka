@@ -40,6 +40,62 @@ const isEmailOrUsername = (value) =>
 
 const isDueDate = (value) => moment(value, moment.ISO_8601, true).isValid();
 
+const SAVED_FILTER_DUE_FILTERS = ['overdue', 'today', 'thisWeek', 'noDueDate', 'dueCompleted'];
+
+const isSavedFilterIdList = (value) =>
+  Array.isArray(value) &&
+  value.length <= 1000 &&
+  value.every((item) => typeof item === 'string' && item.length > 0 && item.length <= 64);
+
+const isSavedFilterCriteria = (value) => {
+  if (!_.isPlainObject(value)) {
+    return false;
+  }
+
+  const allowedKeys = [
+    'userIds',
+    'labelIds',
+    'excludedLabelIds',
+    'listIds',
+    'search',
+    'noMember',
+    'dueFilter',
+  ];
+
+  if (!Object.keys(value).every((key) => allowedKeys.includes(key))) {
+    return false;
+  }
+
+  if (
+    !['userIds', 'labelIds', 'excludedLabelIds', 'listIds'].every(
+      (key) => value[key] === undefined || isSavedFilterIdList(value[key]),
+    )
+  ) {
+    return false;
+  }
+
+  if (
+    value.search !== undefined &&
+    (typeof value.search !== 'string' || value.search.length > 128)
+  ) {
+    return false;
+  }
+
+  if (value.noMember !== undefined && typeof value.noMember !== 'boolean') {
+    return false;
+  }
+
+  if (
+    value.dueFilter !== undefined &&
+    value.dueFilter !== null &&
+    !SAVED_FILTER_DUE_FILTERS.includes(value.dueFilter)
+  ) {
+    return false;
+  }
+
+  return true;
+};
+
 const isStopwatch = (value) => {
   if (!_.isPlainObject(value) || _.size(value) !== 2) {
     return false;
@@ -73,4 +129,6 @@ module.exports = {
   isEmailOrUsername,
   isDueDate,
   isStopwatch,
+  SAVED_FILTER_DUE_FILTERS,
+  isSavedFilterCriteria,
 };

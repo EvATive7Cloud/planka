@@ -101,6 +101,13 @@ const removeNoMemberFromFilterInCurrentBoard = () => ({
   type: EntryActionTypes.NO_MEMBER_FROM_FILTER_IN_CURRENT_BOARD_REMOVE,
 });
 
+const updateDueFilterInCurrentBoard = (value) => ({
+  type: EntryActionTypes.DUE_FILTER_IN_CURRENT_BOARD_UPDATE,
+  payload: {
+    value,
+  },
+});
+
 export default {
   createBoardInCurrentProject,
   handleBoardCreate,
@@ -116,4 +123,5 @@ export default {
   handleBoardDelete,
   setNoMemberToFilterInCurrentBoard,
   removeNoMemberFromFilterInCurrentBoard,
+  updateDueFilterInCurrentBoard,
 };

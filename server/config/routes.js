@@ -232,6 +232,11 @@ module.exports.routes = {
   'PATCH /api/labels/:id': 'labels/update',
   'DELETE /api/labels/:id': 'labels/delete',
 
+  'GET /api/boards/:boardId/saved-filters': 'saved-filters/index',
+  'POST /api/boards/:boardId/saved-filters': 'saved-filters/create',
+  'PATCH /api/saved-filters/:id': 'saved-filters/update',
+  'DELETE /api/saved-filters/:id': 'saved-filters/delete',
+
   'POST /api/boards/:boardId/lists': 'lists/create',
   'GET /api/lists/:id': 'lists/show',
   'PATCH /api/lists/:id': 'lists/update',

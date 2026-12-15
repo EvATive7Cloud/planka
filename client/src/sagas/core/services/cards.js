@@ -16,6 +16,7 @@ import actions from '../../../actions';
 import api from '../../../api';
 import i18n from '../../../i18n';
 import { createLocalId } from '../../../utils/local-id';
+import { getDueFilterQueryParams } from '../../../utils/filter-cards-by-due';
 import { isListArchiveOrTrash, isListFinite } from '../../../utils/record-helpers';
 import ActionTypes from '../../../constants/ActionTypes';
 import ClipboardTypes from '../../../constants/ClipboardTypes';
@@ -42,6 +43,8 @@ export function* fetchCards(listId) {
   const filterExcludedLabelIds = yield select(
     selectors.selectFilterExcludedLabelIdsForCurrentBoard,
   );
+  const filterDueFilter = yield select(selectors.selectFilterDueFilterForCurrentBoard);
+  const dueFilterQueryParams = getDueFilterQueryParams(filterDueFilter);
 
   function* getCardsRequest() {
     const response = {};
@@ -53,6 +56,7 @@ export function* fetchCards(listId) {
         labelIds: filterLabelIds.length > 0 ? filterLabelIds.join(',') : undefined,
         excludedLabelIds:
           filterExcludedLabelIds.length > 0 ? filterExcludedLabelIds.join(',') : undefined,
+        ...dueFilterQueryParams,
         before: lastCard || undefined,
       });
     } catch (error) {

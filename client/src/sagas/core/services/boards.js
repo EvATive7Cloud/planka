@@ -271,6 +271,13 @@ export function* removeNoMemberFromFilterInCurrentBoard() {
   });
 }
 
+export function* updateDueFilterInCurrentBoard(value) {
+  const { boardId } = yield select(selectors.selectPath);
+  const currentListId = yield select(selectors.selectCurrentListId);
+
+  yield put(actions.updateDueFilterInBoard(boardId, value, currentListId));
+}
+
 export default {
   createBoard,
   createBoardInCurrentProject,
@@ -289,4 +296,5 @@ export default {
   handleBoardDelete,
   setNoMemberToFilterInCurrentBoard,
   removeNoMemberFromFilterInCurrentBoard,
+  updateDueFilterInCurrentBoard,
 };

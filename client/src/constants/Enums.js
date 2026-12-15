@@ -79,6 +79,14 @@ export const LabelFilterModes = {
   EXCLUDE: 'exclude',
 };
 
+export const DueFilterModes = {
+  OVERDUE: 'overdue',
+  TODAY: 'today',
+  THIS_WEEK: 'thisWeek',
+  NO_DUE_DATE: 'noDueDate',
+  DUE_COMPLETED: 'dueCompleted',
+};
+
 export const ListTypes = {
   ACTIVE: 'active',
   CLOSED: 'closed',
