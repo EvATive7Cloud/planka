@@ -134,11 +134,15 @@ const Header = React.memo(() => {
           </nav>
         )}
       </div>
-      <div className={styles.searchSlot}>
+      <button
+        type="button"
+        className={styles.searchSlot}
+        onClick={() => dispatch(entryActions.openSearchModal())}
+      >
         <Icon fitted name="search" className={styles.searchIcon} />
         <span className={styles.searchText}>{t('common.searchPlaceholder')}</span>
         <kbd className={styles.searchShortcut}>{shortcutLabel}</kbd>
-      </div>
+      </button>
       <div className={styles.right}>
         {withEditModeToggler && (
           <Tooltip

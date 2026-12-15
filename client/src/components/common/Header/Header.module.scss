@@ -185,8 +185,11 @@
     border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
     color: var(--text-3);
+    cursor: pointer;
     display: flex;
     flex: 0 1 260px;
+    font-family: inherit;
+    text-align: left;
     font-size: 12.5px;
     gap: 6px;
     height: 28px;

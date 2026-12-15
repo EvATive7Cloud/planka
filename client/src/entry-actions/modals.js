@@ -68,6 +68,13 @@ const openBoardActivitiesModal = () => ({
   },
 });
 
+const openSearchModal = () => ({
+  type: EntryActionTypes.MODAL_OPEN,
+  payload: {
+    type: ModalTypes.SEARCH,
+  },
+});
+
 const closeModal = () => ({
   type: EntryActionTypes.MODAL_CLOSE,
   payload: {},
@@ -82,5 +89,6 @@ export default {
   openProjectSettingsModal,
   openBoardSettingsModal,
   openBoardActivitiesModal,
+  openSearchModal,
   closeModal,
 };

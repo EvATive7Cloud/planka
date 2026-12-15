@@ -1,0 +1,221 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+:global(#app) {
+  .checkbox {
+    align-items: center;
+    color: var(--text-2);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 12px;
+    gap: 6px;
+    user-select: none;
+  }
+
+  .content {
+    padding: 18px 20px 20px !important;
+  }
+
+  .dateInput {
+    background: var(--bg-input);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    height: 26px;
+    padding: 0 6px;
+  }
+
+  .dueDate {
+    align-items: center;
+    color: var(--text-2);
+    display: inline-flex;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .dueDateCompleted {
+    color: var(--success);
+  }
+
+  .filter {
+    align-items: center;
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .filterLabel {
+    color: var(--text-3);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .filters {
+    align-items: center;
+    border-bottom: 1px solid var(--border-1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 10px 0 12px;
+  }
+
+  .item {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-1);
+    cursor: pointer;
+    display: block;
+    font-family: var(--font-sans);
+    padding: 10px 8px;
+    text-align: left;
+    width: 100%;
+
+    &:hover,
+    &:focus {
+      background: var(--bg-hover);
+      outline: none;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .itemMeta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 5px;
+  }
+
+  .itemPath {
+    color: var(--text-3);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    gap: 4px;
+    margin-top: 3px;
+  }
+
+  .itemTitle {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .labelChip {
+    align-items: center;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-pill);
+    color: var(--text-2);
+    display: inline-flex;
+    font-size: 11px;
+    gap: 4px;
+    line-height: 16px;
+    padding: 0 6px;
+  }
+
+  .labelDot {
+    border-radius: 50%;
+    display: inline-block;
+    height: 7px;
+    width: 7px;
+  }
+
+  .mark {
+    background: var(--accent-soft);
+    border-radius: 2px;
+    color: inherit;
+    padding: 0 1px;
+  }
+
+  .match {
+    color: var(--text-2);
+    display: flex;
+    font-size: 12px;
+    gap: 6px;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+
+  .matchField {
+    color: var(--text-3);
+    flex: 0 0 auto;
+    font-size: 11px;
+    min-width: 44px;
+  }
+
+  .matchText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .message {
+    align-items: center;
+    color: var(--text-3);
+    display: flex;
+    font-size: 13px;
+    justify-content: center;
+    min-height: 80px;
+    padding: 12px;
+  }
+
+  .messageError {
+    color: var(--danger);
+  }
+
+  .modal {
+    max-width: 96vw !important;
+    width: 680px !important;
+  }
+
+  .pathSeparator {
+    color: var(--text-disabled);
+  }
+
+  .results {
+    margin: 0 -8px;
+    max-height: 55vh;
+    overflow-y: auto;
+  }
+
+  .searchIcon {
+    color: var(--text-3);
+    left: 10px;
+    position: absolute;
+    top: 9px;
+  }
+
+  .searchInput {
+    background: transparent;
+    border: none;
+    color: var(--text-1);
+    flex: 1 1 auto;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    outline: none;
+    padding: 8px 8px 8px 32px;
+    width: 100%;
+  }
+
+  .searchRow {
+    position: relative;
+  }
+
+  .select {
+    background: var(--bg-input);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    height: 26px;
+    padding: 0 6px;
+  }
+}
