@@ -22,7 +22,7 @@ const StepTypes = {
   SELECT_PERMISSIONS: 'SELECT_PERMISSIONS',
 };
 
-const AddStep = React.memo(({ onClose }) => {
+const AddStep = React.memo(({ onBack, onClose }) => {
   const users = useSelector((state) => {
     const user = selectors.selectCurrentUser(state);
 
@@ -101,7 +101,7 @@ const AddStep = React.memo(({ onClose }) => {
 
   return (
     <>
-      <Popup.Header>
+      <Popup.Header onBack={onBack}>
         {t('common.addMember', {
           context: 'title',
         })}
@@ -134,7 +134,12 @@ const AddStep = React.memo(({ onClose }) => {
 });
 
 AddStep.propTypes = {
+  onBack: PropTypes.func,
   onClose: PropTypes.func.isRequired,
+};
+
+AddStep.defaultProps = {
+  onBack: undefined,
 };
 
 export default AddStep;

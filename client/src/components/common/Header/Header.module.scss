@@ -37,6 +37,8 @@
   }
 
   .breadcrumbText {
+    // The parent uses line-height: 1, which would clip descenders under overflow: hidden.
+    line-height: 20px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

@@ -1,0 +1,41 @@
+/*!
+ * Copyright (c) 2024 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+:global(#app) {
+  .addButton {
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    transition: background 0.12s ease, color 0.12s ease;
+    width: 100%;
+
+    &:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
+  }
+
+  .divider {
+    background: var(--border-1);
+    height: 1px;
+    margin: 8px 0 6px;
+  }
+
+  .addIcon {
+    flex: 0 0 auto;
+    height: 14px;
+    width: 14px;
+  }
+}

@@ -4,42 +4,76 @@
  */
 
 :global(#app) {
-  .addButton:global(.ui.button) {
+  .addIcon {
+    color: var(--text-2);
+    flex: 0 0 auto;
+    height: 15px;
+    width: 15px;
+  }
+
+  .avatar {
+    background: var(--bg-surface);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--bg-surface);
+    display: inline-flex;
+    line-height: 1;
+    position: relative;
+
+    & + .avatar {
+      margin-left: -7px;
+    }
+
+    > span {
+      height: 22px;
+      line-height: 22px;
+      width: 22px;
+    }
+  }
+
+  .avatars {
+    align-items: center;
+    display: inline-flex;
+  }
+
+  .others {
+    align-items: center;
+    background: var(--bg-surface-3);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--bg-surface);
+    color: var(--text-2);
+    display: inline-flex;
+    font-size: 10px;
+    font-weight: 600;
+    height: 22px;
+    justify-content: center;
+    margin-left: -7px;
+    position: relative;
+    width: 22px;
+  }
+
+  .trigger {
     align-items: center;
     background: var(--bg-surface);
     border: 1px solid var(--border-1);
-    border-radius: var(--radius-sm);
-    box-shadow: none;
-    color: var(--text-2);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
     display: inline-flex;
-    height: 26px;
-    justify-content: center;
+    font-family: inherit;
+    gap: 6px;
+    height: 28px;
     line-height: 1;
-    margin: 0;
-    min-height: 26px;
-    padding: 0;
-    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-    vertical-align: middle;
-    width: 26px;
-
-    :global(.icon) {
-      font-size: 12px;
-      margin: 0;
-    }
+    margin-right: 6px;
+    padding: 0 8px 0 4px;
+    transition: background 0.12s ease, border-color 0.12s ease;
 
     &:hover {
       background: var(--bg-hover);
       border-color: var(--border-2);
-      color: var(--text-1);
+
+      .avatar,
+      .others {
+        box-shadow: 0 0 0 2px var(--bg-hover);
+      }
     }
-  }
-
-  .groups {
-    align-items: center;
-    display: flex;
-  }
-
-  .segment:not(:last-child) {
-    margin-right: 6px;
   }
 }

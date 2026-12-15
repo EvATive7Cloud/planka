@@ -11,6 +11,17 @@ import Config from '../../../../constants/Config';
 
 import styles from './Tooltip.module.css';
 
+// Semantic UI only enables preventOverflow with an offset, so tooltips near the viewport edge get clipped.
+const POPPER_MODIFIERS = [
+  {
+    name: 'preventOverflow',
+    enabled: true,
+    options: {
+      padding: 8,
+    },
+  },
+];
+
 const callAll =
   (...callbacks) =>
   (...args) => {
@@ -134,6 +145,7 @@ const MemoTooltip = React.memo(
         content={content}
         on={['hover', 'focus']}
         position={position}
+        popperModifiers={POPPER_MODIFIERS}
         className={styles.wrapper}
       />
     );

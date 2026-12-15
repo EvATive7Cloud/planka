@@ -25,6 +25,7 @@ const PureBoardMembershipsStep = React.memo(
     onUserDeselect,
     onClear,
     onBack,
+    footer,
   }) => {
     const [t] = useTranslation();
     const [search, handleSearchChange] = useField('');
@@ -89,6 +90,7 @@ const PureBoardMembershipsStep = React.memo(
               onClick={onClear}
             />
           )}
+          {footer}
         </Popup.Content>
       </>
     );
@@ -106,6 +108,7 @@ PureBoardMembershipsStep.propTypes = {
   onUserDeselect: PropTypes.func,
   onClear: PropTypes.func,
   onBack: PropTypes.func,
+  footer: PropTypes.node,
 };
 
 PureBoardMembershipsStep.defaultProps = {
@@ -115,6 +118,7 @@ PureBoardMembershipsStep.defaultProps = {
   onUserDeselect: undefined,
   onClear: undefined,
   onBack: undefined,
+  footer: undefined,
 };
 
 export default PureBoardMembershipsStep;
