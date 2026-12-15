@@ -476,6 +476,7 @@ export default {
       viewer: 'ビューア',
       viewers: 'ビューア',
       visualTaskManagementWithLists: 'リストによる視覚的タスク管理。',
+      webhookLists: 'カードのリスト（変更前または変更後）',
       webhooks: 'Webhook',
       whatsNew_title: '新機能',
       withoutBaseGroup: 'ベースグループなし',

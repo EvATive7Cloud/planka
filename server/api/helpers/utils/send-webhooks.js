@@ -182,9 +182,26 @@ module.exports = {
     const prevData = inputs.buildPrevData && inputs.buildPrevData();
 
     const scope = resolveScope(inputs.event, data, inputs.scope);
+    const listIds = new Set();
+    [data, prevData].forEach((payload) => {
+      if (!payload) return;
+      const { item, included } = payload;
+      if (item && item.listId) listIds.add(item.listId);
+      if (included && included.cards) {
+        included.cards.forEach((card) => listIds.add(card.listId));
+      }
+    });
 
     const webhooks = eventFilteredWebhooks.filter((webhook) => {
       if (webhook.projectId && webhook.projectId !== scope.projectId) {
+        return false;
+      }
+
+      if (
+        webhook.listIds &&
+        webhook.listIds.length &&
+        !webhook.listIds.some((id) => listIds.has(id))
+      ) {
         return false;
       }
 

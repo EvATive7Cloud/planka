@@ -57,6 +57,7 @@ export default class extends BaseModel {
     isAllActivitiesFetched: attr({
       getDefault: () => null,
     }),
+    webhookLists: attr(),
     projectId: fk({
       to: 'Project',
       as: 'project',

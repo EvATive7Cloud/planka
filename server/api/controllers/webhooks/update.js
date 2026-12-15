@@ -37,6 +37,11 @@
  *                 nullable: true
  *                 description: Optional board scope
  *                 example: "1357158568008091264"
+ *               listIds:
+ *                 type: array
+ *                 nullable: true
+ *                 items:
+ *                   type: string
  *               userId:
  *                 type: string
  *                 nullable: true
@@ -91,7 +96,7 @@
  *         $ref: '#/components/responses/NotFound'
  */
 
-const { isUrl } = require('../../../utils/validators');
+const { isIds, isUrl } = require('../../../utils/validators');
 const { idInput } = require('../../../utils/inputs');
 
 const Errors = {
@@ -113,6 +118,10 @@ module.exports = {
     boardId: {
       ...idInput,
       allowNull: true,
+    },
+    listIds: {
+      type: 'json',
+      custom: (value) => value === null || (Array.isArray(value) && isIds(value)),
     },
     userId: {
       ...idInput,
@@ -163,7 +172,15 @@ module.exports = {
       throw Errors.WEBHOOK_NOT_FOUND;
     }
 
-    const values = _.pick(inputs, ['projectId', 'boardId', 'userId', 'name', 'url', 'accessToken']);
+    const values = _.pick(inputs, [
+      'projectId',
+      'boardId',
+      'listIds',
+      'userId',
+      'name',
+      'url',
+      'accessToken',
+    ]);
     const events = inputs.events && inputs.events.split(',');
     const excludedEvents = inputs.excludedEvents && inputs.excludedEvents.split(',');
 

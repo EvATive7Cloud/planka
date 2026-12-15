@@ -63,6 +63,30 @@ const Editor = React.forwardRef(
       return filtered.map((board) => ({ text: board.name, value: board.id }));
     }, [boards, data.projectId]);
 
+    const listOptions = useMemo(() => {
+      const options = projects.flatMap((project) =>
+        boards
+          .filter((board) => board.projectId === project.id)
+          .flatMap((board) =>
+            (board.webhookLists || [])
+              .filter(
+                (list) =>
+                  data.listIds.includes(list.id) ||
+                  ((!data.projectId || data.projectId === project.id) &&
+                    (!data.boardId || data.boardId === board.id)),
+              )
+              .map((list) => ({
+                text: [project.name, board.name, list.name || t(`common.${list.type}`)].join(' / '),
+                value: list.id,
+              })),
+          ),
+      );
+      data.listIds.forEach((id) => {
+        if (!options.some((option) => option.value === id)) options.push({ text: id, value: id });
+      });
+      return options;
+    }, [projects, boards, data.projectId, data.boardId, data.listIds, t]);
+
     const userOptions = useMemo(
       () =>
         users.map((user) => ({
@@ -149,6 +173,20 @@ const Editor = React.forwardRef(
           disabled={isReadOnly}
           className={styles.field}
           onChange={handleScopeChange}
+        />
+        <div className={styles.text}>{t('common.webhookLists')}</div>
+        <Dropdown
+          fluid
+          multiple
+          search
+          selection
+          name="listIds"
+          options={listOptions}
+          value={data.listIds}
+          placeholder={t('common.all')}
+          disabled={isReadOnly}
+          className={styles.field}
+          onChange={onFieldChange}
         />
         <div className={styles.text}>
           {t('common.account')} (

@@ -447,6 +447,7 @@ export default {
       viewer: '查看者',
       viewers: '查看者',
       visualTaskManagementWithLists: '使用列表进行可视化任务管理。',
+      webhookLists: '卡片所在列（变更前或变更后）',
       webhooks: 'Webhooks',
       whatsNew_title: '新功能',
       withoutBaseGroup: '无基础组',

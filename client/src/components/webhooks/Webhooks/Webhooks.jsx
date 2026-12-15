@@ -17,6 +17,7 @@ import Editor from './Editor';
 const DEFAULT_DATA = {
   projectId: null,
   boardId: null,
+  listIds: [],
   userId: null,
   name: '',
   url: '',
@@ -43,6 +44,7 @@ const Webhooks = React.memo(({ ids, projects, boards, users, onCreate }) => {
       excludedEvents: data.excludedEvents.length === 0 ? null : data.excludedEvents,
       projectId: data.projectId || null,
       boardId: data.boardId || null,
+      listIds: data.listIds.length ? data.listIds : null,
       userId: data.userId || null,
     };
 

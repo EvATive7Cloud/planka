@@ -139,6 +139,18 @@ module.exports = {
 
     const boardIdsSet = new Set(sails.helpers.utils.mapRecords(boards));
 
+    // Admins can configure webhooks before opening a board. Only include
+    // list options from boards already visible to this user.
+    if (currentUser.role === User.Roles.ADMIN && boards.length) {
+      const options = await List.find({ boardId: [...boardIdsSet] })
+        .select(['boardId', 'name', 'type'])
+        .sort(['position', 'id']);
+      const optionsByBoard = _.groupBy(options, 'boardId');
+      boards.forEach((board) => {
+        Object.assign(board, { webhookLists: optionsByBoard[board.id] || [] });
+      });
+    }
+
     const availableBoardMemberships = boardMemberships.filter(({ boardId }) =>
       boardIdsSet.has(boardId),
     );

@@ -16,6 +16,7 @@ export default class extends BaseModel {
     name: attr(),
     url: attr(),
     accessToken: attr(),
+    listIds: attr(),
     events: attr(),
     excludedEvents: attr(),
     projectId: fk({

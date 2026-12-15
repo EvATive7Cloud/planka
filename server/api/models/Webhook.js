@@ -58,6 +58,12 @@
  *           nullable: true
  *           description: Access token for webhook authentication
  *           example: secret_token_123
+ *         listIds:
+ *           type: array
+ *           nullable: true
+ *           description: Current or previous lists of affected cards
+ *           items:
+ *             type: string
  *         events:
  *           type: array
  *           nullable: true
@@ -196,6 +202,11 @@ module.exports = {
       isNotEmptyString: true,
       allowNull: true,
       columnName: 'access_token',
+    },
+    listIds: {
+      type: 'ref',
+      columnType: 'text[]',
+      columnName: 'list_ids',
     },
     events: {
       type: 'ref',

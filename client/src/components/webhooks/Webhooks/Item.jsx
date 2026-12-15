@@ -38,6 +38,7 @@ const Item = React.memo(({ id, projects, boards, users }) => {
       excludedEvents: webhook.excludedEvents,
       projectId: webhook.projectId,
       boardId: webhook.boardId,
+      listIds: webhook.listIds,
       userId: webhook.userId,
     }),
     [webhook],
@@ -52,6 +53,7 @@ const Item = React.memo(({ id, projects, boards, users }) => {
     excludedEvents: defaultData.excludedEvents || [],
     projectId: defaultData.projectId || null,
     boardId: defaultData.boardId || null,
+    listIds: defaultData.listIds || [],
     userId: defaultData.userId || null,
   }));
 
@@ -65,6 +67,7 @@ const Item = React.memo(({ id, projects, boards, users }) => {
       excludedEvents: data.excludedEvents.length === 0 ? null : data.excludedEvents,
       projectId: data.projectId || null,
       boardId: data.boardId || null,
+      listIds: data.listIds.length ? data.listIds : null,
       userId: data.userId || null,
     }),
     [data],
