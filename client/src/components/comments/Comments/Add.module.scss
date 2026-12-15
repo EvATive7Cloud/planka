@@ -16,12 +16,13 @@
   }
 
   .field {
-    background: var(--bg-surface);
-    border-radius: 3px;
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
 
     textarea {
-      border: 1px solid rgba(9, 30, 66, 0.13);
-      border-radius: 3px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-1);
+      border-radius: var(--radius-sm);
       color: var(--text-1);
       line-height: 1.4;
       margin: 0 !important;
@@ -30,8 +31,8 @@
   }
 
   .mention {
-    background-color: #f1f8ff;
-    border-radius: 3px;
+    background-color: var(--accent-soft);
+    border-radius: var(--radius-xs);
   }
 
   .suggestion {

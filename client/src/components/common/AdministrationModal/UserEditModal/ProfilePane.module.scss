@@ -71,8 +71,8 @@
     align-self: flex-start;
     background: transparent;
     border: none;
-    border-radius: 3px;
-    color: #666666;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
     cursor: pointer;
     flex-shrink: 0;
     height: 38px;
@@ -81,10 +81,8 @@
     padding: 4px 6px;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.1);
-      // against the dark-mode hover bg. --text-primary flips per
-      // theme so the hovered text stays readable in both.
-      color: #1b1c1d;
+      background: var(--bg-hover);
+      color: var(--text-1);
     }
   }
 
@@ -109,8 +107,8 @@
   .unlockButton {
     background: transparent;
     border: none;
-    border-radius: 3px;
-    color: #666666;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
     cursor: pointer;
     flex-shrink: 0;
     height: 28px;
@@ -118,10 +116,8 @@
     padding: 4px 6px;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.1);
-      // against the dark-mode hover bg. --text-primary flips per
-      // theme so the hovered text stays readable in both.
-      color: #1b1c1d;
+      background: var(--bg-hover);
+      color: var(--text-1);
     }
   }
 
@@ -133,7 +129,7 @@
   }
 
   .totpResetHint {
-    color: #666666;
+    color: var(--text-2);
     font-size: 12px;
     margin-top: 4px;
   }

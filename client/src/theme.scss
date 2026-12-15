@@ -417,6 +417,22 @@
     color: var(--accent);
   }
 
+  .ui.secondary.pointing.menu {
+    border-bottom: 1px solid var(--border-1);
+
+    .item {
+      color: var(--text-2);
+    }
+
+    .active.item,
+    .active.item:hover {
+      background: transparent;
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+  }
+
   .ui.dropdown .menu,
   .ui.selection.dropdown,
   .ui.selection.active.dropdown,
@@ -537,13 +553,31 @@
   .ui.positive.button {
     background: var(--accent);
     border-color: var(--accent);
+    box-shadow: none;
     color: var(--accent-contrast);
 
     &:hover,
     &:focus {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+      box-shadow: none;
       color: var(--accent-contrast);
+    }
+  }
+
+  .ui.negative.button {
+    background: var(--danger);
+    border-color: var(--danger);
+    box-shadow: none;
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      background: var(--danger);
+      border-color: var(--danger);
+      box-shadow: none;
+      color: #fff;
+      filter: brightness(0.92);
     }
   }
 
@@ -625,7 +659,7 @@
 
   .ui.divider {
     border-top-color: var(--border-1);
-    color: var(--text-3);
+    color: var(--text-2);
 
     &.horizontal::before,
     &.horizontal::after {

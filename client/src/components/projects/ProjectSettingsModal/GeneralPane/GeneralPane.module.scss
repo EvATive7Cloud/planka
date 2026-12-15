@@ -6,29 +6,36 @@
 :global(#app) {
   .action {
     border: none;
-    border-radius: 0.28571429rem;
+    border-radius: var(--radius-sm);
     display: inline-block;
     height: 36px;
     overflow: hidden;
     position: relative;
-    transition: background 0.3s ease;
+    transition: background 0.12s ease;
     width: 100%;
 
     &:has(:enabled):hover {
-      background: #e9e9e9;
+      background: var(--bg-hover);
     }
   }
 
-  .actionButton {
+  .actionButton:global(.ui.button) {
     background: transparent;
+    border: none;
+    box-shadow: none;
     color: var(--text-2);
-    font-weight: normal;
+    font-weight: 500;
     height: 36px;
     line-height: 24px;
     padding: 6px 12px;
     text-align: left;
-    text-decoration: underline;
+    text-decoration: none;
     width: 100%;
+
+    &:enabled:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
   }
 
   .radio {

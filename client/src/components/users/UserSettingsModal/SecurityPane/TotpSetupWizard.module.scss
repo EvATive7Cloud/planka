@@ -14,9 +14,9 @@
   }
 
   .qrWrapper {
-    background: var(--bg-surface);
-    border: 1px solid #dddddd;
-    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-md);
     display: inline-block;
     margin: 16px 0;
     padding: 16px;
@@ -29,11 +29,12 @@
   }
 
   .secret {
-    background: #f8f8f8;
-    border: 1px solid #dddddd;
-    border-radius: 4px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-xs);
+    color: var(--text-1);
     display: inline-block;
-    font-family: 'JetBrains Mono', 'Menlo', 'Courier New', monospace;
+    font-family: var(--font-mono);
     font-size: 14px;
     letter-spacing: 1px;
     padding: 6px 12px;

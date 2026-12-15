@@ -4,18 +4,21 @@
  */
 
 :global(#app) {
-  .actionButton {
+  .actionButton:global(.ui.button) {
     background: var(--bg-surface-2);
-    box-shadow: var(--shadow-1);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
     color: var(--text-1);
     margin-top: 8px;
-    padding: 6px 8px 6px 18px;
+    padding: 6px 12px;
     text-align: left;
-    transition: background 85ms ease;
+    transition: background 0.12s ease, border-color 0.12s ease;
 
     &:hover {
-      background: var(--bg-column);
-      box-shadow: var(--shadow-1);
+      background: var(--bg-hover);
+      border-color: var(--border-2);
+      box-shadow: none;
       color: var(--text-1);
     }
   }
@@ -121,22 +124,24 @@
   }
 
   .descriptionButton {
-    background: var(--bg-hover);
-    border: none;
-    border-radius: 3px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
     display: block;
     color: var(--text-2);
     cursor: pointer;
     min-height: 54px;
     outline: none;
-    padding: 8px 12px;
+    padding: 10px 12px;
     position: relative;
     text-align: left;
     text-decoration: none;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     width: 100%;
 
     &:hover {
       background: var(--bg-hover);
+      border-color: var(--border-2);
       color: var(--text-1);
     }
   }
@@ -147,11 +152,11 @@
   }
 
   .draftChip {
-    background: #f1eee2;
-    border-radius: 3px;
-    color: var(--text-1);
-    font-size: 14px;
-    font-weight: normal;
+    background: var(--warning-soft);
+    border-radius: var(--radius-sm);
+    color: var(--warning);
+    font-size: 13px;
+    font-weight: 500;
     margin-left: 8px;
     padding: 2px 8px;
   }
@@ -204,15 +209,15 @@
 
   .list {
     align-items: center;
-    background: var(--bg-hover);
-    border: none;
-    border-radius: 3px;
-    color: var(--text-2);
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
     display: flex;
     line-height: 20px;
     outline: none;
     padding: 6px 12px;
-    transition: background 0.3s ease;
+    transition: background 0.12s ease, border-color 0.12s ease;
   }
 
   .listButton {
@@ -266,16 +271,18 @@
     position: relative;
   }
 
-  .moreActionsButton {
+  .moreActionsButton:global(.ui.button) {
     background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
     box-shadow: none;
     color: var(--text-2);
-    font-weight: normal;
+    font-weight: 500;
     margin-top: 8px;
-    padding: 6px 8px 6px 18px;
+    padding: 6px 12px;
     text-align: left;
-    text-decoration: underline;
-    transition: none;
+    text-decoration: none;
+    transition: background 0.12s ease, color 0.12s ease;
 
     &:hover {
       background: var(--bg-hover);
@@ -323,8 +330,8 @@
   }
 
   .wrapper {
-    background: var(--bg-card-hover);
-    border-radius: 4px;
+    background: var(--bg-popup);
+    border-radius: var(--radius-lg);
     margin: 0;
   }
 }

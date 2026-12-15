@@ -31,11 +31,12 @@
     --g-md-toolbar-padding: 6px 12px;
     --g-md-toolbar-sticky-offset: -21px;
 
-    border: 1px solid rgba(9, 30, 66, 0.13);
-    border-radius: 3px;
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
   }
 
   .wrapperError {
-    border: 1px solid #cf513d;
+    border: 1px solid var(--danger);
   }
 }

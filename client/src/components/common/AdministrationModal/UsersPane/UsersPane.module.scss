@@ -5,7 +5,7 @@
 
 :global(#app) {
   .actions {
-    border-top: 1px solid rgba(34, 36, 38, 0.15);
+    border-top: 1px solid var(--border-1);
     padding-top: 1rem;
     text-align: right;
 
@@ -55,18 +55,20 @@
     }
   }
 
-  .toggleDeactivatedButton {
+  .toggleDeactivatedButton:global(.ui.button) {
     background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
     box-shadow: none;
     color: var(--text-2);
     float: left;
-    font-weight: normal;
+    font-weight: 500;
     margin-left: auto;
     margin-right: 0;
-    padding: 6px 11px;
+    padding: 6px 10px;
     text-align: left;
-    text-decoration: underline;
-    transition: none;
+    text-decoration: none;
+    transition: background 0.12s ease, color 0.12s ease;
     white-space: nowrap;
 
     &:hover {
