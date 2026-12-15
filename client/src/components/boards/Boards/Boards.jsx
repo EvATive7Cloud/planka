@@ -79,7 +79,19 @@ const Boards = React.memo(() => {
                 {canAdd && (
                   <AddBoardPopup>
                     <Tooltip content={t('action.createBoard')}>
-                      <Button icon="plus" className={styles.addButton} />
+                      <Button className={styles.addButton} aria-label={t('action.createBoard')}>
+                        <svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          aria-hidden="true"
+                          className={styles.addButtonIcon}
+                        >
+                          <path d="M8 3.5v9M3.5 8h9" />
+                        </svg>
+                      </Button>
                     </Tooltip>
                   </AddBoardPopup>
                 )}
