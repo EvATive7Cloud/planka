@@ -545,6 +545,8 @@
   font-size: var(--font-size);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  // Mobile browsers paint a blue box over tapped elements; controls show their own pressed states.
+  -webkit-tap-highlight-color: transparent;
 
   button,
   input,
