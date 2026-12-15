@@ -108,7 +108,7 @@ export default (Step, { position, onOpen, onClose } = {}) => {
               enabled: true,
               options: {
                 altAxis: true,
-                padding: 20,
+                padding: 8,
               },
             },
           ]}

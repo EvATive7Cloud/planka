@@ -4,6 +4,7 @@
  */
 
 import React, { useCallback } from 'react';
+import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Icon } from 'semantic-ui-react';
@@ -49,7 +50,7 @@ const RightSide = React.memo(() => {
 
   return (
     <>
-      <div className={styles.action}>
+      <div className={classNames(styles.action, styles.viewSwitcherAction)}>
         <div className={styles.buttonGroup}>
           {views.map((view) => (
             <Tooltip key={view} content={t(TOOLTIP_BY_VIEW[view])} disabled={view === board.view}>

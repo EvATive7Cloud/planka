@@ -168,6 +168,8 @@ const Header = React.memo(() => {
       </div>
       <button
         type="button"
+        title={t('common.searchPlaceholder')}
+        aria-label={t('common.searchPlaceholder')}
         className={styles.searchSlot}
         onClick={() => dispatch(entryActions.openSearchModal())}
       >

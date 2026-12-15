@@ -7,10 +7,19 @@
   .modal {
     width: 520px !important;
     max-width: 96vw !important;
+
+    @media only screen and (width <= 768px) {
+      max-width: calc(100vw - 16px) !important;
+      width: calc(100vw - 16px) !important;
+    }
   }
 
   .content {
     padding: 24px 28px 28px !important;
+
+    @media only screen and (width <= 768px) {
+      padding: 16px !important;
+    }
   }
 
   .title {
@@ -23,6 +32,10 @@
   .groups {
     columns: 2;
     column-gap: 28px;
+
+    @media only screen and (width <= 768px) {
+      columns: 1;
+    }
   }
 
   .group {

@@ -25,4 +25,12 @@
     float: left;
     margin: 0 0.5em 0 0;
   }
+
+  .mobileViewSection {
+    display: none;
+
+    @media only screen and (width <= 768px) {
+      display: block;
+    }
+  }
 }

@@ -66,6 +66,15 @@
   .cards {
     overflow: hidden;
     padding-bottom: 0 !important; // TODO: hack?
+
+    @media only screen and (width <= 768px) {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+
+      .card {
+        min-width: 520px;
+      }
+    }
   }
 
   .loaderWrapper {
@@ -86,5 +95,9 @@
     overflow-y: auto;
     padding: var(--board-padding-top) var(--board-padding-x) var(--board-view-padding-bottom);
     width: 100%;
+
+    @media only screen and (width <= 768px) {
+      padding: var(--board-padding-top) 12px var(--board-view-padding-bottom);
+    }
   }
 }

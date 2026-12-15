@@ -74,7 +74,11 @@
   }
 
   .column {
-    @media only screen and (width < 840px) {
+    @media only screen and (width <= 480px) {
+      width: 100% !important;
+    }
+
+    @media only screen and (480px < width < 840px) {
       width: 50% !important;
     }
 

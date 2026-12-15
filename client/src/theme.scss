@@ -1260,6 +1260,40 @@
     background: var(--bg-surface-2);
     color: var(--text-1);
   }
+
+  @media only screen and (width <= 768px) {
+    .ui.page.dimmer {
+      padding: 0 !important;
+    }
+
+    .ui.modal {
+      margin: 12px auto !important;
+      max-width: calc(100vw - 16px) !important;
+      width: calc(100vw - 16px) !important;
+
+      > .content {
+        max-height: calc(100dvh - 140px);
+        overflow-y: auto;
+        padding: 14px 16px;
+      }
+
+      .ui.secondary.pointing.menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        .item {
+          flex: 0 0 auto;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

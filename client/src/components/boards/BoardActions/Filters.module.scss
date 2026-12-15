@@ -259,4 +259,19 @@
     display: flex;
     gap: var(--toolbar-chips-gap);
   }
+
+  @media only screen and (width <= 768px) {
+    .filterTrigger {
+      padding: 0 8px;
+    }
+
+    .filterTriggerLabel {
+      display: none;
+    }
+
+    .searchBox {
+      flex: 0 0 132px;
+      width: 132px;
+    }
+  }
 }

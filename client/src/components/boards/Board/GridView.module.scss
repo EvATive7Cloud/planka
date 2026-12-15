@@ -71,8 +71,13 @@
 
   .wrapper {
     animation: plankaSlideUpFade 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-x: hidden;
     overflow-y: auto;
     padding: var(--board-padding-top) var(--board-padding-x) var(--board-view-padding-bottom);
     width: 100%;
+
+    @media only screen and (width <= 768px) {
+      padding: var(--board-padding-top) 12px var(--board-view-padding-bottom);
+    }
   }
 }

@@ -37,5 +37,9 @@
         color: var(--text-3);
       }
     }
+
+    @media only screen and (width <= 768px) {
+      max-width: none;
+    }
   }
 }

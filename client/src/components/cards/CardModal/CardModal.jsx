@@ -111,6 +111,24 @@ const CardModal = React.memo(() => {
           </button>
         </Tooltip>
       )}
+      <div className={styles.mobileHeader}>
+        <button
+          type="button"
+          className={styles.mobileBackButton}
+          onClick={prevCardId ? handlePrevClick : handleClose}
+        >
+          <Icon fitted name="arrow left" />
+          <span>{prevCardId ? t('action.goBack') : t('action.returnToBoard')}</span>
+        </button>
+        <button
+          type="button"
+          aria-label={t('action.close')}
+          className={styles.mobileCloseButton}
+          onClick={handleClose}
+        >
+          <Icon fitted name="close" />
+        </button>
+      </div>
       {canEdit ? (
         <AddAttachmentZone>
           <Content onClose={handleClose} />

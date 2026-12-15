@@ -183,6 +183,17 @@
     height: 100%;
     margin-right: var(--list-gap);
     width: var(--list-width);
+
+    @media only screen and (width <= 768px) {
+      margin-right: 8px;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      width: calc(100vw - 36px);
+
+      &:last-child {
+        margin-right: 0;
+      }
+    }
   }
 
   .outerWrapper {

@@ -24,6 +24,7 @@
 
   .actionFilters {
     flex-grow: 1;
+    min-width: 0;
   }
 
   .actionRightSide {
@@ -49,6 +50,22 @@
 
     &::-webkit-scrollbar {
       display: none;
+    }
+
+    @media only screen and (width <= 768px) {
+      .action {
+        &:first-child {
+          padding-left: 12px;
+        }
+
+        &:last-child {
+          padding-right: 12px;
+        }
+
+        &:not(:last-child) {
+          margin-right: 8px;
+        }
+      }
     }
   }
 }

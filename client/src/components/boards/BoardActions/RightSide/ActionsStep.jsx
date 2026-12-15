@@ -13,8 +13,8 @@ import { Popup } from '../../../../lib/custom-ui';
 import selectors from '../../../../selectors';
 import entryActions from '../../../../entry-actions';
 import { useSteps } from '../../../../hooks';
-import { BoardContexts, BoardMembershipRoles } from '../../../../constants/Enums';
-import { BoardContextIcons } from '../../../../constants/Icons';
+import { BoardContexts, BoardMembershipRoles, BoardViews } from '../../../../constants/Enums';
+import { BoardContextIcons, BoardViewIcons } from '../../../../constants/Icons';
 import ConfirmationStep from '../../../common/ConfirmationStep';
 import CustomFieldGroupsStep from '../../../custom-field-groups/CustomFieldGroupsStep';
 
@@ -61,6 +61,14 @@ const ActionsStep = React.memo(({ onClose }) => {
     onClose();
   }, [onClose, board.isSubscribed, dispatch]);
 
+  const handleSelectViewClick = useCallback(
+    (_, { value: view }) => {
+      dispatch(entryActions.updateViewInCurrentBoard(view));
+      onClose();
+    },
+    [onClose, dispatch],
+  );
+
   const handleSelectContextClick = useCallback(
     (_, { value: context }) => {
       dispatch(entryActions.updateContextInCurrentBoard(context));
@@ -105,6 +113,11 @@ const ActionsStep = React.memo(({ onClose }) => {
     }
   }
 
+  const views = [BoardViews.GRID, BoardViews.LIST];
+  if (board.context === BoardContexts.BOARD) {
+    views.unshift(BoardViews.KANBAN);
+  }
+
   return (
     <>
       <Popup.Header>
@@ -114,6 +127,21 @@ const ActionsStep = React.memo(({ onClose }) => {
       </Popup.Header>
       <Popup.Content>
         <Menu secondary vertical className={styles.menu}>
+          <div className={styles.mobileViewSection}>
+            {views.map((view) => (
+              <Menu.Item
+                key={view}
+                value={view}
+                active={view === board.view}
+                className={styles.menuItem}
+                onClick={handleSelectViewClick}
+              >
+                <Icon name={BoardViewIcons[view]} className={styles.menuItemIcon} />
+                {t(`common.${view}`)}
+              </Menu.Item>
+            ))}
+            <hr className={styles.divider} />
+          </div>
           {withSubscribe && (
             <Menu.Item className={styles.menuItem} onClick={handleToggleSubscriptionClick}>
               <Icon

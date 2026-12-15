@@ -266,7 +266,7 @@
     line-height: 1;
     white-space: nowrap;
 
-    @media only screen and (width < 768px) {
+    @media only screen and (width <= 768px) {
       display: none;
     }
   }
@@ -287,9 +287,66 @@
     z-index: 20;
   }
 
-  @media only screen and (width < 768px) {
-    .searchSlot {
+  @media only screen and (width <= 768px) {
+    .boardTrigger {
+      flex: 1 1 auto;
+      max-width: none;
+      padding: 0 4px;
+    }
+
+    .left {
+      overflow: hidden;
+    }
+
+    .projectGroup {
+      flex: 0 1 auto;
+      max-width: 44%;
+    }
+
+    .projectName {
+      max-width: 100%;
+      padding: 0 4px;
+    }
+
+    .right {
+      gap: 2px;
+    }
+
+    .searchShortcut,
+    .searchText {
       display: none;
+    }
+
+    .searchSlot {
+      background: transparent;
+      border: none;
+      color: var(--text-2);
+      flex: 0 0 auto;
+      height: var(--header-control-height);
+      justify-content: center;
+      margin: 0 2px 0 4px;
+      padding: 0;
+      width: var(--header-control-height);
+
+      &:hover {
+        background: var(--bg-hover);
+        color: var(--text-1);
+      }
+    }
+
+    .searchIcon {
+      color: inherit;
+      font-size: 13px;
+    }
+
+    .separator {
+      padding: 0 2px;
+    }
+
+    .userButton {
+      justify-content: center;
+      padding: 0;
+      width: var(--header-control-height);
     }
   }
 }

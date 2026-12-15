@@ -51,10 +51,18 @@
   width: 380px !important;
 }
 
+@media only screen and (max-width: 768px) {
+  .wrapper {
+    max-height: calc(100dvh - 80px);
+    max-width: calc(100vw - 16px) !important;
+    overflow-y: auto;
+  }
+}
+
 @media only screen and (max-width: 420px) {
   .wrapper:has([data-popup-wide-grid]) {
-    min-width: calc(100vw - 32px) !important;
-    max-width: calc(100vw - 32px) !important;
-    width: calc(100vw - 32px) !important;
+    min-width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    width: calc(100vw - 16px) !important;
   }
 }

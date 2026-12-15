@@ -670,6 +670,8 @@ const Filters = React.memo(() => {
       >
         <button
           type="button"
+          aria-label={t('common.filter')}
+          title={t('common.filter')}
           className={classNames(
             styles.filterTrigger,
             activeFilterCount > 0 && styles.filterTriggerActive,
@@ -687,7 +689,7 @@ const Filters = React.memo(() => {
           >
             <path d="M2.25 3.25h11.5L9.5 8.25v4l-3 1.5v-5.5L2.25 3.25z" />
           </svg>
-          <span>{t('common.filter')}</span>
+          <span className={styles.filterTriggerLabel}>{t('common.filter')}</span>
           {activeFilterCount > 0 && <span className={styles.filterBadge}>{activeFilterCount}</span>}
         </button>
       </FilterMenuPopup>
