@@ -36,18 +36,21 @@
   }
 
   .wrapper {
-    height: 100%;
-    margin-left: var(--sidebar-width);
+    flex: 1 1 auto;
+    margin-left: var(--sidebar-offset);
     margin-top: calc(var(--header-height) + 48px);
-    transition: margin-left 0.16s ease;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: margin-left 0.14s ease;
 
-    @media only screen and (width < 764px) {
+    @media only screen and (width < 768px) {
       margin-left: 0;
     }
   }
 
   .wrapperBoard {
-    margin-top: calc(var(--header-height) + 68px);
+    margin-top: calc(var(--header-height) + 70px);
   }
 
   .wrapperFlex {
@@ -63,7 +66,7 @@
   }
 
   .wrapperTransitioning {
-    transition: margin-top 0.2s ease;
+    transition: margin-top 0.14s ease, margin-left 0.14s ease;
   }
 
   .wrapperVertical {

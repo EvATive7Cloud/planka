@@ -46,6 +46,7 @@
   --header-height: 44px;
   --sidebar-width: 236px;
   --sidebar-collapsed-width: 52px;
+  --sidebar-offset: var(--sidebar-width);
 
   /* Density (comfortable) */
   --card-padding-x: 12px;
@@ -246,6 +247,17 @@
   --font-size: 13px;
 }
 
+:root[data-sidebar='collapsed'] {
+  --sidebar-offset: var(--sidebar-collapsed-width);
+}
+
+@media only screen and (width < 768px) {
+  :root,
+  :root[data-sidebar='collapsed'] {
+    --sidebar-offset: 0px;
+  }
+}
+
 #app {
   background: var(--bg-app);
   color: var(--text-1);
@@ -263,9 +275,12 @@
     font-family: var(--font-sans);
   }
 
+  scrollbar-color: var(--border-2) transparent;
+  scrollbar-width: thin;
+
   ::-webkit-scrollbar {
-    height: 8px;
-    width: 8px;
+    height: 6px;
+    width: 6px;
   }
 
   ::-webkit-scrollbar-track {

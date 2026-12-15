@@ -110,9 +110,11 @@ const KanbanContent = React.memo(() => {
 
     event.preventDefault();
 
-    window.scrollBy({
-      left: prevPositionRef.current - event.clientX,
-    });
+    if (wrapperRef.current) {
+      wrapperRef.current.scrollBy({
+        left: prevPositionRef.current - event.clientX,
+      });
+    }
 
     prevPositionRef.current = event.clientX;
   }, []);
@@ -143,15 +145,15 @@ const KanbanContent = React.memo(() => {
   }, [handleWindowMouseMove, handleWindowMouseRelease]);
 
   useDidUpdate(() => {
-    if (isAddListOpened) {
-      window.scroll(document.body.scrollWidth, 0);
+    if (isAddListOpened && wrapperRef.current) {
+      wrapperRef.current.scrollTo(wrapperRef.current.scrollWidth, 0);
     }
   }, [listIds, isAddListOpened]);
 
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div ref={wrapperRef} className={styles.wrapper} onMouseDown={handleMouseDown}>
-      <div>
+      <div className={styles.innerWrapper}>
         <DragDropContext onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <Droppable droppableId="board" type={DroppableTypes.LIST} direction="horizontal">
             {({ innerRef, droppableProps, placeholder }) => (
