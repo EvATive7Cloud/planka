@@ -4,6 +4,7 @@
  */
 
 const buildSearchParts = require('../../../../utils/build-query-parts');
+const { buildSearchQuery } = require('../../../../utils/search');
 const { makeRowToModelTransformer } = require('../helpers');
 
 const LIMIT = 50;
@@ -197,6 +198,29 @@ const getOneById = (id, { listId } = {}) => {
   return Card.findOne(criteria);
 };
 
+const search = async (criteria) => {
+  const { query, values } = buildSearchQuery(criteria);
+  const queryResult = await sails.sendNativeQuery(query, values);
+
+  return queryResult.rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    description: row.description,
+    boardId: row.board_id,
+    listId: row.list_id,
+    dueDate: row.due_date,
+    isDueCompleted: row.is_due_completed,
+    isClosed: row.is_closed,
+    updatedAt: row.updated_at,
+    projectId: row.project_id,
+    projectName: row.project_name,
+    boardName: row.board_name,
+    listName: row.list_name,
+    listType: row.list_type,
+    relevance: Number(row.relevance),
+  }));
+};
+
 const update = async (criteria, values) => {
   if (!_.isUndefined(values.isClosed)) {
     return sails.getDatastore().transaction(async (db) => {
@@ -262,6 +286,7 @@ module.exports = {
   getByEndlessListId,
   getByListIds,
   getOneById,
+  search,
   update,
   updateOne,
   deleteOne,

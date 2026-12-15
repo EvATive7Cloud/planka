@@ -22,6 +22,8 @@ import AutoLogoutWarningModal from '../AutoLogoutWarningModal';
 import UserSettingsModal from '../../users/UserSettingsModal';
 import ProjectBackground from '../../projects/ProjectBackground';
 import AddProjectModal from '../../projects/AddProjectModal';
+import SearchPanel from '../../search/SearchPanel';
+import SearchShortcut from '../../search/SearchShortcut';
 
 const Core = React.memo(() => {
   const isInitializing = useSelector(selectors.selectIsInitializing);
@@ -81,6 +83,10 @@ const Core = React.memo(() => {
         modalNode = <AddProjectModal />;
 
         break;
+      case ModalTypes.SEARCH:
+        modalNode = <SearchPanel />;
+
+        break;
       default:
     }
   }
@@ -127,6 +133,7 @@ const Core = React.memo(() => {
           {project && project.backgroundType && <ProjectBackground />}
           <Fixed />
           <Static />
+          <SearchShortcut />
           {modalNode}
           <AutoLogoutWarningModal />
         </>
