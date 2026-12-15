@@ -113,7 +113,7 @@
 
   .header {
     outline: none;
-    padding: 6px 36px 6px 8px;
+    padding: 4px 36px 4px 8px;
     position: relative;
 
     &:hover {
@@ -159,8 +159,9 @@
 
   .headerName {
     color: var(--text-1);
-    font-weight: bold;
-    line-height: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
     max-height: 256px;
     outline: none;
     overflow: hidden;

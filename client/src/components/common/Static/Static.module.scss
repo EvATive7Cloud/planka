@@ -38,7 +38,7 @@
   .wrapper {
     height: 100%;
     margin-left: var(--sidebar-width);
-    margin-top: calc(var(--header-height) + 50px);
+    margin-top: calc(var(--header-height) + 48px);
     transition: margin-left 0.16s ease;
 
     @media only screen and (width < 764px) {
@@ -47,11 +47,7 @@
   }
 
   .wrapperBoard {
-    margin-top: calc(var(--header-height) + 86px);
-  }
-
-  .wrapperBoardWithFavorites {
-    margin-top: calc(var(--header-height) + 86px + 64px);
+    margin-top: calc(var(--header-height) + 68px);
   }
 
   .wrapperFlex {
@@ -63,11 +59,7 @@
   }
 
   .wrapperProject {
-    margin-top: calc(var(--header-height) + 42px);
-  }
-
-  .wrapperProjectWithFavorites {
-    margin-top: calc(var(--header-height) + 42px + 64px);
+    margin-top: calc(var(--header-height) + 36px);
   }
 
   .wrapperTransitioning {
@@ -76,9 +68,5 @@
 
   .wrapperVertical {
     overflow: hidden;
-  }
-
-  .wrapperWithFavorites {
-    margin-top: calc(var(--header-height) + 50px + 64px);
   }
 }

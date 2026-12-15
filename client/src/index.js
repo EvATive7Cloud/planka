@@ -10,8 +10,6 @@ import store from './store';
 import history from './history';
 import Root from './components/common/Root';
 
-import '@fontsource-variable/inter';
-
 import './i18n';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

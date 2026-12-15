@@ -129,9 +129,9 @@
     }
 
     .ui.input.error > input {
-      background-color: var(--danger-soft) !important;
-      border-color: var(--danger) !important;
-      color: var(--danger) !important;
+      background-color: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
       -webkit-box-shadow: none !important;
       box-shadow: none !important;
     }
@@ -150,7 +150,7 @@
 
   .g-root {
     --g-font-family-monospace: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace !important;
-    --g-font-family-sans: var(--font-sans) !important;
+    --g-font-family-sans: var(--font-sans);
 
     .g-md-settings-content__separator,
     .g-md-settings-content__toolbar,
@@ -160,11 +160,11 @@
   }
 
   .yfm {
-    --yfm-color-accent: var(--accent) !important;
-    --yfm-color-link: var(--accent) !important;
-    --yfm-color-text: var(--text-1) !important;
+    --yfm-color-accent: var(--accent);
+    --yfm-color-link: var(--accent);
+    --yfm-color-text: var(--text-1);
     --yfm-font-family-monospace: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace !important;
-    --yfm-font-family-sans: var(--font-sans) !important;
+    --yfm-font-family-sans: var(--font-sans);
 
     font-size: 1em !important;
 

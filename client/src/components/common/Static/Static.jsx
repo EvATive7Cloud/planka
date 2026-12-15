@@ -24,7 +24,6 @@ const Static = React.memo(() => {
   const { cardId, projectId } = useSelector(selectors.selectPath);
   const board = useSelector(selectors.selectCurrentBoard);
   const isFetching = useSelector(selectors.selectIsContentFetching);
-  const isFavoritesActive = useSelector(selectors.selectIsFavoritesActiveForCurrentUser);
 
   const canAddBoard = useSelector((state) =>
     selectors.selectIsCurrentUserManagerForCurrentProject(state),
@@ -34,9 +33,7 @@ const Static = React.memo(() => {
 
   const wrapperRef = useRef(null);
 
-  const handleTransitionEnd = useTransitioning(wrapperRef, styles.wrapperTransitioning, [
-    isFavoritesActive,
-  ]);
+  const handleTransitionEnd = useTransitioning(wrapperRef, styles.wrapperTransitioning, []);
 
   const AddBoardPopup = usePopup(AddBoardStep);
 
@@ -47,22 +44,19 @@ const Static = React.memo(() => {
     wrapperClassNames = [styles.wrapperLoader];
     contentNode = <Loader active size="huge" />;
   } else if (projectId === undefined) {
-    wrapperClassNames = [isFavoritesActive && styles.wrapperWithFavorites, styles.wrapperVertical];
+    wrapperClassNames = [styles.wrapperVertical];
     contentNode = <Home />;
   } else if (cardId === null) {
-    wrapperClassNames = [isFavoritesActive && styles.wrapperWithFavorites, styles.wrapperFlex];
+    wrapperClassNames = [styles.wrapperFlex];
     contentNode = <GhostError message="common.cardNotFound" />;
   } else if (board === null) {
-    wrapperClassNames = [isFavoritesActive && styles.wrapperWithFavorites, styles.wrapperFlex];
+    wrapperClassNames = [styles.wrapperFlex];
     contentNode = <GhostError message="common.boardNotFound" />;
   } else if (projectId === null) {
-    wrapperClassNames = [isFavoritesActive && styles.wrapperWithFavorites, styles.wrapperFlex];
+    wrapperClassNames = [styles.wrapperFlex];
     contentNode = <GhostError message="common.projectNotFound" />;
   } else if (board === undefined) {
-    wrapperClassNames = [
-      isFavoritesActive ? styles.wrapperProjectWithFavorites : styles.wrapperProject,
-      styles.wrapperFlex,
-    ];
+    wrapperClassNames = [styles.wrapperProject, styles.wrapperFlex];
 
     contentNode = (
       <div className={styles.message}>
@@ -86,15 +80,12 @@ const Static = React.memo(() => {
       </div>
     );
   } else if (board.isFetching) {
-    wrapperClassNames = [
-      styles.wrapperLoader,
-      isFavoritesActive ? styles.wrapperProjectWithFavorites : styles.wrapperProject,
-    ];
+    wrapperClassNames = [styles.wrapperLoader, styles.wrapperProject];
 
     contentNode = <Loader active size="big" />;
   } else {
     wrapperClassNames = [
-      isFavoritesActive ? styles.wrapperBoardWithFavorites : styles.wrapperBoard,
+      styles.wrapperBoard,
       [BoardViews.GRID, BoardViews.LIST].includes(board.view) && styles.wrapperVertical,
       styles.wrapperFlex,
     ];

@@ -5,24 +5,29 @@
 
 :global(#app) {
   .icon {
-    color: rgba(255, 255, 255, 0.64);
+    color: var(--text-3);
+    font-size: 12px;
     line-height: 1;
   }
 
-  .othersButton {
-    background: var(--bg-surface-2);
+  .othersButton:global(.ui.button) {
+    background: var(--bg-surface-3);
+    border: none;
     border-radius: 50%;
     box-shadow: none;
-    color: #fff;
-    line-height: 36px;
+    color: var(--text-2);
+    font-size: 11px;
+    height: 24px;
+    line-height: 24px;
     margin: 0;
+    min-height: 24px;
     padding: 0;
     transition: all 0.1s ease 0s;
     vertical-align: top;
-    width: 36px;
+    width: 24px;
 
     &:hover {
-      background: var(--bg-surface-3);
+      background: var(--border-2);
     }
   }
 
@@ -34,13 +39,15 @@
   .wrapper {
     align-items: center;
     background: var(--bg-hover);
-    border-radius: 24px;
+    border-radius: var(--radius-pill);
     display: flex;
-    line-height: 34px;
-    padding: 5px 13px 5px 10px;
+    gap: 2px;
+    height: 28px;
+    line-height: 1;
+    padding: 0 7px 0 6px;
 
     &:not(:last-child) {
-      margin-right: 10px;
+      margin-right: 6px;
     }
   }
 }

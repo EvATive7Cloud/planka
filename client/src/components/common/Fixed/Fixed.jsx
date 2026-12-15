@@ -9,7 +9,6 @@ import { useSelector } from 'react-redux';
 import selectors from '../../../selectors';
 import Header from '../Header';
 import Sidebar from '../Sidebar';
-import Favorites from '../Favorites';
 import HomeActions from '../HomeActions';
 import Project from '../../projects/Project';
 import BoardActions from '../../boards/BoardActions';
@@ -25,7 +24,6 @@ const Fixed = React.memo(() => {
       <Header />
       <Sidebar />
       <div className={styles.wrapper}>
-        <Favorites />
         {projectId === undefined && <HomeActions />}
         {projectId && <Project />}
         {board && !board.isFetching && <BoardActions />}

@@ -22,7 +22,7 @@
     input {
       background: var(--bg-surface);
       border: 1px solid var(--border-1);
-      color: var(--text-1) !important;
+      color: var(--text-1);
 
       &::placeholder {
         color: var(--text-2);

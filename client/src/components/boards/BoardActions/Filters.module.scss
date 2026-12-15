@@ -5,7 +5,7 @@
 
 :global(#app) {
   .filter {
-    margin-right: 10px;
+    margin-right: 8px;
   }
 
   .filterButton {
@@ -37,8 +37,8 @@
     color: var(--text-1);
     display: inline-block;
     font-size: 12px;
-    line-height: 20px;
-    padding: 2px 8px;
+    line-height: 18px;
+    padding: 1px 7px;
 
     &:hover {
       background: var(--bg-surface-3);
@@ -54,15 +54,15 @@
     color: var(--text-2);
     display: inline-block;
     font-size: 12px;
-    line-height: 20px;
-    padding: 2px 12px;
+    line-height: 18px;
+    padding: 1px 4px;
   }
 
   .search {
-    height: 30px;
-    margin: 0 12px;
+    height: 26px;
+    margin: 0 8px;
     transition: width 0.2s ease;
-    width: 280px;
+    width: 240px;
 
     @media only screen and (width < 768px) {
       width: 220px;
@@ -76,12 +76,12 @@
   .searchInactive {
     color: var(--text-2);
     height: 24px;
-    width: 220px;
+    width: 200px;
 
     input {
       background: var(--bg-surface);
       border: 1px solid var(--border-1);
-      color: var(--text-1) !important;
+      color: var(--text-1);
       font-size: 12px;
 
       &::placeholder {

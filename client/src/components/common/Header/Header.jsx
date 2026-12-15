@@ -31,13 +31,7 @@ const Header = React.memo(() => {
   const project = useSelector(selectors.selectCurrentProject);
   const board = useSelector(selectors.selectCurrentBoard);
   const notificationIds = useSelector(selectors.selectNotificationIdsForCurrentUser);
-  const isFavoritesEnabled = useSelector(selectors.selectIsFavoritesEnabled);
   const isEditModeEnabled = useSelector(selectors.selectIsEditModeEnabled);
-
-  const withFavoritesToggler = useSelector(
-    // TODO: use selector instead?
-    (state) => selectors.selectFavoriteProjectIdsForCurrentUser(state).length > 0,
-  );
 
   const { withEditModeToggler, canEditProject } = useSelector((state) => {
     if (!project) {
@@ -75,10 +69,6 @@ const Header = React.memo(() => {
 
   const dispatch = useDispatch();
   const [t] = useTranslation();
-
-  const handleToggleFavoritesClick = useCallback(() => {
-    dispatch(entryActions.toggleFavorites(!isFavoritesEnabled));
-  }, [isFavoritesEnabled, dispatch]);
 
   const handleToggleEditModeClick = useCallback(() => {
     dispatch(entryActions.toggleEditMode(!isEditModeEnabled));
@@ -140,23 +130,6 @@ const Header = React.memo(() => {
         <kbd className={styles.searchShortcut}>⌘K</kbd>
       </div>
       <div className={styles.right}>
-        {withFavoritesToggler && (
-          <Tooltip
-            content={t(isFavoritesEnabled ? 'action.hideProjectList' : 'action.showProjectList')}
-          >
-            <button
-              type="button"
-              className={classNames(styles.item, styles.itemHoverable)}
-              onClick={handleToggleFavoritesClick}
-            >
-              <Icon
-                fitted
-                name={isFavoritesEnabled ? 'star' : 'star outline'}
-                className={classNames(isFavoritesEnabled && styles.itemIconEnabled)}
-              />
-            </button>
-          </Tooltip>
-        )}
         {withEditModeToggler && (
           <Tooltip
             content={t(isEditModeEnabled ? 'action.disableEditMode' : 'action.enableEditMode')}

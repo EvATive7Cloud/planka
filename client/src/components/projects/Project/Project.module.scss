@@ -5,10 +5,10 @@
 
 :global(#app) {
   .wrapper {
-    background: var(--bg-surface-2);
+    background: var(--bg-app);
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 10px 20px 0;
+    padding: 4px 12px 0;
   }
 }
