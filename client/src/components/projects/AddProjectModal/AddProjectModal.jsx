@@ -102,9 +102,9 @@ const AddProjectModal = React.memo(() => {
   });
 
   return (
-    <ClosableModal basic closeIcon size="tiny" onClose={handleClose}>
+    <ClosableModal closeIcon size="tiny" onClose={handleClose}>
       <ClosableModal.Content>
-        <Header inverted size="huge">
+        <Header size="large">
           {t('common.createProject', {
             context: 'title',
           })}
@@ -113,7 +113,6 @@ const AddProjectModal = React.memo(() => {
           <div className={styles.text}>{t('common.title')}</div>
           <Input
             fluid
-            inverted
             ref={handleNameFieldRef}
             name="name"
             value={data.name}
@@ -134,8 +133,7 @@ const AddProjectModal = React.memo(() => {
             onChange={handleFieldChange}
           />
           <Button
-            inverted
-            color="green"
+            positive
             icon="checkmark"
             content={t('action.createProject')}
             loading={isSubmitting}

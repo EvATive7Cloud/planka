@@ -46,9 +46,9 @@ const AddTextFileModal = React.memo(({ content, onCreate, onClose }) => {
   }, [nameFieldRef]);
 
   return (
-    <Modal open basic closeIcon size="tiny" onClose={onClose}>
+    <Modal open closeIcon size="tiny" onClose={onClose}>
       <Modal.Content>
-        <Header inverted size="huge">
+        <Header size="large">
           {t('common.createTextFile', {
             context: 'title',
           })}
@@ -57,7 +57,6 @@ const AddTextFileModal = React.memo(({ content, onCreate, onClose }) => {
         <Form onSubmit={handleSubmit}>
           <Input
             fluid
-            inverted
             ref={handleNameFieldRef}
             name="name"
             value={data.name}
@@ -67,13 +66,7 @@ const AddTextFileModal = React.memo(({ content, onCreate, onClose }) => {
             className={styles.field}
             onChange={handleFieldChange}
           />
-          <Button
-            inverted
-            color="green"
-            icon="checkmark"
-            content={t('action.createFile')}
-            floated="right"
-          />
+          <Button positive icon="checkmark" content={t('action.createFile')} floated="right" />
         </Form>
       </Modal.Content>
     </Modal>

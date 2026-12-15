@@ -60,6 +60,7 @@ const AccountPane = React.memo(() => {
       </Divider>
       <Dropdown
         fluid
+        search
         selection
         options={locales.map((locale) => ({
           value: locale.language,

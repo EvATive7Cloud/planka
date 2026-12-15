@@ -63,7 +63,7 @@
   --bg-surface-3: #eceef2;
   --bg-hover: rgba(15, 23, 42, 0.045);
   --bg-active: rgba(15, 23, 42, 0.075);
-  --bg-selected: rgba(94, 106, 210, 0.12);
+  --bg-selected: var(--accent-soft);
   --bg-header: rgba(255, 255, 255, 0.88);
   --bg-sidebar: #fbfbfc;
   --bg-input: #ffffff;
@@ -114,7 +114,7 @@
   --bg-surface-3: #24262d;
   --bg-hover: rgba(255, 255, 255, 0.055);
   --bg-active: rgba(255, 255, 255, 0.09);
-  --bg-selected: rgba(136, 148, 255, 0.16);
+  --bg-selected: var(--accent-soft);
   --bg-header: rgba(19, 20, 23, 0.9);
   --bg-sidebar: #151619;
   --bg-input: #1b1d21;
@@ -247,6 +247,52 @@
   --font-size: 13px;
 }
 
+@keyframes plankaFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes plankaModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes plankaPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes plankaSlideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 :root[data-sidebar='collapsed'] {
   --sidebar-offset: var(--sidebar-collapsed-width);
 }
@@ -301,11 +347,23 @@
   /* ---------------------------------------------------------------- */
 
   .ui.modal {
+    animation: plankaModalIn 210ms cubic-bezier(0.16, 1, 0.3, 1);
     background: var(--bg-popup);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-3);
     color: var(--text-1);
-    overflow: hidden;
+    overflow: visible;
+
+    > :first-child:not(.icon),
+    > .icon:first-child + * {
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+    }
+
+    > :last-child {
+      border-bottom-left-radius: var(--radius-lg);
+      border-bottom-right-radius: var(--radius-lg);
+    }
 
     > .header {
       border-bottom: 1px solid var(--border-1);
@@ -319,34 +377,67 @@
     > .content {
       color: var(--text-1);
       font-size: var(--font-size);
-      padding: 16px 18px;
+      padding: 18px 20px;
     }
 
     > .actions {
       background: var(--bg-surface-2);
       border-top: 1px solid var(--border-1);
-      padding: 12px 16px;
+      padding: 12px 18px;
     }
 
-    .close {
+    &:not(.basic) > .close {
+      align-items: center;
+      border-radius: var(--radius-sm);
+      box-sizing: border-box;
       color: var(--text-2);
+      display: inline-flex;
+      font-size: 16px;
+      height: 30px;
+      justify-content: center;
+      line-height: 1;
+      opacity: 1;
+      padding: 0;
+      right: 10px;
+      top: 10px;
+      transition: background 120ms ease, color 120ms ease;
+      width: 30px;
 
       &:hover {
+        background: var(--bg-hover);
         color: var(--text-1);
       }
+    }
+
+    .ui.segment.tab,
+    .ui.tab {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 14px 0 0;
+    }
+
+    .ui.tab.active {
+      animation: plankaSlideUpFade 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 
   .ui.page.dimmer {
+    animation: plankaFadeIn 180ms ease;
     background-color: var(--bg-scrim);
   }
 
   .ui.popup {
+    animation: plankaFadeIn 140ms cubic-bezier(0.16, 1, 0.3, 1);
     background: var(--bg-popup);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-2);
     color: var(--text-1);
+
+    > * {
+      animation: plankaSlideUpFade 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
     .ui.vertical.menu {
       background: transparent;
@@ -359,6 +450,7 @@
         font-size: 13px;
         font-weight: 400;
         padding: 8px 14px;
+        transition: background 110ms ease, color 110ms ease;
 
         &::before {
           display: none;
@@ -386,6 +478,10 @@
     color: var(--bg-app);
   }
 
+  .ui.inverted.popup {
+    animation: plankaFadeIn 100ms ease;
+  }
+
   .ui.menu {
     background: transparent;
     border-color: var(--border-1);
@@ -397,6 +493,7 @@
     color: var(--text-1);
     font-size: var(--font-size);
     font-weight: 500;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
 
     &:hover {
       background: var(--bg-hover);
@@ -442,27 +539,29 @@
     color: var(--text-1);
   }
 
-  .ui.dropdown .menu {
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-2);
-    overflow: hidden;
-
-    > .item {
-      border-color: var(--border-1);
-      color: var(--text-1);
-      font-size: var(--font-size);
-
-      &:hover,
-      &.selected {
-        background: var(--bg-hover);
-        color: var(--text-1);
-      }
-    }
-  }
-
   .ui.selection.dropdown {
     border-radius: var(--radius-sm);
     min-height: var(--control-height);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+
+    &:hover {
+      border-color: var(--border-2);
+    }
+
+    &:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    &.active,
+    &.active:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+
+      .menu {
+        border-color: var(--accent);
+      }
+    }
 
     > .text,
     > .default.text {
@@ -475,7 +574,62 @@
 
     .dropdown.icon {
       padding-top: 0.72em;
+      transition: transform 140ms ease, opacity 120ms ease;
     }
+  }
+
+  .ui.search.dropdown {
+    > input.search {
+      color: var(--text-1);
+    }
+
+    &.active input.search:focus + .text {
+      color: var(--text-3) !important;
+    }
+  }
+
+  .ui.dropdown .menu {
+    animation: plankaPopIn 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-2);
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform-origin: top;
+
+    > .item {
+      border-color: var(--border-1);
+      color: var(--text-1);
+      font-size: var(--font-size);
+      transition: background 100ms ease, color 100ms ease;
+
+      &:hover,
+      &.selected {
+        background: var(--bg-hover);
+        color: var(--text-1);
+      }
+
+      &.active {
+        background: var(--bg-selected);
+        color: var(--accent);
+        font-weight: 600;
+      }
+    }
+
+    > .message {
+      color: var(--text-3);
+      font-size: var(--font-size);
+    }
+  }
+
+  .ui.selection.dropdown .menu {
+    border-color: var(--accent);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-2);
+  }
+
+  .ui.upward.selection.dropdown .menu {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    transform-origin: bottom;
   }
 
   .ui.form {
@@ -493,6 +647,7 @@
       border: 1px solid var(--border-1);
       border-radius: var(--radius-sm);
       color: var(--text-1);
+      transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
 
       &::placeholder {
         color: var(--text-3);
@@ -511,6 +666,7 @@
       border: 1px solid var(--border-1);
       border-radius: var(--radius-sm);
       color: var(--text-1);
+      transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
 
       &::placeholder {
         color: var(--text-3);
@@ -539,13 +695,19 @@
     font-size: var(--font-size);
     font-weight: 500;
     min-height: var(--control-height);
-    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease,
+      box-shadow 120ms ease, transform 90ms ease;
 
     &:hover,
     &:focus {
       background: var(--bg-surface-3);
       border-color: var(--border-2);
+      box-shadow: none;
       color: var(--text-1);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.985);
     }
   }
 
@@ -586,11 +748,19 @@
     background: transparent !important;
     border: 1px solid var(--border-1);
     box-shadow: none;
-    color: var(--text-1) !important;
+    color: var(--text-2) !important;
 
     &:hover {
       background: var(--bg-hover) !important;
       border-color: var(--border-2);
+      color: var(--text-1) !important;
+    }
+
+    &.active {
+      background: var(--bg-selected) !important;
+      border-color: var(--accent);
+      color: var(--accent) !important;
+      font-weight: 600;
     }
   }
 
@@ -604,15 +774,69 @@
   .ui.radio.checkbox label,
   .ui.toggle.checkbox label {
     color: var(--text-1);
+
+    &::before,
+    &::after {
+      transition: background 140ms ease, border-color 140ms ease, left 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  .ui.checkbox label::before {
+    background: var(--bg-input);
+    border-color: var(--border-2);
+  }
+
+  .ui.checkbox input:checked ~ label,
+  .ui.checkbox input:focus:checked ~ label,
+  .ui.radio.checkbox input:checked ~ label,
+  .ui.radio.checkbox input:focus:checked ~ label,
+  .ui.toggle.checkbox input:checked ~ label,
+  .ui.toggle.checkbox input:focus:checked ~ label {
+    color: var(--text-1) !important;
   }
 
   .ui.checkbox input:checked ~ label::before,
-  .ui.radio.checkbox input:checked ~ label::before {
+  .ui.checkbox input:checked:focus ~ label::before {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .ui.checkbox input:checked ~ label::after,
+  .ui.checkbox input:checked:focus ~ label::after {
+    color: var(--accent-contrast);
+  }
+
+  .ui.radio.checkbox input:checked ~ label::before,
+  .ui.radio.checkbox input:focus ~ label::before,
+  .ui.radio.checkbox input:focus:checked ~ label::before {
+    background-color: var(--bg-input);
+    border-color: var(--accent);
+  }
+
+  .ui.radio.checkbox input:checked ~ label::after,
+  .ui.radio.checkbox input:focus:checked ~ label::after {
     background-color: var(--accent);
   }
 
-  .ui.toggle.checkbox input:checked ~ label::before {
+  .ui.toggle.checkbox label::before {
+    background: var(--bg-surface-3);
+    border: 1px solid var(--border-2);
+  }
+
+  .ui.toggle.checkbox label:hover::before,
+  .ui.toggle.checkbox input:focus ~ label::before {
+    background-color: var(--bg-active);
+  }
+
+  .ui.toggle.checkbox input:checked ~ label::before,
+  .ui.toggle.checkbox input:focus:checked ~ label::before {
     background-color: var(--accent) !important;
+    border-color: var(--accent);
+  }
+
+  .ui.disabled.checkbox label,
+  .ui.checkbox input[disabled] ~ label {
+    color: var(--text-disabled);
   }
 
   .ui.label {
@@ -777,5 +1001,16 @@
   .hljs {
     background: var(--bg-surface-2);
     color: var(--text-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app,
+  #app *::before,
+  #app *::after,
+  #app * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

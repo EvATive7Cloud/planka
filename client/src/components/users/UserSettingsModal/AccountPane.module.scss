@@ -8,8 +8,7 @@
     border: none;
     border-radius: var(--radius-sm);
     display: inline-block;
-    height: 36px;
-    overflow: hidden;
+    min-height: 36px;
     position: relative;
     transition: background 0.12s ease;
     width: 100%;
@@ -28,7 +27,7 @@
     height: 36px;
     line-height: 24px;
     padding: 6px 12px;
-    text-align: left;
+    text-align: start;
     text-decoration: none;
     width: 100%;
 
@@ -39,6 +38,7 @@
   }
 
   .wrapper {
+    background: transparent;
     border: none;
     box-shadow: none;
   }
