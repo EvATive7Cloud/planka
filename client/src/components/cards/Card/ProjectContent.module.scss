@@ -18,7 +18,9 @@
     color: var(--text-2);
     display: inline-flex;
     font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
     gap: 3px;
+    height: 18px;
     line-height: 18px;
     max-width: 176px;
     outline: none;
@@ -27,28 +29,51 @@
     text-overflow: ellipsis;
     transition: background 0.3s ease;
     white-space: nowrap;
+
+    :global(.icon) {
+      align-items: center;
+      display: inline-flex;
+      font-size: 11px;
+      height: 13px;
+      justify-content: center;
+      line-height: 1;
+      margin: 0;
+      width: 13px;
+    }
   }
 
   .attachmentLeft {
-    margin-right: 2px;
+    margin-right: 0;
   }
 
   .attachmentRight {
-    margin-left: 2px;
+    margin-left: 0;
   }
 
   .attachments {
     align-items: center;
     display: flex;
+    flex: 1 1 auto;
     flex-wrap: wrap;
-    gap: 4px 6px;
-    padding-bottom: 2px;
+    gap: 4px 8px;
+    min-width: 0;
   }
 
   .attachmentsRight {
-    float: right;
+    align-items: center;
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 4px;
+    justify-content: flex-end;
     line-height: 0;
-    margin-top: 6px;
+    margin-left: auto;
+  }
+
+  .compactRow {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
   }
 
   .cover {
@@ -74,17 +99,35 @@
     width: 1px;
   }
 
+  .footer {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
   .labels {
     align-items: center;
     display: flex;
+    flex: 1 1 auto;
     flex-wrap: wrap;
     gap: 4px;
     max-width: 100%;
+    min-width: 0;
     overflow: hidden;
   }
 
   .labelsFull {
+    flex: none;
     margin-bottom: 4px;
+  }
+
+  .metaIcon {
+    display: block;
+    flex: 0 0 auto;
+    height: 13px;
+    width: 13px;
   }
 
   .name {
@@ -94,6 +137,10 @@
     line-height: 17px;
     margin-bottom: 6px;
     word-wrap: break-word;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .nameClosed {
@@ -116,13 +163,7 @@
   }
 
   .wrapper {
-    padding: var(--card-padding-y) var(--card-padding-x) 4px;
-
-    &:after {
-      clear: both;
-      content: "";
-      display: table;
-    }
+    padding: var(--card-padding-y) var(--card-padding-x);
   }
 
   :global(.card):hover {

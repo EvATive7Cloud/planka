@@ -5,33 +5,53 @@
 
 :global(#app) {
   .attachment {
-    display: inline-block;
+    align-items: center;
+    display: inline-flex;
     line-height: 0;
-    margin: 0 0 6px 0;
+    margin: 0;
     max-width: 100%;
-    vertical-align: top;
+    vertical-align: middle;
   }
 
   .attachmentContent {
+    align-items: center;
     color: var(--text-2);
-    font-size: 12px;
-    line-height: 20px;
+    display: inline-flex;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    gap: 3px;
+    height: 18px;
+    line-height: 18px;
     max-width: 176px;
     outline: none;
     overflow: hidden;
-    padding: 0px 3px;
+    padding: 0 2px;
     text-overflow: ellipsis;
     transition: background 0.3s ease;
     white-space: nowrap;
+
+    :global(.icon) {
+      align-items: center;
+      display: inline-flex;
+      font-size: 11px;
+      height: 13px;
+      justify-content: center;
+      line-height: 1;
+      margin: 0;
+      width: 13px;
+    }
   }
 
   .attachmentLeft {
-    margin-right: 4px;
+    margin-right: 0;
   }
 
   .attachments {
-    display: inline-block;
-    padding-bottom: 2px;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-top: 4px;
   }
 
   .cover {
@@ -58,8 +78,11 @@
   }
 
   .labels {
-    display: block;
-    margin-bottom: 4px;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
     max-width: 100%;
     overflow: hidden;
   }
@@ -71,6 +94,10 @@
     line-height: 17px;
     margin: 0 0 6px;
     word-wrap: break-word;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .nameClosed {
@@ -93,7 +120,7 @@
   }
 
   .wrapper {
-    padding: 8px 8px 0;
+    padding: var(--card-padding-y) var(--card-padding-x);
   }
 
   :global(.card):hover {
