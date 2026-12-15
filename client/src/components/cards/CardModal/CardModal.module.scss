@@ -20,12 +20,13 @@
     left: -120px;
     padding: 18px 0;
     position: absolute;
+    transition: background 140ms ease;
     width: 100px;
 
     &:hover {
       background: rgba(255, 255, 255, 0.072);
 
-      .prevkButtonIcon {
+      .prevButtonIcon {
         color: var(--text-2);
       }
     }
@@ -35,6 +36,7 @@
     color: rgba(255, 255, 255, 0.36);
     position: sticky;
     top: 5px;
+    transition: color 140ms ease;
   }
 
   .wrapper {

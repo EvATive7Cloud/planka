@@ -4,20 +4,32 @@
  */
 
 :global(#app) {
-  .addButton {
+  .addButton:global(.ui.button) {
+    align-items: center;
     background: var(--bg-surface-2);
+    border: 1px dashed var(--border-2);
     border-radius: 50%;
     box-shadow: none;
-    color: #fff;
-    line-height: 36px;
+    color: var(--text-2);
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    line-height: 1;
     margin: 0;
+    min-height: 36px;
     padding: 0;
-    transition: all 0.1s ease 0s;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
     vertical-align: top;
     width: 36px;
 
+    :global(.icon) {
+      margin: 0;
+    }
+
     &:hover {
       background: var(--bg-surface-3);
+      border-color: var(--accent);
+      color: var(--text-1);
     }
   }
 

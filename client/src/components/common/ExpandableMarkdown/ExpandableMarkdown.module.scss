@@ -4,12 +4,22 @@
  */
 
 :global(#app) {
-  .toggleButton {
+  .toggleButton:global(.ui.button) {
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
     box-shadow: none;
-    font-weight: normal;
+    color: var(--text-2);
+    font-weight: 500;
     margin-top: 8px;
     padding: 6px 11px;
     text-align: center;
+    transition: background 120ms ease, color 120ms ease;
+
+    &:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
   }
 
   .wrapper {

@@ -4,21 +4,35 @@
  */
 
 :global(#app) {
-  .editButton {
+  .editButton:global(.ui.button) {
+    align-items: center;
     background: transparent;
+    border: none;
+    border-radius: var(--radius-xs);
     box-shadow: none;
-    line-height: 28px;
+    color: var(--text-3);
+    display: inline-flex;
+    height: 26px;
+    justify-content: center;
+    line-height: 1;
     margin: 0;
-    min-height: auto;
+    min-height: 26px;
     opacity: 0;
     padding: 0;
     position: absolute;
     right: 0;
     top: 4px;
-    width: 28px;
+    transition: background 120ms ease, color 120ms ease, opacity 120ms ease;
+    width: 26px;
+
+    :global(.icon) {
+      font-size: 11px;
+      margin: 0;
+    }
 
     &:hover {
       background: var(--bg-hover);
+      color: var(--text-1);
     }
   }
 
@@ -36,7 +50,7 @@
     padding-right: 32px;
 
     &:hover {
-      .editButton {
+      .editButton:global(.ui.button) {
         opacity: 1;
       }
     }

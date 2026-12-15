@@ -57,8 +57,7 @@
   // shadow lifts it off the popup so it separates from the dimmed chips at a
   // glance; the checkmark repeats the list view's idiom (a rotated "Г").
   .chipActive {
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), 0 10px 28px rgba(0, 0, 0, 0.65),
-      0 4px 10px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 2px var(--bg-popup), 0 0 0 4px var(--accent), var(--shadow-2);
 
     &:after {
       bottom: 3px;

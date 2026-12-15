@@ -32,6 +32,10 @@
     }
   }
 
+  .field:global(.ui.selection.dropdown) {
+    padding: 0.78571429em 2.1em 0.78571429em 1em;
+  }
+
   .toggleLinkingButton:global(.ui.button) {
     background: transparent;
     border: none;
@@ -58,6 +62,7 @@
   }
 
   .wrapper {
+    animation: plankaSlideUpFade 140ms cubic-bezier(0.16, 1, 0.3, 1);
     margin-top: 6px;
     padding-bottom: 8px;
   }

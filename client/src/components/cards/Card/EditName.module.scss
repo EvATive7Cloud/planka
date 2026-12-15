@@ -4,24 +4,32 @@
  */
 
 :global(#app) {
-  .field {
-    border: none;
-    margin-bottom: 4px;
-    outline: none;
-    overflow: hidden;
-    padding: 0;
-    resize: none;
-    width: 100%;
-    word-wrap: break-word;
-  }
-
   .fieldWrapper {
-    background: var(--bg-surface);
-    border-radius: 3px;
-    box-shadow: var(--shadow-1);
     margin-bottom: 8px;
-    min-height: 20px;
-    padding: 6px 8px 2px;
+
+    textarea.field {
+      background: var(--bg-card);
+      border: 1px solid var(--border-1);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-1);
+      color: var(--text-1);
+      display: block;
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0;
+      outline: none;
+      overflow: hidden;
+      padding: 8px 10px;
+      resize: none;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+      width: 100%;
+      word-wrap: break-word;
+
+      &:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--focus-ring);
+      }
+    }
   }
 
   .submitButton {

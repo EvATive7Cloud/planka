@@ -43,29 +43,9 @@
     line-height: 32px;
     max-width: 320px;
     overflow: hidden;
-    padding: 0 28px 0 12px;
+    padding: 0 14px;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .name {
-    color: var(--text-2);
-  }
-
-  .notifications {
-    background: var(--danger);
-    border: none;
-    border-radius: var(--radius-pill);
-    color: #fff;
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 16px;
-    margin-right: 6px;
-    outline: none;
-    padding: 0 5px;
-    transition: background 0.14s ease;
-    vertical-align: middle;
   }
 
   .tab {
@@ -73,6 +53,10 @@
     min-width: 84px;
     position: relative;
     transition: background 0.12s ease, color 0.12s ease;
+
+    &:has(.editButton) .link {
+      padding: 0 28px 0 12px;
+    }
 
     &:hover {
       background: var(--bg-hover);
