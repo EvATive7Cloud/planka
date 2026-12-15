@@ -46,7 +46,7 @@
  *           example: "1357158568008091267"
  *         type:
  *           type: string
- *           enum: [createCard, moveCard, addMemberToCard, removeMemberFromCard, completeTask, uncompleteTask]
+ *           enum: [createCard, moveCard, updateCard, addLabelToCard, removeLabelFromCard, addAttachmentToCard, removeAttachmentFromCard, deleteComment, addMemberToCard, removeMemberFromCard, completeTask, uncompleteTask]
  *           description: Type of the action
  *           example: moveCard
  *         data:
@@ -70,6 +70,12 @@
 const Types = {
   CREATE_CARD: 'createCard',
   MOVE_CARD: 'moveCard',
+  UPDATE_CARD: 'updateCard',
+  ADD_LABEL_TO_CARD: 'addLabelToCard',
+  REMOVE_LABEL_FROM_CARD: 'removeLabelFromCard',
+  ADD_ATTACHMENT_TO_CARD: 'addAttachmentToCard',
+  REMOVE_ATTACHMENT_FROM_CARD: 'removeAttachmentFromCard',
+  DELETE_COMMENT: 'deleteComment',
   ADD_MEMBER_TO_CARD: 'addMemberToCard',
   REMOVE_MEMBER_FROM_CARD: 'removeMemberFromCard',
   COMPLETE_TASK: 'completeTask',

@@ -63,6 +63,19 @@ module.exports = {
         }),
         user: inputs.actorUser,
       });
+
+      await sails.helpers.actions.createOne.with({
+        webhooks,
+        values: {
+          card: inputs.card,
+          type: Action.Types.DELETE_COMMENT,
+          data: { card: _.pick(inputs.card, ['name']), comment: _.pick(comment, ['id']) },
+          user: inputs.actorUser,
+        },
+        project: inputs.project,
+        board: inputs.board,
+        list: inputs.list,
+      });
     }
 
     return comment;

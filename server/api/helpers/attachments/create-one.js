@@ -65,6 +65,22 @@ module.exports = {
       user: values.creatorUser,
     });
 
+    await sails.helpers.actions.createOne.with({
+      webhooks,
+      values: {
+        card: values.card,
+        type: Action.Types.ADD_ATTACHMENT_TO_CARD,
+        data: {
+          card: _.pick(values.card, ['name']),
+          attachment: _.pick(attachment, ['id', 'name']),
+        },
+        user: values.creatorUser,
+      },
+      project: inputs.project,
+      board: inputs.board,
+      list: inputs.list,
+    });
+
     if (!values.card.coverAttachmentId) {
       if (attachment.type === Attachment.Types.FILE && attachment.data.image) {
         await sails.helpers.cards.updateOne.with({

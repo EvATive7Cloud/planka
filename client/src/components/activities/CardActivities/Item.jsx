@@ -12,6 +12,7 @@ import { Comment } from 'semantic-ui-react';
 import selectors from '../../../selectors';
 import { isUserStatic } from '../../../utils/record-helpers';
 import { ActivityTypes } from '../../../constants/Enums';
+import CardHistory from '../CardHistory';
 import TimeAgo from '../../common/TimeAgo';
 import UserAvatar from '../../users/UserAvatar';
 
@@ -34,6 +35,19 @@ const Item = React.memo(({ id }) => {
 
   let contentNode;
   switch (activity.type) {
+    case ActivityTypes.UPDATE_CARD:
+    case ActivityTypes.ADD_LABEL_TO_CARD:
+    case ActivityTypes.REMOVE_LABEL_FROM_CARD:
+    case ActivityTypes.ADD_ATTACHMENT_TO_CARD:
+    case ActivityTypes.REMOVE_ATTACHMENT_FROM_CARD:
+    case ActivityTypes.DELETE_COMMENT:
+      contentNode = (
+        <>
+          <span className={styles.author}>{userName}</span>{' '}
+          <CardHistory type={activity.type} data={activity.data} />
+        </>
+      );
+      break;
     case ActivityTypes.CREATE_CARD: {
       const { list } = activity.data;
       const listName = list.name || t(`common.${list.type}`);

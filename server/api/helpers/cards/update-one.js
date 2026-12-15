@@ -3,6 +3,8 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+const getCardChanges = require('../../../utils/card-changes');
+
 module.exports = {
   inputs: {
     record: {
@@ -357,6 +359,22 @@ module.exports = {
         });
 
         // TODO: send webhooks
+      }
+
+      const changes = getCardChanges(inputs.record, card);
+      if (!_.isEmpty(changes)) {
+        await sails.helpers.actions.createOne.with({
+          webhooks,
+          values: {
+            card,
+            type: Action.Types.UPDATE_CARD,
+            data: { card: _.pick(card, ['name']), changes },
+            user: inputs.actorUser,
+          },
+          project,
+          board,
+          list,
+        });
       }
 
       sails.helpers.utils.sendWebhooks.with({

@@ -20,6 +20,23 @@ export default {
 
   translation: {
     common: {
+      cardHistory: {
+        updateCard: 'カードを更新しました',
+        addLabelToCard: 'ラベルを追加しました',
+        removeLabelFromCard: 'ラベルを削除しました',
+        addAttachmentToCard: '添付ファイルを追加しました',
+        removeAttachmentFromCard: '添付ファイルを削除しました',
+        deleteComment: 'コメントを削除しました',
+        name: 'タイトル',
+        description: '説明',
+        dueDate: '期限',
+        isDueCompleted: '期限の完了状態',
+        before: '変更前',
+        after: '変更後',
+        complete: '完了',
+        incomplete: '未完了',
+        empty: 'なし',
+      },
       aboutApp_title: 'アプリについて',
       aboutPlanka_title: 'PLANKAについて',
       accessToken: 'アクセストークン',

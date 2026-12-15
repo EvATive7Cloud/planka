@@ -20,6 +20,23 @@ export default {
 
   translation: {
     common: {
+      cardHistory: {
+        updateCard: '更新了卡片',
+        addLabelToCard: '添加了标签',
+        removeLabelFromCard: '移除了标签',
+        addAttachmentToCard: '添加了附件',
+        removeAttachmentFromCard: '删除了附件',
+        deleteComment: '删除了评论',
+        name: '标题',
+        description: '描述',
+        dueDate: '截止时间',
+        isDueCompleted: '截止完成状态',
+        before: '变更前',
+        after: '变更后',
+        complete: '已完成',
+        incomplete: '未完成',
+        empty: '无',
+      },
       aboutApp_title: '关于应用',
       aboutPlanka_title: '关于 PLANKA',
       accessToken: '访问令牌',

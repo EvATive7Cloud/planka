@@ -35,6 +35,7 @@ module.exports = {
   },
 
   async fn(inputs) {
+    const label = await Label.qm.getOneById(inputs.record.labelId);
     const cardLabel = await CardLabel.qm.deleteOne(inputs.record.id);
 
     if (cardLabel) {
@@ -62,6 +63,22 @@ module.exports = {
           },
         }),
         user: inputs.actorUser,
+      });
+
+      await sails.helpers.actions.createOne.with({
+        webhooks,
+        values: {
+          card: inputs.card,
+          type: Action.Types.REMOVE_LABEL_FROM_CARD,
+          data: {
+            card: _.pick(inputs.card, ['name']),
+            label: _.pick(label, ['id', 'name', 'color']),
+          },
+          user: inputs.actorUser,
+        },
+        project: inputs.project,
+        board: inputs.board,
+        list: inputs.list,
       });
     }
 

@@ -81,6 +81,22 @@ module.exports = {
         }),
         user: inputs.actorUser,
       });
+
+      await sails.helpers.actions.createOne.with({
+        webhooks,
+        values: {
+          card: inputs.card,
+          type: Action.Types.REMOVE_ATTACHMENT_FROM_CARD,
+          data: {
+            card: _.pick(inputs.card, ['name']),
+            attachment: _.pick(attachment, ['id', 'name']),
+          },
+          user: inputs.actorUser,
+        },
+        project: inputs.project,
+        board: inputs.board,
+        list: inputs.list,
+      });
     }
 
     return attachment;
