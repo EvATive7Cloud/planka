@@ -64,9 +64,16 @@ const TotpChallengeModal = React.memo(() => {
   }, []);
 
   return (
-    <Modal open centered size="tiny" closeOnDimmerClick={false} closeOnEscape={false}>
-      <Modal.Header>{t('common.twoFactorRequired_title')}</Modal.Header>
-      <Modal.Content>
+    <Modal
+      open
+      centered
+      size="tiny"
+      closeOnDimmerClick={false}
+      closeOnEscape={false}
+      className={styles.modal}
+    >
+      <Modal.Header className={styles.header}>{t('common.twoFactorRequired_title')}</Modal.Header>
+      <Modal.Content className={styles.content}>
         <p className={styles.intro}>{t('common.enterTotpOrRecoveryCode')}</p>
         {message && (
           <Message
@@ -74,6 +81,7 @@ const TotpChallengeModal = React.memo(() => {
               [message.type]: true,
             }}
             content={t(message.content)}
+            className={styles.message}
           />
         )}
         <Form onSubmit={handleSubmit}>
@@ -91,7 +99,7 @@ const TotpChallengeModal = React.memo(() => {
               onChange={handleCodeChange}
             />
           </Form.Field>
-          <Form.Field>
+          <Form.Field className={styles.trustField}>
             <Checkbox
               label={t('common.trustThisBrowser')}
               checked={trustDevice}
@@ -101,12 +109,12 @@ const TotpChallengeModal = React.memo(() => {
           </Form.Field>
         </Form>
       </Modal.Content>
-      <Modal.Actions>
+      <Modal.Actions className={styles.actions}>
         <Button
           content={t('action.cancelAndClose')}
-          floated="left"
           loading={isCancelling}
           disabled={isSubmitting || isCancelling}
+          className={styles.cancelButton}
           onClick={handleCancelClick}
         />
         <Button
@@ -114,6 +122,7 @@ const TotpChallengeModal = React.memo(() => {
           content={t('action.verify')}
           loading={isSubmitting}
           disabled={isSubmitting || isCancelling || !code}
+          className={styles.verifyButton}
           onClick={handleSubmit}
         />
       </Modal.Actions>

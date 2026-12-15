@@ -4,15 +4,113 @@
  */
 
 :global(#app) {
+  :global(.ui.modal).modal {
+    max-width: 400px;
+    width: calc(100vw - 32px);
+  }
+
+  .header {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    padding: 16px 20px !important;
+  }
+
+  .content {
+    padding: 20px !important;
+  }
+
   .intro {
-    color: var(--text-1);
-    margin-bottom: 16px;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+  }
+
+  :global(.ui.message).message {
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin: 0 0 14px;
+    min-height: 0;
+    padding: 9px 12px;
+
+    :global(.content > p) {
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    &:global(.error) {
+      background: var(--danger-soft);
+      border: 1px solid rgba(229, 72, 77, 0.28);
+      color: var(--danger);
+    }
+
+    &:global(.warning) {
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 165, 36, 0.34);
+      color: #9a5b00;
+    }
   }
 
   .codeInput {
-    font-family: 'JetBrains Mono', 'Menlo', 'Courier New', monospace;
-    font-size: 18px;
-    letter-spacing: 2px;
-    text-align: center;
+    :global(input) {
+      background: var(--bg-input);
+      border: 1px solid var(--border-1);
+      border-radius: var(--radius-sm);
+      color: var(--text-1);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 500;
+      height: 38px;
+      letter-spacing: 0.16em;
+      text-align: center;
+      transition:
+        border-color 140ms ease,
+        box-shadow 140ms ease;
+
+      &::placeholder {
+        color: var(--text-3);
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+      }
+
+      &:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--focus-ring);
+        outline: none;
+      }
+    }
+  }
+
+  .trustField {
+    margin: 14px 0 0 !important;
+  }
+
+  .actions {
+    align-items: center;
+    background: var(--bg-surface-2) !important;
+    border-top: 1px solid var(--border-1) !important;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 14px 20px !important;
+  }
+
+  :global(.ui.button).cancelButton,
+  :global(.ui.button).verifyButton {
+    margin: 0 !important;
+    min-height: var(--control-height);
+  }
+}
+
+:global(html[data-theme='dark'] #app) {
+  :global(.ui.message).message {
+    &:global(.warning) {
+      color: var(--warning);
+    }
   }
 }
