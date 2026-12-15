@@ -4,16 +4,18 @@
  */
 
 :global(#app) {
-  .button {
+  .button:global(.ui.button) {
     background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
     box-shadow: none;
     color: var(--text-2);
-    font-weight: normal;
+    font-weight: 500;
     margin-top: 8px;
-    padding: 6px 11px;
+    padding: 6px 10px;
     text-align: left;
-    text-decoration: underline;
-    transition: none;
+    text-decoration: none;
+    transition: background 0.12s ease, color 0.12s ease;
 
     &:hover {
       background: var(--bg-hover);
@@ -27,25 +29,25 @@
   }
 
   .divider {
-    background: #eee;
+    background: var(--border-1);
     border: 0;
     height: 1px;
   }
 
   .information {
-    color: #888888;
+    color: var(--text-2);
     margin-bottom: 8px;
   }
 
   .informationIcon {
     margin-right: 6px;
-    opacity: 0.45;
+    opacity: 0.65;
   }
 
   .name {
-    color: #212121;
-    font-size: 16px;
-    font-weight: bold;
+    color: var(--text-1);
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.2;
     padding: 9px 28px 0 2px;
   }
@@ -63,8 +65,8 @@
   }
 
   .username {
-    color: #888888;
-    font-size: 14px;
+    color: var(--text-2);
+    font-size: 13px;
     line-height: 1.2;
     padding: 2px 0 2px 2px;
     word-wrap: break-word;

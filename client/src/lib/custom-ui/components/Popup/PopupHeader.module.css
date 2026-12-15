@@ -5,25 +5,36 @@
 
 .backButton {
   background: transparent !important;
+  border: none !important;
+  border-radius: var(--radius-xs) !important;
   box-shadow: none !important;
-  left: 0;
+  color: var(--text-3) !important;
+  height: 26px !important;
+  left: 6px;
   margin: 0 !important;
-  padding: 10px 8px 10px 12px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
   position: absolute;
-  top: 0;
-  width: 40px;
+  top: 6px;
+  width: 26px !important;
   z-index: 2000;
 }
 
+.backButton:hover {
+  background: var(--bg-hover) !important;
+  color: var(--text-1) !important;
+}
+
 .content {
-  border-bottom: 1px solid #eee;
-  font-size: 14px;
-  font-weight: normal;
+  border-bottom: 1px solid var(--border-1);
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 600;
   left: 0;
   line-height: 20px;
   margin: 0 12px;
   overflow: hidden;
-  padding: 12px 28px 8px;
+  padding: 9px 28px 8px;
   position: absolute;
   right: 0;
   text-overflow: ellipsis;
@@ -32,7 +43,7 @@
 }
 
 .wrapper {
-  height: 40px;
+  height: 38px;
   margin: 0 -12px 8px !important;
   position: relative;
   text-align: center;

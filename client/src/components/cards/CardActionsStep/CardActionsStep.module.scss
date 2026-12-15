@@ -21,7 +21,7 @@
     user-select: none;
 
     &:not(:last-child) {
-      border-right: 1px solid #eee;
+      border-right: 1px solid var(--border-1);
     }
 
     &:hover {
@@ -40,7 +40,7 @@
   }
 
   .divider {
-    background: #eee;
+    background: var(--border-1);
     border: 0;
     height: 1px;
   }

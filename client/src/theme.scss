@@ -347,6 +347,36 @@
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-2);
     color: var(--text-1);
+
+    .ui.vertical.menu {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+
+      > .item {
+        border-radius: 0;
+        color: var(--text-1);
+        font-size: 13px;
+        font-weight: 400;
+        padding: 8px 14px;
+
+        &::before {
+          display: none;
+        }
+
+        &:hover,
+        &.active {
+          background: var(--bg-hover);
+          color: var(--text-1);
+        }
+
+        &.active {
+          background: var(--bg-selected);
+          color: var(--accent);
+          font-weight: 500;
+        }
+      }
+    }
   }
 
   .ui.inverted.popup,
@@ -474,6 +504,12 @@
         border-color: var(--accent);
         box-shadow: 0 0 0 2px var(--focus-ring);
       }
+    }
+
+    &.icon > i.icon {
+      color: var(--text-3);
+      font-size: 12px;
+      line-height: 1;
     }
   }
 

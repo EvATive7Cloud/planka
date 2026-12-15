@@ -4,19 +4,22 @@
  */
 
 :global(#app) {
-  .clearButton {
+  .clearButton:global(.ui.button) {
     background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
     box-shadow: none;
     color: var(--text-2);
-    font-weight: normal;
+    font-weight: 500;
     margin-top: 8px;
-    padding: 6px 11px;
+    padding: 6px 10px;
     text-align: left;
-    text-decoration: underline;
-    transition: background 0.3s ease;
+    text-decoration: none;
+    transition: background 0.12s ease, color 0.12s ease;
 
     &:hover {
-      background: #e9e9e9;
+      background: var(--bg-hover);
+      color: var(--text-1);
     }
   }
 

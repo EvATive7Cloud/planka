@@ -5,7 +5,7 @@
 
 :global(#app) {
   .count {
-    color: #888;
+    color: var(--text-3);
     font-size: 12px;
     line-height: 12px;
 

@@ -5,10 +5,10 @@
 
 :global(#app) {
   .divider {
-    background: #eee;
+    background: var(--border-1);
     border: 0;
     height: 1px;
-    margin-bottom: 8px;
+    margin: 4px 0;
   }
 
   .menu {

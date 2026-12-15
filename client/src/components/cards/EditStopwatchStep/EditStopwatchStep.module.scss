@@ -6,7 +6,6 @@
 :global(#app) {
   .deleteButton {
     bottom: 12px;
-    box-shadow: 0 1px 0 #cbcccc;
     position: absolute;
     right: 9px;
   }
@@ -21,14 +20,17 @@
     margin: 0 -4px;
   }
 
-  .iconButton {
+  .iconButton:global(.ui.button) {
     background: transparent;
+    border: none;
     box-shadow: none;
+    color: var(--text-2);
     margin: 0 4px 0 1px;
     width: 36px;
 
     &:hover {
-      background: #e9e9e9;
+      background: var(--bg-hover);
+      color: var(--text-1);
     }
   }
 
