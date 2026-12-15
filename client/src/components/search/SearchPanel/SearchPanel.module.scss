@@ -35,6 +35,12 @@
     display: inline-flex;
     font-size: 11.5px;
     gap: 4px;
+
+    :global(.icon) {
+      height: 1em;
+      line-height: 1;
+      margin: 0;
+    }
   }
 
   .dueDateCompleted {
@@ -187,9 +193,10 @@
 
   .searchIcon {
     color: var(--text-3);
-    left: 10px;
-    position: absolute;
-    top: 9px;
+    display: block;
+    flex: 0 0 auto;
+    height: 16px;
+    width: 16px;
   }
 
   .searchInput {
@@ -199,13 +206,17 @@
     flex: 1 1 auto;
     font-family: var(--font-sans);
     font-size: 15px;
+    line-height: 22px;
     outline: none;
-    padding: 8px 8px 8px 32px;
+    padding: 8px 0;
     width: 100%;
   }
 
   .searchRow {
-    position: relative;
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    padding: 0 28px 0 4px;
   }
 
   .select {

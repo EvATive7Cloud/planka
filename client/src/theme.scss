@@ -44,9 +44,6 @@
   --radius-pill: 999px;
 
   --header-height: 44px;
-  --sidebar-width: 236px;
-  --sidebar-collapsed-width: 52px;
-  --sidebar-offset: var(--sidebar-width);
 
   /* Density (comfortable) */
   --card-padding-x: 12px;
@@ -65,7 +62,6 @@
   --bg-active: rgba(15, 23, 42, 0.075);
   --bg-selected: var(--accent-soft);
   --bg-header: rgba(255, 255, 255, 0.88);
-  --bg-sidebar: #fbfbfc;
   --bg-input: #ffffff;
   --bg-popup: #ffffff;
   --bg-tooltip: #202024;
@@ -97,12 +93,12 @@
   --warning: #f5a524;
   --warning-soft: #fff4e2;
 
-  /* Accent – default indigo */
-  --accent: #5e6ad2;
-  --accent-hover: #4f5ac0;
-  --accent-soft: rgba(94, 106, 210, 0.12);
+  /* Accent – default blue */
+  --accent: #2f7ce0;
+  --accent-hover: #2569c4;
+  --accent-soft: rgba(47, 124, 224, 0.12);
   --accent-contrast: #ffffff;
-  --focus-ring: rgba(94, 106, 210, 0.35);
+  --focus-ring: rgba(47, 124, 224, 0.35);
 }
 
 :root[data-theme='dark'] {
@@ -116,7 +112,6 @@
   --bg-active: rgba(255, 255, 255, 0.09);
   --bg-selected: var(--accent-soft);
   --bg-header: rgba(19, 20, 23, 0.9);
-  --bg-sidebar: #151619;
   --bg-input: #1b1d21;
   --bg-popup: #1e2025;
   --bg-tooltip: #f0f1f4;
@@ -152,20 +147,20 @@
 /* Accent presets */
 
 :root,
-:root[data-accent='indigo'] {
-  --accent: #5e6ad2;
-  --accent-hover: #4f5ac0;
-  --accent-soft: rgba(94, 106, 210, 0.12);
-  --accent-contrast: #ffffff;
-  --focus-ring: rgba(94, 106, 210, 0.35);
-}
-
 :root[data-accent='blue'] {
   --accent: #2f7ce0;
   --accent-hover: #2569c4;
   --accent-soft: rgba(47, 124, 224, 0.12);
   --accent-contrast: #ffffff;
   --focus-ring: rgba(47, 124, 224, 0.35);
+}
+
+:root[data-accent='indigo'] {
+  --accent: #5e6ad2;
+  --accent-hover: #4f5ac0;
+  --accent-soft: rgba(94, 106, 210, 0.12);
+  --accent-contrast: #ffffff;
+  --focus-ring: rgba(94, 106, 210, 0.35);
 }
 
 :root[data-accent='violet'] {
@@ -200,16 +195,17 @@
   --focus-ring: rgba(20, 165, 152, 0.35);
 }
 
-:root[data-theme='dark'][data-accent='indigo'] {
-  --accent: #7c86ec;
-  --accent-hover: #8f98f2;
-  --accent-soft: rgba(124, 134, 236, 0.18);
-}
-
+:root[data-theme='dark'],
 :root[data-theme='dark'][data-accent='blue'] {
   --accent: #4d94f0;
   --accent-hover: #62a2f5;
   --accent-soft: rgba(77, 148, 240, 0.18);
+}
+
+:root[data-theme='dark'][data-accent='indigo'] {
+  --accent: #7c86ec;
+  --accent-hover: #8f98f2;
+  --accent-soft: rgba(124, 134, 236, 0.18);
 }
 
 :root[data-theme='dark'][data-accent='violet'] {
@@ -312,17 +308,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-:root[data-sidebar='collapsed'] {
-  --sidebar-offset: var(--sidebar-collapsed-width);
-}
-
-@media only screen and (width < 768px) {
-  :root,
-  :root[data-sidebar='collapsed'] {
-    --sidebar-offset: 0px;
   }
 }
 
@@ -800,6 +785,19 @@
   .ui.icon.button,
   .ui.button > .icon:not(.button) {
     color: inherit;
+  }
+
+  .ui.button:not(.labeled) > .icon:not(.button) {
+    align-items: center;
+    display: inline-flex;
+    height: 1em;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: -0.125em;
+  }
+
+  .ui.icon.button > .icon:not(.button) {
+    vertical-align: middle;
   }
 
   .ui.checkbox label,

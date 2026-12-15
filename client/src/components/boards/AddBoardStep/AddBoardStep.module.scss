@@ -30,7 +30,7 @@
     color: var(--text-2);
     display: inline-flex;
     font-weight: 500;
-    gap: 4px;
+    gap: 6px;
     margin-left: auto;
     margin-right: 0;
     overflow: hidden;
@@ -42,6 +42,10 @@
     &:hover {
       background: var(--bg-hover);
       color: var(--text-1);
+    }
+
+    > :global(.icon) {
+      margin: 0;
     }
   }
 

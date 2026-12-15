@@ -81,6 +81,9 @@ const ProjectCard = React.memo(
     }, [project, dispatch]);
 
     const withSidebar = withTypeIndicator || (withFavoriteButton && !project.isHidden);
+    const hasBackground =
+      project.backgroundType === ProjectBackgroundTypes.GRADIENT ||
+      (project.backgroundType === ProjectBackgroundTypes.IMAGE && Boolean(backgroundImageUrl));
 
     return (
       <div
@@ -88,6 +91,7 @@ const ProjectCard = React.memo(
           className,
           styles.wrapper,
           styles[`wrapper${upperFirst(size)}`],
+          hasBackground && styles.wrapperWithBackground,
           project.isHidden && styles.wrapperHidden,
         )}
       >
@@ -99,16 +103,18 @@ const ProjectCard = React.memo(
           }
           className={styles.content}
         >
-          <div
-            className={classNames(
-              styles.cover,
-              project.backgroundType === ProjectBackgroundTypes.GRADIENT &&
-                globalStyles[`background${upperFirst(camelCase(project.backgroundGradient))}`],
-            )}
-            style={{
-              background: backgroundImageUrl && `url("${backgroundImageUrl}") center / cover`,
-            }}
-          />
+          {hasBackground && (
+            <div
+              className={classNames(
+                styles.cover,
+                project.backgroundType === ProjectBackgroundTypes.GRADIENT &&
+                  globalStyles[`background${upperFirst(camelCase(project.backgroundGradient))}`],
+              )}
+              style={{
+                background: backgroundImageUrl && `url("${backgroundImageUrl}") center / cover`,
+              }}
+            />
+          )}
           {notificationsTotal > 0 && (
             <span className={styles.notifications}>{notificationsTotal}</span>
           )}
@@ -151,6 +157,7 @@ const ProjectCard = React.memo(
           <Button
             className={classNames(
               styles.favoriteButton,
+              project.isFavorite && styles.favoriteButtonActive,
               !project.isFavorite && styles.favoriteButtonAppearable,
             )}
             onClick={handleToggleFavoriteClick}

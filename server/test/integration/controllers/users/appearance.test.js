@@ -66,7 +66,7 @@ describe('User appearance preferences', () => {
   it('persists personal appearance settings and keeps them private from other admins', async () => {
     expect(owner).to.include({
       appearance: 'system',
-      accentColor: 'indigo',
+      accentColor: 'blue',
       density: 'comfortable',
       isSidebarCollapsed: false,
     });

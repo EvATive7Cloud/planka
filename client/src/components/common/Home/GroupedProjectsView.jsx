@@ -10,7 +10,6 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { isUserAdminOrProjectOwner } from '../../../utils/record-helpers';
 import { ProjectGroups, ProjectTypes } from '../../../constants/Enums';
-import { ProjectGroupIcons } from '../../../constants/Icons';
 import Projects from './Projects';
 
 const TITLE_BY_GROUP = {
@@ -51,7 +50,7 @@ const GroupedProjectsView = React.memo(() => {
               key={group}
               ids={projectIdsByGroup[group]}
               title={TITLE_BY_GROUP[group]}
-              titleIcon={ProjectGroupIcons[group]}
+              titleGroup={group}
               onAdd={() => handleAdd(DEFAULT_TYPE_BY_GROUP[group])}
             />
           ),
@@ -64,7 +63,7 @@ const GroupedProjectsView = React.memo(() => {
               key={group}
               ids={projectIdsByGroup[group]}
               title={TITLE_BY_GROUP[group]}
-              titleIcon={ProjectGroupIcons[group]}
+              titleGroup={group}
             />
           ),
       )}

@@ -16,7 +16,7 @@ import styles from './AppearancePane.module.scss';
 
 const APPEARANCE_OPTIONS = ['system', 'light', 'dark'];
 
-const ACCENT_COLORS = ['indigo', 'blue', 'violet', 'rose', 'orange', 'teal'];
+const ACCENT_COLORS = ['blue', 'indigo', 'violet', 'rose', 'orange', 'teal'];
 
 const APPEARANCE_TRANSLATION_KEYS = {
   system: 'common.themeSystem',

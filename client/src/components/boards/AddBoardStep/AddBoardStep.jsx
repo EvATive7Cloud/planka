@@ -22,7 +22,7 @@ const StepTypes = {
   IMPORT: 'IMPORT',
 };
 
-const AddBoardStep = React.memo(({ onClose }) => {
+const AddBoardStep = React.memo(({ onBack, onClose }) => {
   const dispatch = useDispatch();
   const [t] = useTranslation();
 
@@ -86,7 +86,7 @@ const AddBoardStep = React.memo(({ onClose }) => {
 
   return (
     <>
-      <Popup.Header>
+      <Popup.Header onBack={onBack}>
         {t('common.createBoard', {
           context: 'title',
         })}
@@ -124,7 +124,12 @@ const AddBoardStep = React.memo(({ onClose }) => {
 });
 
 AddBoardStep.propTypes = {
+  onBack: PropTypes.func,
   onClose: PropTypes.func.isRequired,
+};
+
+AddBoardStep.defaultProps = {
+  onBack: undefined,
 };
 
 export default AddBoardStep;

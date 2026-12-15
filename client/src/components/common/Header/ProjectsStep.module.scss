@@ -1,0 +1,151 @@
+/*!
+ * Copyright (c) 2026 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+:global(#app) {
+  .footer {
+    border-top: 1px solid var(--border-1);
+    margin: 6px -12px -10px;
+    padding: 6px 6px 6px;
+  }
+
+  .footerIcon {
+    color: var(--text-3);
+    flex: 0 0 auto;
+    height: 14px;
+    width: 14px;
+  }
+
+  .footerLink {
+    align-items: center;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    display: flex;
+    font-size: 12.5px;
+    font-weight: 500;
+    gap: 6px;
+    padding: 6px 8px;
+    transition: background 110ms ease, color 110ms ease;
+
+    &:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
+  }
+
+  .link {
+    align-items: center;
+    color: inherit;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 7px;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+
+  .list {
+    margin: -4px -6px 0;
+    max-height: 320px;
+    min-width: 220px;
+    overflow-y: auto;
+  }
+
+  .name {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .notifications {
+    background: var(--danger);
+    border-radius: var(--radius-pill);
+    color: #fff;
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 600;
+    height: 16px;
+    line-height: 16px;
+    min-width: 16px;
+    padding: 0 5px;
+    text-align: center;
+  }
+
+  .row {
+    align-items: center;
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
+    display: flex;
+    font-size: 13px;
+    transition: background 110ms ease, color 110ms ease;
+
+    &:hover {
+      background: var(--bg-hover);
+
+      .settingsButton {
+        opacity: 1;
+      }
+    }
+  }
+
+  .rowActive {
+    background: var(--bg-selected);
+    color: var(--accent);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--bg-selected);
+    }
+  }
+
+  .section + .section {
+    margin-top: 8px;
+  }
+
+  .sectionLabel {
+    color: var(--text-3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 4px 8px 3px;
+    text-transform: uppercase;
+  }
+
+  .settingsButton {
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-xs);
+    color: var(--text-3);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 24px;
+    justify-content: center;
+    margin-right: 4px;
+    opacity: 0.55;
+    padding: 0;
+    transition: background 110ms ease, color 110ms ease, opacity 110ms ease;
+    width: 24px;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--bg-active);
+      color: var(--text-1);
+      opacity: 1;
+    }
+  }
+
+  .settingsIcon {
+    height: 14px;
+    width: 14px;
+  }
+
+  .starIcon {
+    color: var(--warning);
+    flex: 0 0 auto;
+    height: 13px;
+    width: 13px;
+  }
+}

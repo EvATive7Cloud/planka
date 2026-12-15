@@ -8,7 +8,6 @@ import { useSelector } from 'react-redux';
 
 import selectors from '../../../selectors';
 import Header from '../Header';
-import Sidebar from '../Sidebar';
 import HomeActions from '../HomeActions';
 import Project from '../../projects/Project';
 import BoardActions from '../../boards/BoardActions';
@@ -22,7 +21,6 @@ const Fixed = React.memo(() => {
   return (
     <>
       <Header />
-      <Sidebar />
       <div className={styles.wrapper}>
         {projectId === undefined && <HomeActions />}
         {projectId && <Project />}

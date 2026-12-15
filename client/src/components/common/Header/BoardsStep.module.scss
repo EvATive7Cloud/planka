@@ -1,0 +1,192 @@
+/*!
+ * Copyright (c) 2026 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ */
+
+:global(#app) {
+  .addButton {
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 6px;
+    padding: 6px 8px;
+    text-align: left;
+    transition: background 110ms ease, color 110ms ease;
+    width: 100%;
+
+    &:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
+  }
+
+  .addIcon {
+    color: var(--text-3);
+    flex: 0 0 auto;
+    height: 14px;
+    width: 14px;
+  }
+
+  .checkIcon {
+    color: var(--accent);
+    flex: 0 0 auto;
+    height: 14px;
+    width: 14px;
+  }
+
+  .dragHandle {
+    align-items: center;
+    color: var(--text-3);
+    cursor: grab;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 24px;
+    justify-content: center;
+    margin-left: 2px;
+    opacity: 0.35;
+    transition: opacity 110ms ease, color 110ms ease;
+    width: 18px;
+  }
+
+  .dragHandleIcon {
+    height: 14px;
+    width: 11px;
+  }
+
+  .empty {
+    color: var(--text-3);
+    font-size: 12.5px;
+    min-width: 220px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+
+  .footer {
+    border-top: 1px solid var(--border-1);
+    margin: 6px -12px -10px;
+    padding: 6px;
+  }
+
+  .link {
+    align-items: center;
+    color: inherit;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 8px;
+  }
+
+  .linkWithHandle {
+    padding-left: 4px;
+  }
+
+  .list {
+    margin: -4px -6px 0;
+    max-height: 320px;
+    min-width: 232px;
+    overflow-y: auto;
+  }
+
+  .name {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .notifications {
+    background: var(--danger);
+    border-radius: var(--radius-pill);
+    color: #fff;
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 600;
+    height: 16px;
+    line-height: 16px;
+    min-width: 16px;
+    padding: 0 5px;
+    text-align: center;
+  }
+
+  .row {
+    align-items: center;
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
+    display: flex;
+    font-size: 13px;
+    transition: background 110ms ease, color 110ms ease;
+
+    &:hover,
+    &:focus-within {
+      background: var(--bg-hover);
+
+      .dragHandle {
+        opacity: 0.85;
+      }
+
+      .settingsButton {
+        opacity: 1;
+      }
+    }
+  }
+
+  .rowActive {
+    background: var(--bg-selected);
+    color: var(--accent);
+    font-weight: 600;
+
+    &:hover,
+    &:focus-within {
+      background: var(--bg-selected);
+    }
+  }
+
+  .rowDragging {
+    background: var(--bg-popup);
+    box-shadow: var(--shadow-2);
+    opacity: 0.96;
+
+    .dragHandle {
+      cursor: grabbing;
+      opacity: 1;
+    }
+  }
+
+  .settingsButton {
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-xs);
+    color: var(--text-3);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 24px;
+    justify-content: center;
+    margin-right: 4px;
+    opacity: 0;
+    padding: 0;
+    transition: background 110ms ease, color 110ms ease, opacity 110ms ease;
+    width: 24px;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--bg-active);
+      color: var(--text-1);
+      opacity: 1;
+    }
+  }
+
+  .settingsIcon {
+    height: 14px;
+    width: 14px;
+  }
+}

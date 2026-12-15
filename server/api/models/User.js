@@ -486,7 +486,7 @@ module.exports = {
     accentColor: {
       type: 'string',
       isIn: AccentColors,
-      defaultsTo: 'indigo',
+      defaultsTo: 'blue',
       columnName: 'accent_color',
     },
     density: {

@@ -158,7 +158,19 @@ const SearchPanel = React.memo(() => {
     <ClosableModal closeIcon className={styles.modal} centered={false} onClose={handleClose}>
       <ClosableModal.Content className={styles.content}>
         <div className={styles.searchRow}>
-          <Icon name="search" className={styles.searchIcon} />
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={styles.searchIcon}
+          >
+            <circle cx="7.25" cy="7.25" r="4.75" />
+            <path d="M10.75 10.75L14 14" />
+          </svg>
           <input
             ref={inputRef}
             type="text"

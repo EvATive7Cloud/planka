@@ -32,18 +32,25 @@ const Group = React.memo(({ items, role, groupsTotal }) => {
   return (
     <div className={styles.wrapper}>
       <Icon name={BoardMembershipRoleIcons[role]} className={styles.icon} />
-      {items.slice(0, visibleTotal).map((item) => (
-        <span key={item.id} className={styles.user}>
-          <ActionsPopup boardMembershipId={item.id}>
-            <UserAvatar id={item.user.id} size="tiny" isDisabled={!item.isPersisted} />
-          </ActionsPopup>
-        </span>
-      ))}
-      {hiddenTotal > 0 && (
-        <GroupItemsPopup items={items} title={`common.${role}s`}>
-          <Button className={styles.othersButton}>+{hiddenTotal < 99 ? hiddenTotal : 99}</Button>
-        </GroupItemsPopup>
-      )}
+      <div className={styles.avatars}>
+        {items.slice(0, visibleTotal).map((item) => (
+          <span key={item.id} className={styles.user}>
+            <ActionsPopup boardMembershipId={item.id}>
+              <UserAvatar
+                id={item.user.id}
+                size="tiny"
+                isDisabled={!item.isPersisted}
+                className={styles.avatar}
+              />
+            </ActionsPopup>
+          </span>
+        ))}
+        {hiddenTotal > 0 && (
+          <GroupItemsPopup items={items} title={`common.${role}s`}>
+            <Button className={styles.othersButton}>+{hiddenTotal < 99 ? hiddenTotal : 99}</Button>
+          </GroupItemsPopup>
+        )}
+      </div>
     </div>
   );
 });

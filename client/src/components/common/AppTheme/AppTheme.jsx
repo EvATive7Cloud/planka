@@ -21,9 +21,8 @@ const AppTheme = React.memo(({ children }) => {
   const user = useSelector(selectors.selectCurrentUser);
 
   const appearance = user ? user.appearance : 'system';
-  const accentColor = user ? user.accentColor : 'indigo';
+  const accentColor = user ? user.accentColor : 'blue';
   const density = user ? user.density : 'comfortable';
-  const isSidebarCollapsed = user ? user.isSidebarCollapsed : false;
 
   const [systemTheme, setSystemTheme] = useState(getSystemTheme);
 
@@ -50,15 +49,14 @@ const AppTheme = React.memo(({ children }) => {
     const root = document.documentElement;
 
     root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
-    root.dataset.accent = accentColor || 'indigo';
+    root.dataset.accent = accentColor || 'blue';
     root.dataset.density = density || 'comfortable';
-    root.dataset.sidebar = isSidebarCollapsed ? 'collapsed' : 'expanded';
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       meta.setAttribute('content', theme === 'dark' ? '#131417' : '#ffffff');
     }
-  }, [theme, accentColor, density, isSidebarCollapsed]);
+  }, [theme, accentColor, density]);
 
   return <ThemeProvider theme={theme === 'dark' ? 'dark' : 'light'}>{children}</ThemeProvider>;
 });
