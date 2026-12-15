@@ -9,12 +9,13 @@ import { useTranslation } from 'react-i18next';
 import { Button, Form, Header, Modal } from 'semantic-ui-react';
 import { Input } from '../../../../lib/custom-ui';
 
-import { useForm, useNestedRef } from '../../../../hooks';
+import { useAnimatedModal, useForm, useNestedRef } from '../../../../hooks';
 
 import styles from './AddTextFileModal.module.scss';
 
 const AddTextFileModal = React.memo(({ content, onCreate, onClose }) => {
   const [t] = useTranslation();
+  const [handleClose, getModalProps] = useAnimatedModal(onClose);
 
   const [data, handleFieldChange] = useForm(() => ({
     name: '',
@@ -38,15 +39,16 @@ const AddTextFileModal = React.memo(({ content, onCreate, onClose }) => {
     });
 
     onCreate(file);
-    onClose();
-  }, [content, onCreate, onClose, data, nameFieldRef]);
+    handleClose();
+  }, [content, onCreate, handleClose, data, nameFieldRef]);
 
   useEffect(() => {
     nameFieldRef.current.focus();
   }, [nameFieldRef]);
 
   return (
-    <Modal open closeIcon size="tiny" onClose={onClose}>
+    // eslint-disable-next-line react/jsx-props-no-spreading
+    <Modal open closeIcon size="tiny" {...getModalProps()} onClose={handleClose}>
       <Modal.Content>
         <Header size="large">
           {t('common.createTextFile', {

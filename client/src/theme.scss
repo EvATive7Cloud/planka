@@ -257,6 +257,16 @@
   }
 }
 
+@keyframes plankaFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes plankaModalIn {
   from {
     opacity: 0;
@@ -266,6 +276,18 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes plankaModalOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
   }
 }
 
@@ -354,6 +376,11 @@
     color: var(--text-1);
     overflow: visible;
 
+    &.planka-modal-closing {
+      animation: plankaModalOut 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
+      pointer-events: none;
+    }
+
     > :first-child:not(.icon),
     > .icon:first-child + * {
       border-top-left-radius: var(--radius-lg);
@@ -425,18 +452,24 @@
   .ui.page.dimmer {
     animation: plankaFadeIn 180ms ease;
     background-color: var(--bg-scrim);
+
+    &.planka-dimmer-closing {
+      animation: plankaFadeOut 150ms ease forwards;
+      pointer-events: none;
+    }
   }
 
   .ui.popup {
-    animation: plankaFadeIn 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: plankaPopIn 150ms cubic-bezier(0.16, 1, 0.3, 1);
     background: var(--bg-popup);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-2);
     color: var(--text-1);
+    transform-origin: top center;
 
-    > * {
-      animation: plankaSlideUpFade 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    &.top {
+      transform-origin: bottom center;
     }
 
     .ui.vertical.menu {

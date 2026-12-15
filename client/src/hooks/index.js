@@ -10,6 +10,7 @@ import useClosable from './use-closable';
 import useEscapeInterceptor from './use-escape-interceptor';
 import useSteps from './use-steps';
 import useModal from './use-modal';
+import useAnimatedModal from './use-animated-modal';
 import useClosableModal from './use-closable-modal';
 import usePopupInClosableContext from './use-popup-in-closable-context';
 
@@ -21,6 +22,7 @@ export {
   useEscapeInterceptor,
   useSteps,
   useModal,
+  useAnimatedModal,
   useClosableModal,
   usePopupInClosableContext,
 };

@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal } from 'semantic-ui-react';
 
 import useClosable from './use-closable';
+import useAnimatedModal from './use-animated-modal';
 import { ClosableContext } from '../contexts';
 
 export default (initialClosableValue) => {
@@ -22,8 +23,9 @@ export default (initialClosableValue) => {
 
   const ClosableModal = useMemo(() => {
     // eslint-disable-next-line no-shadow
-    const ClosableModal = React.memo(({ closeIcon, onClose, ...props }) => {
+    const ClosableModal = React.memo(({ className, closeIcon, dimmer, onClose, ...props }) => {
       const [t] = useTranslation();
+      const [handleAnimatedClose, getModalProps] = useAnimatedModal(onClose);
 
       const handleClose = useCallback(
         (event) => {
@@ -38,10 +40,10 @@ export default (initialClosableValue) => {
           }
 
           if (onClose) {
-            onClose();
+            handleAnimatedClose();
           }
         },
-        [closeIcon, onClose],
+        [closeIcon, onClose, handleAnimatedClose],
       );
 
       const semanticCloseIcon =
@@ -55,13 +57,19 @@ export default (initialClosableValue) => {
 
       return (
         <ClosableContext.Provider value={closableContextValue}>
-          {/* eslint-disable-next-line react/jsx-props-no-spreading */}
-          <Modal open {...props} closeIcon={semanticCloseIcon} onClose={handleClose} />
+          <Modal
+            open
+            {...props} // eslint-disable-line react/jsx-props-no-spreading
+            {...getModalProps(className, dimmer)} // eslint-disable-line react/jsx-props-no-spreading
+            closeIcon={semanticCloseIcon}
+            onClose={handleClose}
+          />
         </ClosableContext.Provider>
       );
     });
 
     ClosableModal.propTypes = {
+      className: PropTypes.string,
       closeIcon: PropTypes.oneOfType([
         PropTypes.bool,
         PropTypes.shape({
@@ -70,11 +78,14 @@ export default (initialClosableValue) => {
           title: PropTypes.string,
         }),
       ]),
+      dimmer: PropTypes.oneOfType([PropTypes.bool, PropTypes.string, PropTypes.object]),
       onClose: PropTypes.func,
     };
 
     ClosableModal.defaultProps = {
+      className: undefined,
       closeIcon: undefined,
+      dimmer: undefined,
       onClose: undefined,
     };
 

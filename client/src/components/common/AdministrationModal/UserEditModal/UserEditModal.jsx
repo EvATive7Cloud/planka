@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal, Tab } from 'semantic-ui-react';
 
 import selectors from '../../../../selectors';
+import { useAnimatedModal } from '../../../../hooks';
 import ProfilePane from './ProfilePane';
 import ApiKeyPane from './ApiKeyPane';
 
@@ -20,6 +21,7 @@ const UserEditModal = React.memo(({ userId, onClose }) => {
   const user = useSelector((state) => selectUserById(state, userId));
 
   const [t] = useTranslation();
+  const [handleClose, getModalProps] = useAnimatedModal(onClose);
 
   const panes = [
     {
@@ -30,7 +32,7 @@ const UserEditModal = React.memo(({ userId, onClose }) => {
       menuItem: t('common.apiKey', {
         context: 'title',
       }),
-      render: () => <ApiKeyPane userId={userId} onClose={onClose} />,
+      render: () => <ApiKeyPane userId={userId} onClose={handleClose} />,
     },
   ];
 
@@ -40,8 +42,8 @@ const UserEditModal = React.memo(({ userId, onClose }) => {
       closeIcon
       size="small"
       centered={false}
-      className={styles.wrapper}
-      onClose={onClose}
+      {...getModalProps(styles.wrapper)} // eslint-disable-line react/jsx-props-no-spreading
+      onClose={handleClose}
     >
       <Modal.Header className={styles.header}>{user.name}</Modal.Header>
       <Modal.Content>

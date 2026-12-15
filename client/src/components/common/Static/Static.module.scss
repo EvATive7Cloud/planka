@@ -12,27 +12,47 @@
   .message {
     align-content: space-between;
     align-items: center;
-    color: #fff;
+    color: var(--text-1);
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
     justify-content: center;
+    padding: 24px;
+  }
+
+  .messageContent {
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 4px 0 0;
+    text-align: center;
   }
 
   .messageIcon {
+    color: var(--text-3);
     margin-top: -84px;
   }
 
   .messageTitle {
-    font-size: 32px;
-    margin: 24px 0 8px;
+    color: var(--text-1);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 20px 0 6px;
   }
 
-  .messageContent {
-    font-size: 18px;
-    line-height: 1.4;
-    margin: 4px 0 0;
-    text-align: center;
+  .messageOverBackground {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+
+    .messageContent {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .messageIcon,
+    .messageTitle {
+      color: #fff;
+    }
   }
 
   .wrapper {

@@ -22,6 +22,7 @@ import styles from './Static.module.scss';
 
 const Static = React.memo(() => {
   const { cardId, projectId } = useSelector(selectors.selectPath);
+  const project = useSelector(selectors.selectCurrentProject);
   const board = useSelector(selectors.selectCurrentBoard);
   const isFetching = useSelector(selectors.selectIsContentFetching);
 
@@ -56,11 +57,18 @@ const Static = React.memo(() => {
     wrapperClassNames = [styles.wrapperFlex];
     contentNode = <GhostError message="common.projectNotFound" />;
   } else if (board === undefined) {
+    const hasBackground = Boolean(project && project.backgroundType);
+
     wrapperClassNames = [styles.wrapperProject, styles.wrapperFlex];
 
     contentNode = (
-      <div className={styles.message}>
-        <Icon inverted name="hand point up outline" size="huge" className={styles.messageIcon} />
+      <div className={classNames(styles.message, hasBackground && styles.messageOverBackground)}>
+        <Icon
+          inverted={hasBackground}
+          name="hand point up outline"
+          size="huge"
+          className={styles.messageIcon}
+        />
         <h1 className={styles.messageTitle}>
           {t('common.openBoard', {
             context: 'title',
@@ -71,7 +79,7 @@ const Static = React.memo(() => {
         </div>
         {canAddBoard && (
           <AddBoardPopup>
-            <Button basic positive size="large" className={styles.button}>
+            <Button positive size="large" className={styles.button}>
               <Icon name="plus" />
               {t('action.createBoard')}
             </Button>
