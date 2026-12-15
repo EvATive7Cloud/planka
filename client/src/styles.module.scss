@@ -5,7 +5,8 @@
 
 :global {
   #app {
-    background: #22252a;
+    background: var(--bg-app);
+    color: var(--text-1);
     overflow-x: auto;
 
     &::-webkit-scrollbar {
@@ -19,7 +20,7 @@
       }
 
       &__suggestions {
-        border: 1px solid #d4d4d5;
+        border: 1px solid var(--border-1);
         border-radius: 3px;
         border-width: 0;
         box-shadow: 0 8px 16px -4px rgba(9, 45, 66, 0.25),
@@ -32,7 +33,7 @@
 
           &--focused {
             background-color: rgba(0, 0, 0, 0.05);
-            color: rgba(0, 0, 0, 0.95);
+            color: var(--text-1);
           }
         }
       }
@@ -40,7 +41,7 @@
 
     .react-datepicker {
       border: 0;
-      color: #444444;
+      color: var(--text-1);
       font-size: 14px;
       font-family: "Nunitoga", "Helvetica Neue", Arial, Helvetica, sans-serif;
       padding-bottom: 8px;
@@ -48,7 +49,7 @@
 
     .react-datepicker__current-month,
     .react-datepicker-time__header {
-      color: #444;
+      color: var(--text-1);
       font-weight: normal;
       font-size: 14px;
       line-height: 32px;
@@ -57,7 +58,7 @@
     }
 
     .react-datepicker__header {
-      background: #fff;
+      background: var(--bg-surface);
       border: 0;
       padding: 0;
     }
@@ -65,12 +66,12 @@
     .react-datepicker__day-name,
     .react-datepicker__day,
     .react-datepicker__time-name {
-      color: #444;
+      color: var(--text-1);
       width: 40px;
       margin: 0;
       border-style: solid;
       border-width: 0 0 1px 1px;
-      border-color: rgba(34, 36, 38, 0.15);
+      border-color: var(--border-1);
     }
 
     .react-datepicker__day--selected,
@@ -86,7 +87,7 @@
     }
 
     .react-datepicker__day-names {
-      background: #ebeef0;
+      background: var(--bg-surface-2);
       border-top: 1px solid #c2ccd1;
     }
 
@@ -128,9 +129,9 @@
     }
 
     .ui.input.error > input {
-      background-color: #fff6f6 !important;
-      border-color: #e0b4b4 !important;
-      color: #9f3a38 !important;
+      background-color: var(--danger-soft) !important;
+      border-color: var(--danger) !important;
+      color: var(--danger) !important;
       -webkit-box-shadow: none !important;
       box-shadow: none !important;
     }
@@ -149,7 +150,7 @@
 
   .g-root {
     --g-font-family-monospace: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace !important;
-    --g-font-family-sans: "Nunitoga", "Helvetica Neue", Arial, Helvetica, sans-serif !important;
+    --g-font-family-sans: var(--font-sans) !important;
 
     .g-md-settings-content__separator,
     .g-md-settings-content__toolbar,
@@ -159,11 +160,11 @@
   }
 
   .yfm {
-    --yfm-color-accent: #2185d0 !important;
-    --yfm-color-link: #1e70bf !important;
-    --yfm-color-text: #17394d !important;
+    --yfm-color-accent: var(--accent) !important;
+    --yfm-color-link: var(--accent) !important;
+    --yfm-color-text: var(--text-1) !important;
     --yfm-font-family-monospace: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace !important;
-    --yfm-font-family-sans: "Nunitoga", "Helvetica Neue", Arial, Helvetica, sans-serif !important;
+    --yfm-font-family-sans: var(--font-sans) !important;
 
     font-size: 1em !important;
 
@@ -206,9 +207,9 @@
     }
 
     .mention {
-      color: #0366d6;
-      background-color: #f1f8ff;
-      border-radius: 3px;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-radius: var(--radius-xs);
       padding: 0 2px;
     }
 
@@ -228,7 +229,7 @@
     display: block;
     overflow-x: auto;
     padding: .5em;
-    color: #333;
+    color: var(--text-1);
     background: #f8f8f8
   }
 
@@ -241,7 +242,7 @@
   .hljs-keyword,
   .hljs-selector-tag,
   .hljs-subst {
-    color: #333;
+    color: var(--text-1);
     font-weight: bold;
   }
 

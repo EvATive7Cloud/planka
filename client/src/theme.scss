@@ -1,0 +1,665 @@
+/*!
+ * Copyright (c) 2026 PLANKA Software GmbH
+ * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
+ *
+ * Design tokens and the global layer that maps Semantic UI onto them.
+ * Component-level sheets consume the same variables, so a theme change only
+ * has to touch this file.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: Inter, "Noto Sans SC", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+  --font-size: 13.5px;
+  --font-size-small: 12px;
+  --font-size-title: 15px;
+
+  /* Geometry */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  --header-height: 44px;
+  --sidebar-width: 236px;
+  --sidebar-collapsed-width: 52px;
+
+  /* Density (comfortable) */
+  --card-padding-x: 12px;
+  --card-padding-y: 9px;
+  --card-gap: 8px;
+  --list-width: 288px;
+  --list-gap: 12px;
+  --control-height: 34px;
+
+  /* Palette – light */
+  --bg-app: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f5f6f8;
+  --bg-surface-3: #eceef2;
+  --bg-hover: rgba(15, 23, 42, 0.045);
+  --bg-active: rgba(15, 23, 42, 0.075);
+  --bg-selected: rgba(94, 106, 210, 0.12);
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-sidebar: #fbfbfc;
+  --bg-input: #ffffff;
+  --bg-popup: #ffffff;
+  --bg-tooltip: #202024;
+  --bg-column: #eef0f3;
+  --bg-column-header: transparent;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --bg-scrim: rgba(15, 23, 42, 0.32);
+
+  --text-1: #1c2027;
+  --text-2: #5b6472;
+  --text-3: #8a92a0;
+  --text-inverse: #ffffff;
+  --text-disabled: #a7aeb9;
+
+  --border-1: #e4e7ec;
+  --border-2: #d3d8e0;
+  --border-subtle: rgba(15, 23, 42, 0.06);
+
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-2: 0 6px 18px -4px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  --shadow-3: 0 16px 48px -12px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.06);
+
+  --danger: #e5484d;
+  --danger-soft: #fdecec;
+  --success: #30a46c;
+  --success-soft: #e7f6ee;
+  --warning: #f5a524;
+  --warning-soft: #fff4e2;
+
+  /* Accent – default indigo */
+  --accent: #5e6ad2;
+  --accent-hover: #4f5ac0;
+  --accent-soft: rgba(94, 106, 210, 0.12);
+  --accent-contrast: #ffffff;
+  --focus-ring: rgba(94, 106, 210, 0.35);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-app: #131417;
+  --bg-surface: #18191d;
+  --bg-surface-2: #1d1f24;
+  --bg-surface-3: #24262d;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(255, 255, 255, 0.09);
+  --bg-selected: rgba(136, 148, 255, 0.16);
+  --bg-header: rgba(19, 20, 23, 0.9);
+  --bg-sidebar: #151619;
+  --bg-input: #1b1d21;
+  --bg-popup: #1e2025;
+  --bg-tooltip: #f0f1f4;
+  --bg-column: #1a1c20;
+  --bg-column-header: transparent;
+  --bg-card: #22242a;
+  --bg-card-hover: #282b32;
+  --bg-scrim: rgba(0, 0, 0, 0.55);
+
+  --text-1: #eceef2;
+  --text-2: #a3aab8;
+  --text-3: #7b8393;
+  --text-inverse: #131417;
+  --text-disabled: #5e6573;
+
+  --border-1: #2a2d34;
+  --border-2: #383c45;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 22px -4px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-3: 0 20px 56px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.07);
+
+  --danger: #ff6b6b;
+  --danger-soft: rgba(229, 72, 77, 0.16);
+  --success: #4cc38a;
+  --success-soft: rgba(48, 164, 108, 0.16);
+  --warning: #ffb224;
+  --warning-soft: rgba(245, 165, 36, 0.16);
+}
+
+/* Accent presets */
+
+:root,
+:root[data-accent='indigo'] {
+  --accent: #5e6ad2;
+  --accent-hover: #4f5ac0;
+  --accent-soft: rgba(94, 106, 210, 0.12);
+  --accent-contrast: #ffffff;
+  --focus-ring: rgba(94, 106, 210, 0.35);
+}
+
+:root[data-accent='blue'] {
+  --accent: #2f7ce0;
+  --accent-hover: #2569c4;
+  --accent-soft: rgba(47, 124, 224, 0.12);
+  --accent-contrast: #ffffff;
+  --focus-ring: rgba(47, 124, 224, 0.35);
+}
+
+:root[data-accent='violet'] {
+  --accent: #8b5cf6;
+  --accent-hover: #7746e8;
+  --accent-soft: rgba(139, 92, 246, 0.12);
+  --accent-contrast: #ffffff;
+  --focus-ring: rgba(139, 92, 246, 0.35);
+}
+
+:root[data-accent='rose'] {
+  --accent: #e5487d;
+  --accent-hover: #cf3a6c;
+  --accent-soft: rgba(229, 72, 125, 0.12);
+  --accent-contrast: #ffffff;
+  --focus-ring: rgba(229, 72, 125, 0.35);
+}
+
+:root[data-accent='orange'] {
+  --accent: #e8823a;
+  --accent-hover: #d2702c;
+  --accent-soft: rgba(232, 130, 58, 0.14);
+  --accent-contrast: #ffffff;
+  --focus-ring: rgba(232, 130, 58, 0.35);
+}
+
+:root[data-accent='teal'] {
+  --accent: #14a598;
+  --accent-hover: #0f8f84;
+  --accent-soft: rgba(20, 165, 152, 0.14);
+  --accent-contrast: #ffffff;
+  --focus-ring: rgba(20, 165, 152, 0.35);
+}
+
+:root[data-theme='dark'][data-accent='indigo'] {
+  --accent: #7c86ec;
+  --accent-hover: #8f98f2;
+  --accent-soft: rgba(124, 134, 236, 0.18);
+}
+
+:root[data-theme='dark'][data-accent='blue'] {
+  --accent: #4d94f0;
+  --accent-hover: #62a2f5;
+  --accent-soft: rgba(77, 148, 240, 0.18);
+}
+
+:root[data-theme='dark'][data-accent='violet'] {
+  --accent: #a482f9;
+  --accent-hover: #b494fb;
+  --accent-soft: rgba(164, 130, 249, 0.18);
+}
+
+:root[data-theme='dark'][data-accent='rose'] {
+  --accent: #f06a99;
+  --accent-hover: #f57fab;
+  --accent-soft: rgba(240, 106, 153, 0.18);
+}
+
+:root[data-theme='dark'][data-accent='orange'] {
+  --accent: #f09a5c;
+  --accent-hover: #f5aa74;
+  --accent-soft: rgba(240, 154, 92, 0.18);
+}
+
+:root[data-theme='dark'][data-accent='teal'] {
+  --accent: #2bc0b2;
+  --accent-hover: #45cec1;
+  --accent-soft: rgba(43, 192, 178, 0.18);
+}
+
+/* Density */
+
+:root[data-density='compact'] {
+  --card-padding-x: 10px;
+  --card-padding-y: 7px;
+  --card-gap: 6px;
+  --list-gap: 8px;
+  --control-height: 30px;
+  --font-size: 13px;
+}
+
+#app {
+  background: var(--bg-app);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: var(--font-size);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  button,
+  input,
+  optgroup,
+  select,
+  textarea,
+  .ui {
+    font-family: var(--font-sans);
+  }
+
+  ::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-2);
+    border-radius: var(--radius-pill);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-3);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Semantic UI surfaces                                             */
+  /* ---------------------------------------------------------------- */
+
+  .ui.modal {
+    background: var(--bg-popup);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-3);
+    color: var(--text-1);
+    overflow: hidden;
+
+    > .header {
+      border-bottom: 1px solid var(--border-1);
+      color: var(--text-1);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 18px;
+    }
+
+    > .content {
+      color: var(--text-1);
+      font-size: var(--font-size);
+      padding: 16px 18px;
+    }
+
+    > .actions {
+      background: var(--bg-surface-2);
+      border-top: 1px solid var(--border-1);
+      padding: 12px 16px;
+    }
+
+    .close {
+      color: var(--text-2);
+
+      &:hover {
+        color: var(--text-1);
+      }
+    }
+  }
+
+  .ui.page.dimmer {
+    background-color: var(--bg-scrim);
+  }
+
+  .ui.popup {
+    background: var(--bg-popup);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-2);
+    color: var(--text-1);
+  }
+
+  .ui.inverted.popup,
+  .ui.inverted.popup::before {
+    background: var(--bg-tooltip);
+    border-color: transparent;
+    color: var(--bg-app);
+  }
+
+  .ui.menu {
+    background: transparent;
+    border-color: var(--border-1);
+    box-shadow: none;
+    font-family: var(--font-sans);
+  }
+
+  .ui.menu .item {
+    color: var(--text-1);
+    font-size: var(--font-size);
+    font-weight: 500;
+
+    &:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
+  }
+
+  .ui.secondary.menu .active.item,
+  .ui.secondary.menu .item.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ui.tabular.menu .active.item,
+  .ui.pointing.menu .active.item {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ui.dropdown .menu,
+  .ui.selection.dropdown,
+  .ui.selection.active.dropdown,
+  .ui.selection.active.dropdown:hover {
+    background: var(--bg-input);
+    border-color: var(--border-1);
+    color: var(--text-1);
+  }
+
+  .ui.dropdown .menu {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+
+    > .item {
+      border-color: var(--border-1);
+      color: var(--text-1);
+      font-size: var(--font-size);
+
+      &:hover,
+      &.selected {
+        background: var(--bg-hover);
+        color: var(--text-1);
+      }
+    }
+  }
+
+  .ui.selection.dropdown {
+    border-radius: var(--radius-sm);
+    min-height: var(--control-height);
+
+    > .text,
+    > .default.text {
+      color: var(--text-1);
+    }
+
+    > .default.text {
+      color: var(--text-3);
+    }
+
+    .dropdown.icon {
+      padding-top: 0.72em;
+    }
+  }
+
+  .ui.form {
+    .field > label,
+    .fields > .field > label {
+      color: var(--text-2);
+      font-size: var(--font-size-small);
+      font-weight: 600;
+    }
+
+    input:not([type='checkbox']):not([type='radio']),
+    textarea,
+    select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-1);
+      border-radius: var(--radius-sm);
+      color: var(--text-1);
+
+      &::placeholder {
+        color: var(--text-3);
+      }
+
+      &:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--focus-ring);
+      }
+    }
+  }
+
+  .ui.input {
+    > input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-1);
+      border-radius: var(--radius-sm);
+      color: var(--text-1);
+
+      &::placeholder {
+        color: var(--text-3);
+      }
+
+      &:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--focus-ring);
+      }
+    }
+  }
+
+  .ui.button {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    color: var(--text-1);
+    font-family: var(--font-sans);
+    font-size: var(--font-size);
+    font-weight: 500;
+    min-height: var(--control-height);
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+
+    &:hover,
+    &:focus {
+      background: var(--bg-surface-3);
+      border-color: var(--border-2);
+      color: var(--text-1);
+    }
+  }
+
+  .ui.primary.button,
+  .ui.positive.button {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+
+    &:hover,
+    &:focus {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-contrast);
+    }
+  }
+
+  .ui.basic.button,
+  .ui.basic.buttons .button {
+    background: transparent !important;
+    border: 1px solid var(--border-1);
+    box-shadow: none;
+    color: var(--text-1) !important;
+
+    &:hover {
+      background: var(--bg-hover) !important;
+      border-color: var(--border-2);
+    }
+  }
+
+  .ui.icon.button,
+  .ui.button > .icon:not(.button) {
+    color: inherit;
+  }
+
+  .ui.checkbox label,
+  .ui.checkbox + label,
+  .ui.radio.checkbox label,
+  .ui.toggle.checkbox label {
+    color: var(--text-1);
+  }
+
+  .ui.checkbox input:checked ~ label::before,
+  .ui.radio.checkbox input:checked ~ label::before {
+    background-color: var(--accent);
+  }
+
+  .ui.toggle.checkbox input:checked ~ label::before {
+    background-color: var(--accent) !important;
+  }
+
+  .ui.label {
+    background: var(--bg-surface-3);
+    color: var(--text-1);
+  }
+
+  .ui.message {
+    background: var(--bg-surface-2);
+    box-shadow: none;
+    color: var(--text-1);
+  }
+
+  .ui.table {
+    background: var(--bg-surface);
+    border-color: var(--border-1);
+    color: var(--text-1);
+
+    thead th {
+      background: var(--bg-surface-2);
+      border-color: var(--border-1);
+      color: var(--text-2);
+    }
+
+    td {
+      border-color: var(--border-1);
+    }
+  }
+
+  .ui.segment {
+    background: var(--bg-surface);
+    border-color: var(--border-1);
+    box-shadow: none;
+    color: var(--text-1);
+  }
+
+  .ui.header {
+    color: var(--text-1);
+  }
+
+  .ui.list .item {
+    color: var(--text-1);
+  }
+
+  /* Third-party widgets that ship their own surface colours */
+
+  .react-datepicker {
+    background: var(--bg-popup);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-2);
+    color: var(--text-1);
+    font-family: var(--font-sans);
+  }
+
+  .react-datepicker__header {
+    background: var(--bg-popup);
+    border-color: var(--border-1);
+  }
+
+  .react-datepicker__current-month,
+  .react-datepicker-time__header,
+  .react-datepicker__day,
+  .react-datepicker__time-name,
+  .react-datepicker__day-name {
+    color: var(--text-1);
+  }
+
+  .react-datepicker__day-names {
+    background: var(--bg-surface-2);
+    border-color: var(--border-1);
+  }
+
+  .react-datepicker__day {
+    border-color: var(--border-1);
+
+    &:hover {
+      background: var(--bg-hover);
+    }
+  }
+
+  .react-datepicker__day--outside-month {
+    color: var(--text-3);
+  }
+
+  .react-datepicker__day--selected,
+  .react-datepicker__day--in-selecting-range,
+  .react-datepicker__day--in-range {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .react-datepicker__time-container,
+  .react-datepicker__time,
+  .react-datepicker__time-box,
+  .react-datepicker__time-list {
+    background: var(--bg-popup);
+    border-color: var(--border-1);
+    color: var(--text-1);
+  }
+
+  .react-datepicker__time-list-item:hover,
+  .react-datepicker__time-list-item--selected {
+    background: var(--accent) !important;
+    color: var(--accent-contrast) !important;
+  }
+
+  .mentions-input {
+    &__highlighter {
+      color: transparent;
+    }
+
+    &__input {
+      color: var(--text-1);
+    }
+
+    &__suggestions {
+      background: var(--bg-popup);
+      border: 1px solid var(--border-1);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-2);
+      color: var(--text-1);
+
+      &__item {
+        color: var(--text-1);
+
+        &--focused {
+          background: var(--bg-hover);
+          color: var(--text-1);
+        }
+      }
+    }
+  }
+
+  .g-root {
+    --g-font-family-sans: var(--font-sans) !important;
+  }
+
+  .yfm {
+    --yfm-color-accent: var(--accent) !important;
+    --yfm-color-link: var(--accent) !important;
+    --yfm-color-text: var(--text-1) !important;
+    --yfm-font-family-sans: var(--font-sans) !important;
+    --yfm-font-family-monospace: var(--font-mono) !important;
+    color: var(--text-1);
+
+    .mention {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+  }
+
+  .hljs {
+    background: var(--bg-surface-2);
+    color: var(--text-1);
+  }
+}

@@ -5,7 +5,7 @@
 
 :global(#app) {
   .search {
-    height: 36px;
+    height: 32px;
     transition: max-width 0.2s ease;
     max-width: 500px;
     width: 100%;
@@ -16,16 +16,16 @@
   }
 
   .searchInactive {
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--text-2);
     max-width: 400px;
 
     input {
-      background: rgba(0, 0, 0, 0.24);
-      border: none;
-      color: rgba(255, 255, 255, 0.72) !important;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-1);
+      color: var(--text-1) !important;
 
       &::placeholder {
-        color: rgba(255, 255, 255, 0.72);
+        color: var(--text-2);
       }
     }
   }

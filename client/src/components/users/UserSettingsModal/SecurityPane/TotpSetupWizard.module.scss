@@ -5,7 +5,7 @@
 
 :global(#app) {
   .intro {
-    color: #444444;
+    color: var(--text-1);
     margin-bottom: 12px;
   }
 
@@ -14,7 +14,7 @@
   }
 
   .qrWrapper {
-    background: #ffffff;
+    background: var(--bg-surface);
     border: 1px solid #dddddd;
     border-radius: 8px;
     display: inline-block;
@@ -23,7 +23,7 @@
   }
 
   .secretLabel {
-    color: #444444;
+    color: var(--text-1);
     font-size: 13px;
     margin-bottom: 6px;
   }

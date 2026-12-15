@@ -11,6 +11,7 @@ import { Tab } from 'semantic-ui-react';
 import entryActions from '../../../entry-actions';
 import { useClosableModal } from '../../../hooks';
 import AccountPane from './AccountPane';
+import AppearancePane from './AppearancePane';
 import PreferencesPane from './PreferencesPane';
 import NotificationsPane from './NotificationsPane';
 import SecurityPane from './SecurityPane';
@@ -31,6 +32,10 @@ const UserSettingsModal = React.memo(() => {
         context: 'title',
       }),
       render: () => <AccountPane />,
+    },
+    {
+      menuItem: t('common.appearance_title'),
+      render: () => <AppearancePane />,
     },
     {
       menuItem: t('common.preferences', {

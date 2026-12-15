@@ -5,10 +5,12 @@
 
 :global(#app) {
   .editButton {
-    background: transparent;
+    background: transparent !important;
+    border: none !important;
     box-shadow: none;
-    color: #fff;
-    line-height: 32px;
+    color: var(--text-3) !important;
+    line-height: 30px;
+    min-height: 30px !important;
     margin-right: 0;
     opacity: 0;
     padding: 0;
@@ -18,7 +20,8 @@
     width: 32px;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-hover) !important;
+      color: var(--text-1) !important;
     }
   }
 
@@ -26,14 +29,14 @@
     cursor: pointer;
     display: block;
     line-height: 20px;
-    padding: 10px 34px 6px 14px;
+    padding: 6px 34px 6px 12px;
     text-overflow: ellipsis;
     max-width: 400px;
     overflow: hidden;
   }
 
   .name {
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--text-2);
   }
 
   .notifications {
@@ -52,16 +55,16 @@
   }
 
   .tab {
-    border-radius: 3px 3px 0 0;
-    min-width: 100px;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    min-width: 90px;
     position: relative;
     transition: all 0.1s ease;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.12);
+      background: var(--bg-hover);
 
       .name {
-        color: #fff;
+        color: var(--text-1);
       }
 
       .editButton {
@@ -71,15 +74,15 @@
   }
 
   .tabActive {
-    background: rgba(0, 0, 0, 0.24);
+    background: var(--bg-selected);
 
     &:hover {
-      background: rgba(0, 0, 0, 0.32);
+      background: var(--bg-selected);
     }
 
     .name {
-      color: #fff;
-      font-weight: bold;
+      color: var(--accent);
+      font-weight: 600;
     }
   }
 

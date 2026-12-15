@@ -27,16 +27,18 @@
   }
 
   .actions {
+    align-items: center;
     display: flex;
-    height: 46px;
+    height: 34px;
   }
 
   .contextTitle {
-    background: rgba(0, 0, 0, 0.08);
-    border-radius: 3px;
-    color: #fff;
-    line-height: 34px;
-    padding: 2px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
+    line-height: 26px;
+    padding: 0 12px;
   }
 
   .contextTitleIcon {
@@ -47,7 +49,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     -ms-overflow-style: none;
-    padding: 15px 0;
+    padding: 6px 0;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {

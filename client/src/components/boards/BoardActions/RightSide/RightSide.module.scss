@@ -9,10 +9,10 @@
   }
 
   .button {
-    background: rgba(0, 0, 0, 0.24);
-    border: none;
-    border-radius: 3px;
-    color: #fff;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
     cursor: pointer;
     display: inline-block;
     font-size: 13px;
@@ -21,7 +21,7 @@
     padding: 5px 12px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.32);
+      background: var(--bg-surface-3);
     }
   }
 
@@ -30,12 +30,12 @@
       border-radius: 0;
 
       &:enabled {
-        background: rgba(0, 0, 0, 0.08);
-        color: rgba(255, 255, 255, 0.72);
+        background: var(--bg-surface);
+        color: var(--text-2);
 
         &:hover {
-          background: rgba(0, 0, 0, 0.12);
-          color: #fff;
+          background: var(--bg-hover);
+          color: var(--text-1);
         }
       }
 

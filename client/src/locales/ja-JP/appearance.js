@@ -1,0 +1,26 @@
+import en from '../en-US/appearance';
+
+export default {
+  ...en,
+  accentColor: 'アクセントカラー',
+  accentBlue: 'ブルー',
+  accentIndigo: 'インディゴ',
+  accentOrange: 'オレンジ',
+  accentRose: 'ローズ',
+  accentTeal: 'ティール',
+  accentViolet: 'バイオレット',
+  appearance_title: '外観',
+  collapseSidebar: 'サイドバーを折りたたむ',
+  density: '密度',
+  densityComfortable: 'ゆったり',
+  densityCompact: 'コンパクト',
+  expandSidebar: 'サイドバーを展開',
+  favorites: 'お気に入り',
+  projects: 'プロジェクト',
+  search: '検索',
+  searchPlaceholder: 'カードを検索…',
+  theme: 'テーマ',
+  themeDark: 'ダーク',
+  themeLight: 'ライト',
+  themeSystem: 'システムに合わせる',
+};

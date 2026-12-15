@@ -15,10 +15,10 @@
 
   // TODO: provide for different sizes
   .creatorIndicator {
-    background: #fff;
+    background: var(--bg-surface);
     border-radius: 50%;
     bottom: 0;
-    color: #6a808b;
+    color: var(--text-2);
     font-size: 12px;
     height: 10px;
     line-height: 10px;

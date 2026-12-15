@@ -2,6 +2,7 @@ import dateFns from 'date-fns/locale/en-GB';
 import timeAgo from 'javascript-time-ago/locale/en-GB';
 
 import markdownEditor from './markdown-editor.json';
+import appearance from '../en-US/appearance';
 import cardActivity from '../en-US/card-activity';
 
 export default {
@@ -22,6 +23,7 @@ export default {
   translation: {
     common: {
       ...cardActivity,
+      ...appearance,
       aboutApp_title: 'About the App',
       aboutPlanka_title: 'About PLANKA',
       accessToken: 'Access token',

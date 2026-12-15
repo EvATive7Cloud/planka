@@ -31,16 +31,17 @@
   }
 
   .filterLabel {
-    background: rgba(0, 0, 0, 0.24);
-    border-radius: 3px;
-    color: #fff;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
     display: inline-block;
     font-size: 12px;
     line-height: 20px;
     padding: 2px 8px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.32);
+      background: var(--bg-surface-3);
     }
   }
 
@@ -49,8 +50,8 @@
   }
 
   .filterTitle {
-    border-radius: 3px;
-    color: #fff;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
     display: inline-block;
     font-size: 12px;
     line-height: 20px;
@@ -73,18 +74,18 @@
   }
 
   .searchInactive {
-    color: #fff;
+    color: var(--text-2);
     height: 24px;
     width: 220px;
 
     input {
-      background: rgba(0, 0, 0, 0.24);
-      border: none;
-      color: #fff !important;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-1);
+      color: var(--text-1) !important;
       font-size: 12px;
 
       &::placeholder {
-        color: #fff;
+        color: var(--text-3);
       }
     }
   }

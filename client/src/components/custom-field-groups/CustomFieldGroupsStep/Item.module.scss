@@ -18,9 +18,9 @@
   }
 
   .name {
-    background: rgba(9, 30, 66, 0.04);
+    background: var(--bg-hover);
     border-radius: 3px;
-    color: #17394d;
+    color: var(--text-1);
     flex: 1 1 auto;
     font-size: 14px;
     overflow: hidden;

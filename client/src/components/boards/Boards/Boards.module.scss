@@ -5,13 +5,16 @@
 
 :global(#app) {
   .addButton {
-    background: transparent;
-    color: #fff;
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-2) !important;
     margin-right: 0;
+    min-height: 32px !important;
     vertical-align: top;
 
     &:hover {
-      background: rgba(34, 36, 38, 0.3);
+      background: var(--bg-hover) !important;
+      color: var(--text-1) !important;
     }
   }
 
@@ -25,7 +28,7 @@
   .tabsWrapper {
     display: flex;
     flex: 0 0 auto;
-    height: 56px;
+    height: 48px;
     overflow-x: auto;
     overflow-y: hidden;
 
@@ -52,7 +55,7 @@
   }
 
   .wrapper {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.24);
+    border-bottom: 1px solid var(--border-1);
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;

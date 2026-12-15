@@ -7,12 +7,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Provider } from 'react-redux';
 import { Route, Routes } from 'react-router';
-import { ThemeProvider, ToasterProvider } from '@gravity-ui/uikit';
+import { ToasterProvider } from '@gravity-ui/uikit';
 // eslint-disable-next-line import/no-unresolved
 import { toaster } from '@gravity-ui/uikit/toaster-singleton';
 import { ReduxRouter } from '../../lib/redux-router';
 
 import Paths from '../../constants/Paths';
+import AppTheme from './AppTheme';
 import Login from './Login';
 import Core from './Core';
 import GhostError from './GhostError';
@@ -21,14 +22,15 @@ import 'react-datepicker/dist/react-datepicker.css';
 import 'photoswipe/dist/photoswipe.css';
 import '@gravity-ui/uikit/styles/styles.css';
 import '../../lib/custom-ui/styles.css';
+import '../../theme.scss';
 
 import '../../styles.module.scss';
 
 function Root({ store, history }) {
   return (
     <Provider store={store}>
-      <ReduxRouter history={history}>
-        <ThemeProvider theme="light">
+      <AppTheme>
+        <ReduxRouter history={history}>
           <ToasterProvider toaster={toaster}>
             <Routes>
               <Route path={Paths.LOGIN} element={<Login />} />
@@ -40,8 +42,8 @@ function Root({ store, history }) {
               <Route path="*" element={<GhostError />} />
             </Routes>
           </ToasterProvider>
-        </ThemeProvider>
-      </ReduxRouter>
+        </ReduxRouter>
+      </AppTheme>
     </Provider>
   );
 }

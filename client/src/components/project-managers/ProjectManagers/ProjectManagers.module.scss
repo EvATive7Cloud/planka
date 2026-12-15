@@ -5,7 +5,7 @@
 
 :global(#app) {
   .addButton {
-    background: rgba(0, 0, 0, 0.24);
+    background: var(--bg-surface-2);
     border-radius: 50%;
     box-shadow: none;
     color: #fff;
@@ -17,7 +17,7 @@
     width: 36px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.32);
+      background: var(--bg-surface-3);
     }
   }
 

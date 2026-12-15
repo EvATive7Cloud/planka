@@ -10,7 +10,7 @@
   }
 
   .actionBarItem {
-    color: rgba(0, 0, 0, 0.87);
+    color: var(--text-1);
     cursor: pointer;
     display: flex;
     flex: 1;
@@ -25,8 +25,8 @@
     }
 
     &:hover {
-      background: rgba(0, 0, 0, 0.05);
-      color: rgba(0, 0, 0, 0.95);
+      background: var(--bg-hover);
+      color: var(--text-1);
     }
   }
 

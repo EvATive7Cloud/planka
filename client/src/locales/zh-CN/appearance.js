@@ -1,0 +1,26 @@
+import en from '../en-US/appearance';
+
+export default {
+  ...en,
+  accentColor: '主题色',
+  accentBlue: '蓝色',
+  accentIndigo: '靛蓝',
+  accentOrange: '橙色',
+  accentRose: '玫红',
+  accentTeal: '青色',
+  accentViolet: '紫色',
+  appearance_title: '外观',
+  collapseSidebar: '收起侧边栏',
+  density: '密度',
+  densityComfortable: '舒适',
+  densityCompact: '紧凑',
+  expandSidebar: '展开侧边栏',
+  favorites: '收藏',
+  projects: '项目',
+  search: '搜索',
+  searchPlaceholder: '搜索卡片…',
+  theme: '主题',
+  themeDark: '深色',
+  themeLight: '浅色',
+  themeSystem: '跟随系统',
+};

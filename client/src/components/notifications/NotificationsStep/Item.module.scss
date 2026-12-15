@@ -5,7 +5,7 @@
 
 :global(#app) {
   .author {
-    color: #17394d;
+    color: var(--text-1);
     font-weight: bold;
   }
 
@@ -39,7 +39,7 @@
   }
 
   .date {
-    color: #6b808c;
+    color: var(--text-2);
     font-size: 12px;
   }
 

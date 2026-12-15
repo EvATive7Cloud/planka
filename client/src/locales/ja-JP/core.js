@@ -2,6 +2,7 @@ import dateFns from 'date-fns/locale/ja';
 import timeAgo from 'javascript-time-ago/locale/ja';
 
 import markdownEditor from './markdown-editor.json';
+import appearance from './appearance';
 
 export default {
   dateFns,
@@ -20,6 +21,7 @@ export default {
 
   translation: {
     common: {
+      ...appearance,
       cardHistory: {
         updateCard: 'カードを更新しました',
         addLabelToCard: 'ラベルを追加しました',

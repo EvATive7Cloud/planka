@@ -5,8 +5,15 @@
 
 :global(#app) {
   .wrapper {
+    left: var(--sidebar-width);
     position: fixed;
-    width: 100%;
-    z-index: 1;
+    right: 0;
+    top: var(--header-height);
+    transition: left 0.16s ease;
+    z-index: 10;
+
+    @media only screen and (width < 768px) {
+      left: 0;
+    }
   }
 }

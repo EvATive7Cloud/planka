@@ -4,98 +4,175 @@
  */
 
 :global(#app) {
+  .boardName {
+    color: var(--text-1);
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .breadcrumbs {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+  }
+
   .editButton {
-    background: transparent;
-    box-shadow: none;
-    color: #fff;
-    font-size: 15px;
-    line-height: 34px;
-    margin-left: 8px;
-    opacity: 0;
-    padding: 0;
-    width: 34px;
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-3) !important;
+    height: 26px;
+    line-height: 26px;
+    margin: 0 4px !important;
+    min-height: 26px !important;
+    padding: 0 !important;
+    width: 26px;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-hover) !important;
+      color: var(--text-1) !important;
     }
   }
 
   .item {
-    cursor: auto;
-    user-select: auto;
-
-    &:before {
-      background: none;
-    }
-
-    &:active,
-    &:hover {
-      background: transparent;
-      color: rgba(255, 255, 255, 0.9);
-
-      .editButton {
-        opacity: 1;
-      }
-    }
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 13px;
+    height: 28px;
+    justify-content: center;
+    padding: 0;
+    position: relative;
+    width: 28px;
   }
 
   .itemHoverable:hover {
-    cursor: pointer;
-    background: rgba(0, 0, 0, 0.32);
+    background: var(--bg-hover);
+    color: var(--text-1);
   }
 
   .itemIconEnabled {
-    color: #bdff22;
+    color: var(--accent);
+  }
+
+  .left {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .logo {
-    color: #fff;
+    color: var(--text-1);
     flex: 0 0 auto;
-    letter-spacing: 3.5px;
-    line-height: 50px;
-    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    padding: 0 6px;
     text-transform: uppercase;
-
-    &:before {
-      background: none;
-    }
-  }
-
-  .menu {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    color: #fff;
-    flex: 1 1 auto;
-    height: 50px;
-    margin: 0;
-    width: 100%;
   }
 
   .notification {
-    background: #eb5a46;
-    border-radius: 8px;
+    background: var(--danger);
+    border-radius: var(--radius-pill);
     color: #fff;
-    display: inline-block;
-    font-size: 14px;
-    font-weight: bold;
-    height: 16px;
-    left: 22px;
-    line-height: 16px;
-    min-width: 16px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    min-width: 14px;
+    padding: 0 4px;
     position: absolute;
+    right: 0;
     text-align: center;
-    top: 8px;
+    top: 1px;
+  }
+
+  .projectName {
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 500;
+    max-width: 220px;
+    overflow: hidden;
+    padding: 4px 6px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--text-1);
+    }
+  }
+
+  .right {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2px;
+  }
+
+  .searchIcon {
+    color: var(--text-3);
+    margin-right: 6px;
+  }
+
+  .searchShortcut {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-xs);
+    color: var(--text-3);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    padding: 1px 5px;
+  }
+
+  .searchSlot {
+    align-items: center;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-3);
+    display: flex;
+    flex: 0 1 280px;
+    font-size: 12.5px;
+    height: 28px;
+    margin: 0 16px;
+    padding: 0 8px;
+  }
+
+  .searchText {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .separator {
+    color: var(--text-3);
+    font-size: 13px;
+    margin: 0 2px;
   }
 
   .title {
-    font-size: 20px;
-    font-weight: bold;
+    font-weight: 700;
+  }
+
+  .userButton {
+    gap: 6px;
+    padding: 0 4px;
+    width: auto;
   }
 
   .userName {
-    margin-right: 10px;
+    font-size: 13px;
+    margin-right: 8px;
+    white-space: nowrap;
 
     @media only screen and (width < 768px) {
       display: none;
@@ -103,8 +180,24 @@
   }
 
   .wrapper {
-    background: rgba(0, 0, 0, 0.24);
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border-1);
     display: flex;
-    flex: 0 0 auto;
+    height: var(--header-height);
+    justify-content: space-between;
+    left: 0;
+    padding: 0 10px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 20;
+  }
+
+  @media only screen and (width < 768px) {
+    .searchSlot {
+      display: none;
+    }
   }
 }

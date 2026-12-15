@@ -17,8 +17,8 @@
   .field {
     border: none;
     border-radius: 3px;
-    box-shadow: 0 1px 0 #ccc;
-    color: #333;
+    box-shadow: var(--shadow-1);
+    color: var(--text-1);
     outline: none;
     overflow: hidden;
     width: 100%;
@@ -32,7 +32,7 @@
   .selectTypeButton {
     background: transparent;
     box-shadow: none;
-    color: #6b808c;
+    color: var(--text-2);
     font-weight: normal;
     margin-left: auto;
     margin-right: 0;
@@ -43,8 +43,8 @@
     transition: none;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.08);
-      color: #092d42;
+      background: var(--bg-hover);
+      color: var(--text-1);
     }
   }
 
@@ -53,10 +53,11 @@
   }
 
   .wrapper {
-    background: #e2e4e6;
-    border-radius: 3px;
-    padding: 4px;
+    background: var(--bg-column);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-md);
+    padding: 8px;
     transition: opacity 40ms ease-in;
-    width: 272px;
+    width: var(--list-width);
   }
 }

@@ -9,23 +9,24 @@
   }
 
   .addCardButton {
-    background: #dfe3e6;
+    background: transparent;
     border: none;
-    color: #6b808c;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
     cursor: pointer;
     display: block;
-    fill: #6b808c;
+    fill: var(--text-2);
     flex: 1;
-    font-weight: normal;
-    height: 36px;
+    font-weight: 500;
+    height: 32px;
     outline: none;
-    padding: 8px;
+    padding: 6px 8px;
     text-align: left;
 
     &:hover {
-      background: #c3cbd0;
-      color: #17394d;
-      fill: #17394d;
+      background: var(--bg-hover);
+      color: var(--text-1);
+      fill: var(--text-1);
     }
 
     &.paste {
@@ -34,9 +35,9 @@
   }
 
   .addCardButtonCount {
-    background: #17394d;
+    background: var(--bg-surface-3);
     border-radius: 10px;
-    color: #dfe3e6;
+    color: var(--text-2);
     display: inline-block;
     font-size: 11px;
     font-weight: 700;
@@ -70,7 +71,7 @@
   }
 
   .card {
-    margin-bottom: 8px;
+    margin-bottom: var(--card-gap);
   }
 
   .cards {
@@ -80,7 +81,7 @@
   .cardsInnerWrapper {
     overflow-x: hidden;
     overflow-y: auto;
-    width: 290px;
+    width: var(--list-width);
 
     @supports (-moz-appearance: none) {
       scrollbar-color: rgba(0, 0, 0, 0.32) transparent;
@@ -88,7 +89,7 @@
     }
 
     &:hover {
-      width: 272px;
+      width: var(--list-width);
     }
 
     &::-webkit-scrollbar {
@@ -107,7 +108,7 @@
   .cardsOuterWrapper {
     padding: 0 8px;
     white-space: normal;
-    width: 272px;
+    width: var(--list-width);
   }
 
   .header {
@@ -133,7 +134,7 @@
   .headerButton {
     background: none;
     box-shadow: none;
-    color: #798d99;
+    color: var(--text-2);
     line-height: 32px;
     margin: 0;
     opacity: 0;
@@ -144,20 +145,20 @@
     width: 32px;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.13);
-      color: #516b7a;
+      background: var(--bg-active);
+      color: var(--text-2);
     }
   }
 
   .headerIcon {
-    color: #798d99;
+    color: var(--text-2);
     position: absolute;
     right: 8px;
     top: 10px;
   }
 
   .headerName {
-    color: #17394d;
+    color: var(--text-1);
     font-weight: bold;
     line-height: 20px;
     max-height: 256px;
@@ -174,16 +175,17 @@
   }
 
   .innerWrapper {
-    margin-right: 8px;
-    width: 272px;
+    margin-right: var(--list-gap);
+    width: var(--list-width);
   }
 
   .outerWrapper {
-    background: #dfe3e6;
-    border-radius: 3px;
+    background: var(--bg-column);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-md);
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 198px);
+    max-height: calc(100vh - var(--header-height) - 112px);
     overflow: hidden;
   }
 
@@ -192,6 +194,6 @@
   }
 
   .outerWrapperWithFavorites {
-    max-height: calc(100vh - 288px);
+    max-height: calc(100vh - var(--header-height) - 182px);
   }
 }

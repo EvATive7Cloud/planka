@@ -37,15 +37,21 @@
 
   .wrapper {
     height: 100%;
-    margin-top: calc(116px + var(--promo-banner-height, 0px));
+    margin-left: var(--sidebar-width);
+    margin-top: calc(var(--header-height) + 50px);
+    transition: margin-left 0.16s ease;
+
+    @media only screen and (width < 764px) {
+      margin-left: 0;
+    }
   }
 
   .wrapperBoard {
-    margin-top: calc(174px + var(--promo-banner-height, 0px));
+    margin-top: calc(var(--header-height) + 86px);
   }
 
   .wrapperBoardWithFavorites {
-    margin-top: calc(264px + var(--promo-banner-height, 0px));
+    margin-top: calc(var(--header-height) + 86px + 64px);
   }
 
   .wrapperFlex {
@@ -57,11 +63,11 @@
   }
 
   .wrapperProject {
-    margin-top: calc(98px + var(--promo-banner-height, 0px));
+    margin-top: calc(var(--header-height) + 42px);
   }
 
   .wrapperProjectWithFavorites {
-    margin-top: calc(188px + var(--promo-banner-height, 0px));
+    margin-top: calc(var(--header-height) + 42px + 64px);
   }
 
   .wrapperTransitioning {
@@ -73,6 +79,6 @@
   }
 
   .wrapperWithFavorites {
-    margin-top: calc(206px + var(--promo-banner-height, 0px));
+    margin-top: calc(var(--header-height) + 50px + 64px);
   }
 }

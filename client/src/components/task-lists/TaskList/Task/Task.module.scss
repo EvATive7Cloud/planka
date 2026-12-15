@@ -31,7 +31,7 @@
     width: 28px;
 
     &:hover {
-      background: rgba(9, 30, 66, 0.08);
+      background: var(--bg-hover);
     }
   }
 
@@ -49,7 +49,7 @@
   }
 
   .contentHoverable:hover {
-    background: rgba(9, 30, 66, 0.04);
+    background: var(--bg-hover);
 
     .button {
       opacity: 1;
@@ -85,7 +85,7 @@
   .text {
     background: transparent;
     border-radius: 3px;
-    color: #17394d;
+    color: var(--text-1);
     display: inline-block;
     font-size: 15px;
     line-height: 1.5;

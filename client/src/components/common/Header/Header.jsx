@@ -8,7 +8,7 @@ import classNames from 'classnames';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Icon, Menu } from 'semantic-ui-react';
+import { Button, Icon } from 'semantic-ui-react';
 import { Tooltip } from '../../../lib/custom-ui';
 import { usePopup } from '../../../lib/popup';
 
@@ -96,88 +96,105 @@ const Header = React.memo(() => {
   const UserActionsPopup = usePopup(UserActionsStep, POPUP_PROPS);
 
   return (
-    <div className={styles.wrapper}>
-      {!project && (
-        <Link to={Paths.ROOT} className={classNames(styles.logo, styles.title)}>
-          PLANKA
-        </Link>
-      )}
-      <Menu inverted size="large" className={styles.menu}>
-        {project && (
-          <Menu.Menu position="left">
+    <header className={styles.wrapper}>
+      <div className={styles.left}>
+        {!project ? (
+          <Link to={Paths.ROOT} className={classNames(styles.logo, styles.title)}>
+            PLANKA
+          </Link>
+        ) : (
+          <nav className={styles.breadcrumbs} aria-label="breadcrumb">
             <Tooltip content={t('action.returnToProjects')}>
-              <Menu.Item
-                as={Link}
-                to={Paths.ROOT}
-                className={classNames(styles.item, styles.itemHoverable)}
-              >
+              <Link to={Paths.ROOT} className={classNames(styles.item, styles.itemHoverable)}>
                 <Icon fitted name="arrow left" />
-              </Menu.Item>
+              </Link>
             </Tooltip>
-            <Menu.Item className={classNames(styles.item, styles.title)}>
+            <Link
+              to={Paths.PROJECTS.replace(':id', project.id)}
+              className={classNames(styles.projectName, styles.itemHoverable)}
+              title={project.name}
+            >
               {project.name}
-              {canEditProject && (
-                <Tooltip content={t('common.openProjectSettings')}>
-                  <Button className={styles.editButton} onClick={handleProjectSettingsClick}>
-                    <Icon fitted name="pencil" size="small" />
-                  </Button>
-                </Tooltip>
-              )}
-            </Menu.Item>
-          </Menu.Menu>
+            </Link>
+            {canEditProject && (
+              <Tooltip content={t('common.openProjectSettings')}>
+                <Button className={styles.editButton} onClick={handleProjectSettingsClick}>
+                  <Icon fitted name="pencil" size="small" />
+                </Button>
+              </Tooltip>
+            )}
+            {board && (
+              <>
+                <span className={styles.separator}>/</span>
+                <span className={styles.boardName} title={board.name}>
+                  {board.name}
+                </span>
+              </>
+            )}
+          </nav>
         )}
-        <Menu.Menu position="right">
-          {withFavoritesToggler && (
-            <Tooltip
-              content={t(isFavoritesEnabled ? 'action.hideProjectList' : 'action.showProjectList')}
+      </div>
+      <div className={styles.searchSlot}>
+        <Icon name="search" className={styles.searchIcon} />
+        <span className={styles.searchText}>{t('common.searchPlaceholder')}</span>
+        <kbd className={styles.searchShortcut}>⌘K</kbd>
+      </div>
+      <div className={styles.right}>
+        {withFavoritesToggler && (
+          <Tooltip
+            content={t(isFavoritesEnabled ? 'action.hideProjectList' : 'action.showProjectList')}
+          >
+            <button
+              type="button"
+              className={classNames(styles.item, styles.itemHoverable)}
+              onClick={handleToggleFavoritesClick}
             >
-              <Menu.Item
-                className={classNames(styles.item, styles.itemHoverable)}
-                onClick={handleToggleFavoritesClick}
-              >
-                <Icon
-                  fitted
-                  name={isFavoritesEnabled ? 'star' : 'star outline'}
-                  className={classNames(isFavoritesEnabled && styles.itemIconEnabled)}
-                />
-              </Menu.Item>
-            </Tooltip>
-          )}
-          {withEditModeToggler && (
-            <Tooltip
-              content={t(isEditModeEnabled ? 'action.disableEditMode' : 'action.enableEditMode')}
+              <Icon
+                fitted
+                name={isFavoritesEnabled ? 'star' : 'star outline'}
+                className={classNames(isFavoritesEnabled && styles.itemIconEnabled)}
+              />
+            </button>
+          </Tooltip>
+        )}
+        {withEditModeToggler && (
+          <Tooltip
+            content={t(isEditModeEnabled ? 'action.disableEditMode' : 'action.enableEditMode')}
+          >
+            <button
+              type="button"
+              className={classNames(styles.item, styles.itemHoverable)}
+              onClick={handleToggleEditModeClick}
             >
-              <Menu.Item
-                className={classNames(styles.item, styles.itemHoverable)}
-                onClick={handleToggleEditModeClick}
-              >
-                <Icon
-                  fitted
-                  name={isEditModeEnabled ? 'unlock' : 'lock'}
-                  className={classNames(isEditModeEnabled && styles.itemIconEnabled)}
-                />
-              </Menu.Item>
-            </Tooltip>
-          )}
-          <NotificationsPopup>
-            <Tooltip content={t('common.openNotifications')}>
-              <Menu.Item className={classNames(styles.item, styles.itemHoverable)}>
-                <Icon fitted name="bell" />
-                {notificationIds.length > 0 && (
-                  <span className={styles.notification}>{notificationIds.length}</span>
-                )}
-              </Menu.Item>
-            </Tooltip>
-          </NotificationsPopup>
-          <UserActionsPopup>
-            <Menu.Item className={classNames(styles.item, styles.itemHoverable)}>
-              <span className={styles.userName}>{user.name}</span>
-              <UserAvatar id={user.id} size="small" />
-            </Menu.Item>
-          </UserActionsPopup>
-        </Menu.Menu>
-      </Menu>
-    </div>
+              <Icon
+                fitted
+                name={isEditModeEnabled ? 'unlock' : 'lock'}
+                className={classNames(isEditModeEnabled && styles.itemIconEnabled)}
+              />
+            </button>
+          </Tooltip>
+        )}
+        <NotificationsPopup>
+          <Tooltip content={t('common.openNotifications')}>
+            <button type="button" className={classNames(styles.item, styles.itemHoverable)}>
+              <Icon fitted name="bell" />
+              {notificationIds.length > 0 && (
+                <span className={styles.notification}>{notificationIds.length}</span>
+              )}
+            </button>
+          </Tooltip>
+        </NotificationsPopup>
+        <UserActionsPopup>
+          <button
+            type="button"
+            className={classNames(styles.item, styles.itemHoverable, styles.userButton)}
+          >
+            <span className={styles.userName}>{user.name}</span>
+            <UserAvatar id={user.id} size="small" />
+          </button>
+        </UserActionsPopup>
+      </div>
+    </header>
   );
 });
 

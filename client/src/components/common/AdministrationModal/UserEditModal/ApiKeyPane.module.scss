@@ -25,11 +25,11 @@
   }
 
   .copyButton {
-    background: #ebeef0;
+    background: var(--bg-surface-2);
     box-shadow: none;
     border-radius: 3px;
     box-sizing: content-box;
-    color: #444444;
+    color: var(--text-1);
     display: none;
     height: 30px;
     margin: 0;
@@ -44,7 +44,7 @@
 
     &:hover {
       background: #dcdfe1;
-      color: #444444;
+      color: var(--text-1);
     }
   }
 
