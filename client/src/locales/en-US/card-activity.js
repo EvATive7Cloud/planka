@@ -1,0 +1,20 @@
+export default {
+  cardHistory: {
+    updateCard: 'updated card',
+    addLabelToCard: 'added label',
+    removeLabelFromCard: 'removed label',
+    addAttachmentToCard: 'added attachment',
+    removeAttachmentFromCard: 'removed attachment',
+    deleteComment: 'deleted a comment',
+    name: 'Title',
+    description: 'Description',
+    dueDate: 'Due date',
+    isDueCompleted: 'Due date status',
+    before: 'Before',
+    after: 'After',
+    complete: 'Complete',
+    incomplete: 'Incomplete',
+    empty: 'None',
+  },
+  webhookLists: 'Card lists (current or previous)',
+};

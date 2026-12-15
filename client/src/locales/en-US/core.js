@@ -1,4 +1,5 @@
 import markdownEditor from './markdown-editor.json';
+import cardActivity from './card-activity';
 
 export default {
   markdownEditor,
@@ -15,23 +16,7 @@ export default {
 
   translation: {
     common: {
-      cardHistory: {
-        updateCard: 'updated card',
-        addLabelToCard: 'added label',
-        removeLabelFromCard: 'removed label',
-        addAttachmentToCard: 'added attachment',
-        removeAttachmentFromCard: 'removed attachment',
-        deleteComment: 'deleted a comment',
-        name: 'Title',
-        description: 'Description',
-        dueDate: 'Due date',
-        isDueCompleted: 'Due date status',
-        before: 'Before',
-        after: 'After',
-        complete: 'Complete',
-        incomplete: 'Incomplete',
-        empty: 'None',
-      },
+      ...cardActivity,
       aboutApp_title: 'About the App',
       aboutPlanka_title: 'About PLANKA',
       accessToken: 'Access token',
@@ -489,7 +474,6 @@ export default {
       viewer: 'Viewer',
       viewers: 'Viewers',
       visualTaskManagementWithLists: 'Visual task management with lists.',
-      webhookLists: 'Card lists (current or previous)',
       webhooks: 'Webhooks',
       whatsNew_title: "What's New",
       withoutBaseGroup: 'Without base group',

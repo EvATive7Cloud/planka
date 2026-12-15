@@ -2,6 +2,7 @@ import dateFns from 'date-fns/locale/uz';
 import timeAgo from 'javascript-time-ago/locale/uz';
 
 import markdownEditor from './markdown-editor.json';
+import cardActivity from '../en-US/card-activity';
 
 export default {
   dateFns,
@@ -20,6 +21,7 @@ export default {
 
   translation: {
     common: {
+      ...cardActivity,
       aboutApp_title: 'Ilova haqida',
       aboutPlanka_title: 'PLANKA haqida',
       accessToken: 'Kirish tokeni',
