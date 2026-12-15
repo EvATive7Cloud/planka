@@ -54,6 +54,18 @@
     width: 10px;
   }
 
+  .chipDot {
+    border-radius: 50%;
+    display: inline-block;
+    flex: 0 0 auto;
+    height: 8px;
+    width: 8px;
+  }
+
+  .chipTextExcluded {
+    text-decoration: line-through;
+  }
+
   .chips {
     align-items: center;
     display: inline-flex;
@@ -149,11 +161,6 @@
     width: 13px;
   }
 
-  .labelChipItem {
-    align-items: center;
-    display: inline-flex;
-    line-height: 1;
-  }
 
   .searchBox {
     align-items: center;

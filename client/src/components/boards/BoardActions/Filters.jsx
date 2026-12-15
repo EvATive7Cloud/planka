@@ -3,7 +3,9 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
+import camelCase from 'lodash/camelCase';
 import debounce from 'lodash/debounce';
+import upperFirst from 'lodash/upperFirst';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
@@ -17,7 +19,7 @@ import entryActions from '../../../entry-actions';
 import api from '../../../api';
 import { BoardViews, DueFilterModes, LabelFilterModes } from '../../../constants/Enums';
 import UserAvatar from '../../users/UserAvatar';
-import LabelChip from '../../labels/LabelChip';
+import globalStyles from '../../../styles.module.scss';
 import FilterMenuStep from './FilterMenuStep';
 import {
   clearLastFilter,
@@ -91,6 +93,44 @@ const FilterUserChip = React.memo(({ id, onRemove }) => {
 FilterUserChip.propTypes = {
   id: PropTypes.string.isRequired,
   onRemove: PropTypes.func.isRequired,
+};
+
+const FilterLabelChip = React.memo(({ id, isExcluded, onRemove }) => {
+  const selectLabelById = useMemo(() => selectors.makeSelectLabelById(), []);
+  const label = useSelector((state) => selectLabelById(state, id));
+
+  const handleClick = useCallback(() => {
+    onRemove(id);
+  }, [id, onRemove]);
+
+  if (!label) {
+    return null;
+  }
+
+  return (
+    <button type="button" className={styles.chip} title={label.name} onClick={handleClick}>
+      <span
+        className={classNames(
+          styles.chipDot,
+          globalStyles[`background${upperFirst(camelCase(label.color))}`],
+        )}
+      />
+      <span className={classNames(styles.chipText, isExcluded && styles.chipTextExcluded)}>
+        {label.name}
+      </span>
+      <CloseIcon />
+    </button>
+  );
+});
+
+FilterLabelChip.propTypes = {
+  id: PropTypes.string.isRequired,
+  isExcluded: PropTypes.bool,
+  onRemove: PropTypes.func.isRequired,
+};
+
+FilterLabelChip.defaultProps = {
+  isExcluded: false,
 };
 
 const FilterListChip = React.memo(({ id, onRemove }) => {
@@ -376,12 +416,8 @@ const Filters = React.memo(() => {
     [dispatch, invalidateLastFilter],
   );
 
-  const handleLabelClick = useCallback(
-    ({
-      currentTarget: {
-        dataset: { id: labelId },
-      },
-    }) => {
+  const handleLabelRemove = useCallback(
+    (labelId) => {
       dispatch(entryActions.updateLabelFilterInCurrentBoard(labelId, LabelFilterModes.NONE));
       invalidateLastFilter();
     },
@@ -668,14 +704,10 @@ const Filters = React.memo(() => {
             <FilterUserChip key={userId} id={userId} onRemove={handleUserDeselect} />
           ))}
           {labelIds.map((labelId) => (
-            <span key={labelId} className={styles.labelChipItem}>
-              <LabelChip id={labelId} size="small" onClick={handleLabelClick} />
-            </span>
+            <FilterLabelChip key={labelId} id={labelId} onRemove={handleLabelRemove} />
           ))}
           {excludedLabelIds.map((labelId) => (
-            <span key={labelId} className={styles.labelChipItem}>
-              <LabelChip id={labelId} size="small" isExcluded onClick={handleLabelClick} />
-            </span>
+            <FilterLabelChip key={labelId} id={labelId} isExcluded onRemove={handleLabelRemove} />
           ))}
           {isListView &&
             listIds.map((listId) => (
