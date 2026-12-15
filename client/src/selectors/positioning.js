@@ -63,6 +63,49 @@ export const selectNextLabelPosition = createSelector(
   },
 );
 
+export const selectNextProjectLabelPosition = createSelector(
+  orm,
+  (_, projectId) => projectId,
+  (_, __, index) => index,
+  (_, __, ___, excludedId) => excludedId,
+  ({ Project }, projectId, index, excludedId) => {
+    const projectModel = Project.withId(projectId);
+
+    if (!projectModel) {
+      return projectModel;
+    }
+
+    return nextPosition(projectModel.getLabelsQuerySet().toRefArray(), index, excludedId);
+  },
+);
+
+export const selectNextLabelGroupPosition = createSelector(
+  orm,
+  (_, scopeType) => scopeType,
+  (_, __, scopeId) => scopeId,
+  (_, __, ___, index) => index,
+  (_, __, ____, _____, excludedId) => excludedId,
+  ({ Board, Project }, scopeType, scopeId, index, excludedId) => {
+    if (scopeType === 'project') {
+      const projectModel = Project.withId(scopeId);
+
+      if (!projectModel) {
+        return projectModel;
+      }
+
+      return nextPosition(projectModel.getLabelGroupsQuerySet().toRefArray(), index, excludedId);
+    }
+
+    const boardModel = Board.withId(scopeId);
+
+    if (!boardModel) {
+      return boardModel;
+    }
+
+    return nextPosition(boardModel.getLabelGroupsQuerySet().toRefArray(), index, excludedId);
+  },
+);
+
 export const selectNextListPosition = createSelector(
   orm,
   (_, boardId) => boardId,
@@ -211,6 +254,8 @@ export const selectNextCustomFieldPositionInGroup = createSelector(
 export default {
   selectNextBoardPosition,
   selectNextLabelPosition,
+  selectNextProjectLabelPosition,
+  selectNextLabelGroupPosition,
   selectNextListPosition,
   selectNextCardPosition,
   selectNextTaskListPosition,

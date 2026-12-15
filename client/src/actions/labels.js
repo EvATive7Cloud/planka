@@ -128,10 +128,11 @@ const addLabelToCard = (id, cardId) => ({
   },
 });
 
-addLabelToCard.success = (cardLabel) => ({
+addLabelToCard.success = (cardLabel, removedCardLabels = []) => ({
   type: ActionTypes.LABEL_TO_CARD_ADD__SUCCESS,
   payload: {
     cardLabel,
+    removedCardLabels,
   },
 });
 
@@ -200,6 +201,19 @@ const removeLabelFromBoardFilter = (id, boardId, currentListId) => ({
   },
 });
 
+const fetchLabels = () => ({
+  type: ActionTypes.LABELS_FETCH,
+  payload: {},
+});
+
+fetchLabels.success = (labels, labelGroups) => ({
+  type: ActionTypes.LABELS_FETCH__SUCCESS,
+  payload: {
+    labels,
+    labelGroups,
+  },
+});
+
 const updateLabelFilterInBoard = (id, boardId, mode, currentListId) => ({
   type: ActionTypes.LABEL_FILTER_IN_BOARD_UPDATE,
   payload: {
@@ -225,4 +239,5 @@ export default {
   addLabelToBoardFilter,
   removeLabelFromBoardFilter,
   updateLabelFilterInBoard,
+  fetchLabels,
 };

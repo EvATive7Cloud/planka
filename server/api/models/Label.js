@@ -18,7 +18,6 @@
  *       type: object
  *       required:
  *         - id
- *         - boardId
  *         - position
  *         - name
  *         - color
@@ -31,8 +30,19 @@
  *           example: "1357158568008091264"
  *         boardId:
  *           type: string
- *           description: ID of the board the label belongs to
+ *           nullable: true
+ *           description: ID of the board the label belongs to (null for project-level labels)
  *           example: "1357158568008091265"
+ *         projectId:
+ *           type: string
+ *           nullable: true
+ *           description: ID of the project the label belongs to (only for project-level labels)
+ *           example: "1357158568008091264"
+ *         groupId:
+ *           type: string
+ *           nullable: true
+ *           description: ID of the label group the label belongs to
+ *           example: "1357158568008091266"
  *         position:
  *           type: number
  *           description: Position of the label within the board
@@ -139,8 +149,15 @@ module.exports = {
 
     boardId: {
       model: 'Board',
-      required: true,
       columnName: 'board_id',
+    },
+    projectId: {
+      model: 'Project',
+      columnName: 'project_id',
+    },
+    groupId: {
+      model: 'LabelGroup',
+      columnName: 'group_id',
     },
     cards: {
       collection: 'Card',

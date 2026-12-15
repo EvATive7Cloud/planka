@@ -34,6 +34,7 @@ const Item = React.memo(
     isActive,
     mode,
     isFilterModeEnabled,
+    isDragDisabled,
     onSelect,
     onDeselect,
     onModeChange,
@@ -46,7 +47,9 @@ const Item = React.memo(
 
     const canEdit = useSelector((state) => {
       const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-      return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+      return (
+        !!label.boardId && !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR
+      );
     });
 
     const handleToggleClick = useCallback(() => {
@@ -75,7 +78,11 @@ const Item = React.memo(
     }, [id, onEdit]);
 
     return (
-      <Draggable draggableId={id} index={index} isDragDisabled={!label.isPersisted || !canEdit}>
+      <Draggable
+        draggableId={id}
+        index={index}
+        isDragDisabled={!label.isPersisted || !canEdit || isDragDisabled}
+      >
         {({ innerRef, draggableProps, dragHandleProps }, { isDragging }) => {
           const contentNode = (
             // eslint-disable-next-line react/jsx-props-no-spreading
@@ -124,6 +131,7 @@ Item.propTypes = {
   isActive: PropTypes.bool.isRequired,
   mode: PropTypes.oneOf(Object.values(LabelFilterModes)),
   isFilterModeEnabled: PropTypes.bool,
+  isDragDisabled: PropTypes.bool,
   onSelect: PropTypes.func,
   onDeselect: PropTypes.func,
   onModeChange: PropTypes.func,
@@ -133,6 +141,7 @@ Item.propTypes = {
 Item.defaultProps = {
   mode: LabelFilterModes.NONE,
   isFilterModeEnabled: false,
+  isDragDisabled: false,
   onSelect: undefined,
   onDeselect: undefined,
   onModeChange: undefined,

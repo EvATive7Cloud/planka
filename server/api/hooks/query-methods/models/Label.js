@@ -25,13 +25,59 @@ const getByBoardId = (boardId, { exceptIdOrIds, sort = ['position', 'id'] } = {}
   return defaultFind(criteria, { sort });
 };
 
-const getOneById = (id, { boardId } = {}) => {
+const getByBoardIds = (boardIds, { sort = ['position', 'id'] } = {}) =>
+  defaultFind(
+    {
+      boardId: boardIds,
+    },
+    { sort },
+  );
+
+const getByProjectId = (projectId, { exceptIdOrIds, sort = ['position', 'id'] } = {}) => {
+  const criteria = {
+    projectId,
+  };
+
+  if (exceptIdOrIds) {
+    criteria.id = {
+      '!=': exceptIdOrIds,
+    };
+  }
+
+  return defaultFind(criteria, { sort });
+};
+
+// Every label that can be used on the given board: the board's own labels
+// plus the labels defined for the project it belongs to.
+const getByBoardIdOrProjectId = (
+  boardId,
+  projectId,
+  { exceptIdOrIds, sort = ['position', 'id'] } = {},
+) => {
+  const criteria = {
+    or: [{ boardId }, { projectId }],
+  };
+
+  if (exceptIdOrIds) {
+    criteria.id = {
+      '!=': exceptIdOrIds,
+    };
+  }
+
+  return defaultFind(criteria, { sort });
+};
+
+const getOneById = (id, { boardId, projectId } = {}) => {
   const criteria = {
     id,
   };
 
   if (boardId) {
     criteria.boardId = boardId;
+  }
+
+  if (projectId) {
+    criteria.projectId = projectId;
   }
 
   return Label.findOne(criteria);
@@ -48,6 +94,9 @@ module.exports = {
   createOne,
   getByIds,
   getByBoardId,
+  getByBoardIds,
+  getByProjectId,
+  getByBoardIdOrProjectId,
   getOneById,
   updateOne,
   deleteOne,

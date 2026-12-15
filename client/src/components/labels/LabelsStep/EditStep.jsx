@@ -22,12 +22,15 @@ import styles from './EditStep.module.scss';
 
 const StepTypes = {
   DELETE: 'DELETE',
+  PROMOTE: 'PROMOTE',
 };
 
 const EditStep = React.memo(({ labelId, onBack }) => {
   const selectLabelById = useMemo(() => selectors.makeSelectLabelById(), []);
 
   const label = useSelector((state) => selectLabelById(state, labelId));
+
+  const isProjectManager = useSelector(selectors.selectIsCurrentUserManagerForCurrentProject);
 
   const dispatch = useDispatch();
   const [t] = useTranslation();
@@ -69,6 +72,15 @@ const EditStep = React.memo(({ labelId, onBack }) => {
     openStep(StepTypes.DELETE);
   }, [openStep]);
 
+  const handlePromoteConfirm = useCallback(() => {
+    dispatch(entryActions.promoteLabel(labelId));
+    onBack();
+  }, [labelId, dispatch, onBack]);
+
+  const handlePromoteClick = useCallback(() => {
+    openStep(StepTypes.PROMOTE);
+  }, [openStep]);
+
   if (step && step.type === StepTypes.DELETE) {
     return (
       <ConfirmationStep
@@ -80,6 +92,21 @@ const EditStep = React.memo(({ labelId, onBack }) => {
       />
     );
   }
+
+  if (step && step.type === StepTypes.PROMOTE) {
+    return (
+      <ConfirmationStep
+        title="common.promoteLabel"
+        content="common.areYouSureYouWantToPromoteLabel"
+        buttonContent="common.promoteLabel"
+        buttonType="positive"
+        onConfirm={handlePromoteConfirm}
+        onBack={handleBack}
+      />
+    );
+  }
+
+  const canPromote = !!label.boardId && isProjectManager;
 
   return (
     <>
@@ -93,6 +120,13 @@ const EditStep = React.memo(({ labelId, onBack }) => {
           <Editor data={data} onFieldChange={handleFieldChange} />
           <div className={styles.actions}>
             <Button positive content={t('action.save')} />
+            {canPromote && (
+              <Button
+                type="button"
+                content={t('common.promoteLabel')}
+                onClick={handlePromoteClick}
+              />
+            )}
             <Button
               type="button"
               content={t('action.delete')}

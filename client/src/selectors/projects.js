@@ -270,6 +270,42 @@ export const selectBaseCustomFieldGroupsForCurrentProject = createSelector(
   },
 );
 
+export const selectLabelsForCurrentProject = createSelector(
+  orm,
+  (state) => selectPath(state).projectId,
+  ({ Project }, id) => {
+    if (!id) {
+      return id;
+    }
+
+    const projectModel = Project.withId(id);
+
+    if (!projectModel) {
+      return projectModel;
+    }
+
+    return projectModel.getLabelsQuerySet().toRefArray();
+  },
+);
+
+export const selectLabelGroupsForCurrentProject = createSelector(
+  orm,
+  (state) => selectPath(state).projectId,
+  ({ Project }, id) => {
+    if (!id) {
+      return id;
+    }
+
+    const projectModel = Project.withId(id);
+
+    if (!projectModel) {
+      return projectModel;
+    }
+
+    return projectModel.getLabelGroupsQuerySet().toRefArray();
+  },
+);
+
 export const selectBoardIdsForCurrentProject = createSelector(
   orm,
   (state) => selectPath(state).projectId,
@@ -332,6 +368,8 @@ export default {
   selectBackgroundImageIdsForCurrentProject,
   selectBaseCustomFieldGroupIdsForCurrentProject,
   selectBaseCustomFieldGroupsForCurrentProject,
+  selectLabelsForCurrentProject,
+  selectLabelGroupsForCurrentProject,
   selectBoardIdsForCurrentProject,
   selectIsCurrentUserManagerForCurrentProject,
 };

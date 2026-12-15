@@ -188,6 +188,14 @@ export default class extends BaseModel {
     return this.boards.orderBy(['position', 'id.length', 'id']);
   }
 
+  getLabelsQuerySet() {
+    return this.labels.orderBy(['position', 'id.length', 'id']);
+  }
+
+  getLabelGroupsQuerySet() {
+    return this.labelGroups.orderBy(['position', 'id.length', 'id']);
+  }
+
   getBoardsModelArrayForUserWithId(userId) {
     return this.getBoardsQuerySet()
       .toModelArray()

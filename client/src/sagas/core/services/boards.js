@@ -95,6 +95,7 @@ export function* fetchBoard(id) {
   let projects;
   let boardMemberships;
   let labels;
+  let labelGroups;
   let lists;
   let cards;
   let cardMemberships;
@@ -114,6 +115,7 @@ export function* fetchBoard(id) {
         projects,
         boardMemberships,
         labels,
+        labelGroups,
         lists,
         cards,
         cardMemberships,
@@ -148,6 +150,7 @@ export function* fetchBoard(id) {
       customFieldGroups,
       customFields,
       customFieldValues,
+      labelGroups,
     ),
   );
 }

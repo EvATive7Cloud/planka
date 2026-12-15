@@ -19,7 +19,6 @@ module.exports = {
     },
     board: {
       type: 'ref',
-      required: true,
     },
     actorUser: {
       type: 'ref',
@@ -33,10 +32,28 @@ module.exports = {
   async fn(inputs) {
     const { values } = inputs;
 
+    const isBoardLabel = !!inputs.record.boardId;
+
+    const broadcastLabelUpdate = async (data) => {
+      if (isBoardLabel) {
+        sails.sockets.broadcast(`board:${inputs.record.boardId}`, 'labelUpdate', data);
+      } else {
+        await sails.helpers.utils.broadcastToProject.with({
+          project: inputs.project,
+          event: 'labelUpdate',
+          data,
+        });
+      }
+    };
+
     if (!_.isUndefined(values.position)) {
-      const labels = await Label.qm.getByBoardId(inputs.record.boardId, {
-        exceptIdOrIds: inputs.record.id,
-      });
+      const labels = isBoardLabel
+        ? await Label.qm.getByBoardId(inputs.record.boardId, {
+            exceptIdOrIds: inputs.record.id,
+          })
+        : await Label.qm.getByProjectId(inputs.record.projectId, {
+            exceptIdOrIds: inputs.record.id,
+          });
 
       const { position, repositions } = sails.helpers.utils.insertToPositionables(
         values.position,
@@ -51,14 +68,17 @@ module.exports = {
         await Label.qm.updateOne(
           {
             id: reposition.record.id,
-            boardId: reposition.record.boardId,
+            ...(isBoardLabel
+              ? { boardId: reposition.record.boardId }
+              : { projectId: reposition.record.projectId }),
           },
           {
             position: reposition.position,
           },
         );
 
-        sails.sockets.broadcast(`board:${inputs.record.boardId}`, 'labelUpdate', {
+        // eslint-disable-next-line no-await-in-loop
+        await broadcastLabelUpdate({
           item: {
             id: reposition.record.id,
             position: reposition.position,
@@ -72,14 +92,25 @@ module.exports = {
     const label = await Label.qm.updateOne(inputs.record.id, values);
 
     if (label) {
-      sails.sockets.broadcast(
-        `board:${label.boardId}`,
-        'labelUpdate',
-        {
-          item: label,
-        },
-        inputs.request,
-      );
+      const broadcastData = {
+        item: label,
+      };
+
+      if (isBoardLabel) {
+        sails.sockets.broadcast(
+          `board:${label.boardId}`,
+          'labelUpdate',
+          broadcastData,
+          inputs.request,
+        );
+      } else {
+        await sails.helpers.utils.broadcastToProject.with({
+          project: inputs.project,
+          event: 'labelUpdate',
+          data: broadcastData,
+          request: inputs.request,
+        });
+      }
 
       const webhooks = await Webhook.qm.getAll();
 
@@ -90,7 +121,7 @@ module.exports = {
           item: label,
           included: {
             projects: [inputs.project],
-            boards: [inputs.board],
+            ...(inputs.board ? { boards: [inputs.board] } : {}),
           },
         }),
         buildPrevData: () => ({

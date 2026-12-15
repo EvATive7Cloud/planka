@@ -13,6 +13,13 @@ export default function* labelsWatchers() {
     takeEvery(EntryActionTypes.LABEL_IN_CURRENT_BOARD_CREATE, ({ payload: { data } }) =>
       services.createLabelInCurrentBoard(data),
     ),
+    takeEvery(EntryActionTypes.LABEL_IN_CURRENT_PROJECT_CREATE, ({ payload: { data } }) =>
+      services.createLabelInCurrentProject(data),
+    ),
+    takeEvery(EntryActionTypes.LABELS_IN_CURRENT_PROJECT_FETCH, () =>
+      services.fetchLabelsInCurrentProject(),
+    ),
+    takeEvery(EntryActionTypes.LABEL_PROMOTE, ({ payload: { id } }) => services.promoteLabel(id)),
     takeEvery(EntryActionTypes.LABEL_FROM_CARD_CREATE, ({ payload: { cardId, data } }) =>
       services.createLabelFromCard(cardId, data),
     ),

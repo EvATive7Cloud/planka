@@ -12,6 +12,25 @@ const createLabelInCurrentBoard = (data) => ({
   },
 });
 
+const createLabelInCurrentProject = (data) => ({
+  type: EntryActionTypes.LABEL_IN_CURRENT_PROJECT_CREATE,
+  payload: {
+    data,
+  },
+});
+
+const fetchLabelsInCurrentProject = () => ({
+  type: EntryActionTypes.LABELS_IN_CURRENT_PROJECT_FETCH,
+  payload: {},
+});
+
+const promoteLabel = (id) => ({
+  type: EntryActionTypes.LABEL_PROMOTE,
+  payload: {
+    id,
+  },
+});
+
 const createLabelFromCard = (cardId, data) => ({
   type: EntryActionTypes.LABEL_FROM_CARD_CREATE,
   payload: {
@@ -132,6 +151,9 @@ const updateLabelFilterInCurrentBoard = (id, mode) => ({
 
 export default {
   createLabelInCurrentBoard,
+  createLabelInCurrentProject,
+  fetchLabelsInCurrentProject,
+  promoteLabel,
   createLabelFromCard,
   handleLabelCreate,
   updateLabel,

@@ -8,7 +8,7 @@
  * /labels/{id}:
  *   patch:
  *     summary: Update label
- *     description: Updates a label. Requires board editor permissions.
+ *     description: Updates a label. Requires board editor permissions for board labels and project manager permissions for project-level labels.
  *     tags:
  *       - Labels
  *     operationId: updateLabel
@@ -30,7 +30,7 @@
  *               position:
  *                 type: number
  *                 minimum: 0
- *                 description: Position of the label within the board
+ *                 description: Position of the label within the board or project
  *                 example: 65536
  *               name:
  *                 type: string
@@ -40,9 +40,13 @@
  *                 example: Bug
  *               color:
  *                 type: string
- *                 enum: [muddy-grey, autumn-leafs, morning-sky, antique-blue, egg-yellow, desert-sand, dark-granite, fresh-salad, lagoon-blue, midnight-blue, light-orange, pumpkin-orange, light-concrete, sunny-grass, navy-blue, lilac-eyes, apricot-red, orange-peel, silver-glint, bright-moss, deep-ocean, summer-sky, berry-red, light-cocoa, grey-stone, tank-green, coral-green, sugar-plum, pink-tulip, shady-rust, wet-rock, wet-moss, turquoise-sea, lavender-fields, piggy-red, light-mud, gun-metal, modern-green, french-coast, sweet-lilac, red-burgundy, pirate-gold]
  *                 description: Color of the label
  *                 example: berry-red
+ *               groupId:
+ *                 type: string
+ *                 nullable: true
+ *                 description: ID of the label group the label belongs to
+ *                 example: "1357158568008091266"
  *     responses:
  *       200:
  *         description: Label updated successfully
@@ -74,6 +78,9 @@ const Errors = {
   LABEL_NOT_FOUND: {
     labelNotFound: 'Label not found',
   },
+  LABEL_GROUP_NOT_FOUND: {
+    labelGroupNotFound: 'Label group not found',
+  },
 };
 
 module.exports = {
@@ -96,6 +103,10 @@ module.exports = {
       type: 'string',
       isIn: Label.COLORS,
     },
+    groupId: {
+      ...idInput,
+      allowNull: true,
+    },
   },
 
   exits: {
@@ -103,6 +114,9 @@ module.exports = {
       responseType: 'forbidden',
     },
     labelNotFound: {
+      responseType: 'notFound',
+    },
+    labelGroupNotFound: {
       responseType: 'notFound',
     },
   },
@@ -117,20 +131,44 @@ module.exports = {
     let { label } = pathToProject;
     const { board, project } = pathToProject;
 
-    const boardMembership = await BoardMembership.qm.getOneByBoardIdAndUserId(
-      board.id,
-      currentUser.id,
-    );
+    if (board) {
+      const boardMembership = await BoardMembership.qm.getOneByBoardIdAndUserId(
+        board.id,
+        currentUser.id,
+      );
 
-    if (!boardMembership) {
-      throw Errors.LABEL_NOT_FOUND; // Forbidden
+      if (!boardMembership) {
+        throw Errors.LABEL_NOT_FOUND; // Forbidden
+      }
+
+      if (boardMembership.role !== BoardMembership.Roles.EDITOR) {
+        throw Errors.NOT_ENOUGH_RIGHTS;
+      }
+    } else {
+      const isProjectManager = await sails.helpers.users.isProjectManager(
+        currentUser.id,
+        project.id,
+      );
+
+      if (!isProjectManager) {
+        throw Errors.LABEL_NOT_FOUND; // Forbidden
+      }
     }
 
-    if (boardMembership.role !== BoardMembership.Roles.EDITOR) {
-      throw Errors.NOT_ENOUGH_RIGHTS;
+    if (!_.isUndefined(inputs.groupId) && !_.isNull(inputs.groupId)) {
+      const labelGroup = await LabelGroup.qm.getOneById(inputs.groupId);
+
+      const isAvailableGroup =
+        labelGroup &&
+        (labelGroup.projectId === project.id ||
+          (!!label.boardId && !!labelGroup.boardId && labelGroup.boardId === label.boardId));
+
+      if (!isAvailableGroup) {
+        throw Errors.LABEL_GROUP_NOT_FOUND;
+      }
     }
 
-    const values = _.pick(inputs, ['position', 'name', 'color']);
+    const values = _.pick(inputs, ['position', 'name', 'color', 'groupId']);
 
     label = await sails.helpers.labels.updateOne.with({
       values,

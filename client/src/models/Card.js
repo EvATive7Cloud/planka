@@ -205,7 +205,13 @@ export default class extends BaseModel {
       case ActionTypes.LABEL_TO_CARD_ADD__SUCCESS:
       case ActionTypes.LABEL_TO_CARD_ADD_HANDLE:
         try {
-          Card.withId(payload.cardLabel.cardId).labels.add(payload.cardLabel.labelId);
+          const cardModel = Card.withId(payload.cardLabel.cardId);
+
+          (payload.removedCardLabels || []).forEach(({ labelId }) => {
+            cardModel.labels.remove(labelId);
+          });
+
+          cardModel.labels.add(payload.cardLabel.labelId);
         } catch {
           /* empty */
         }
@@ -738,7 +744,10 @@ export default class extends BaseModel {
       });
     });
 
-    const labels = this.board.labels.toRefArray();
+    const labels = [
+      ...this.board.labels.toRefArray(),
+      ...((this.board.project && this.board.project.labels.toRefArray()) || []),
+    ];
     const labelByName = keyBy(labels, 'name');
 
     this.labels.toRefArray().forEach((label) => {

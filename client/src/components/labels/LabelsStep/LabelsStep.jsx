@@ -80,6 +80,8 @@ const LabelsStep = React.memo(
     onBack,
   }) => {
     const labels = useSelector(selectors.selectLabelsForCurrentBoard);
+    const labelGroups = useSelector(selectors.selectLabelGroupsForCurrentBoard);
+    const labelGroupsList = useMemo(() => labelGroups || [], [labelGroups]);
 
     const canAdd = useSelector((state) => {
       const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
@@ -101,6 +103,56 @@ const LabelsStep = React.memo(
         ),
       [labels, cleanSearch],
     );
+
+    const sections = useMemo(() => {
+      const groupById = labelGroupsList.reduce(
+        (result, labelGroup) => ({
+          ...result,
+          [labelGroup.id]: labelGroup,
+        }),
+        {},
+      );
+
+      const labelsByGroupId = {};
+      const ungroupedLabels = [];
+
+      filteredLabels.forEach((label) => {
+        const labelGroup = label.groupId && groupById[label.groupId];
+
+        if (labelGroup) {
+          (labelsByGroupId[labelGroup.id] || (labelsByGroupId[labelGroup.id] = [])).push(label);
+        } else {
+          ungroupedLabels.push(label);
+        }
+      });
+
+      const result = [];
+
+      labelGroupsList.forEach((labelGroup) => {
+        if (labelsByGroupId[labelGroup.id] && labelsByGroupId[labelGroup.id].length > 0) {
+          result.push({
+            group: labelGroup,
+            labels: labelsByGroupId[labelGroup.id],
+          });
+        }
+      });
+
+      if (ungroupedLabels.length > 0) {
+        result.push({
+          group: null,
+          labels: ungroupedLabels,
+        });
+      }
+
+      return result;
+    }, [filteredLabels, labelGroupsList]);
+
+    const indexById = useMemo(
+      () => new Map(filteredLabels.map((label, index) => [label.id, index])),
+      [filteredLabels],
+    );
+
+    const hasGroups = labelGroupsList.length > 0;
 
     const [searchFieldRef, handleSearchFieldRef] = useNestedRef('inputRef');
 
@@ -251,19 +303,34 @@ const LabelsStep = React.memo(
                     ref={innerRef}
                     className={styles.items}
                   >
-                    {filteredLabels.map((item, index) => (
-                      <Item
-                        key={item.id}
-                        id={item.id}
-                        index={index}
-                        isActive={currentIds.includes(item.id)}
-                        mode={currentModes[item.id] || LabelFilterModes.NONE}
-                        isFilterModeEnabled={isFilterModeEnabled}
-                        onSelect={onSelect}
-                        onDeselect={onDeselect}
-                        onModeChange={onModeChange}
-                        onEdit={handleEdit}
-                      />
+                    {sections.map(({ group, labels: sectionLabels }) => (
+                      <React.Fragment key={group ? group.id : 'ungrouped'}>
+                        {group && (
+                          <div className={styles.groupHeader}>
+                            <span className={styles.groupName}>{group.name}</span>
+                            {group.isExclusive && (
+                              <span className={styles.groupBadge}>
+                                {t('common.exclusiveLabelGroup')}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                        {sectionLabels.map((item) => (
+                          <Item
+                            key={item.id}
+                            id={item.id}
+                            index={indexById.get(item.id)}
+                            isActive={currentIds.includes(item.id)}
+                            mode={currentModes[item.id] || LabelFilterModes.NONE}
+                            isFilterModeEnabled={isFilterModeEnabled}
+                            isDragDisabled={hasGroups}
+                            onSelect={onSelect}
+                            onDeselect={onDeselect}
+                            onModeChange={onModeChange}
+                            onEdit={handleEdit}
+                          />
+                        ))}
+                      </React.Fragment>
                     ))}
                     {placeholder}
                   </div>
@@ -287,22 +354,36 @@ const LabelsStep = React.memo(
           <span> rather than a <button> because the popup portal swallows some
           button click chains — the same reason Item.jsx clicks a span. */}
           {filteredLabels.length > 0 && isChipsView && (
-            <div className={styles.chipGrid} data-popup-wide-grid>
-              {filteredLabels.map((item) => (
-                /* eslint-disable-next-line jsx-a11y/click-events-have-key-events,
-                                            jsx-a11y/no-static-element-interactions */
-                <span
-                  key={item.id}
-                  data-label-id={item.id}
-                  className={classNames(
-                    styles.chip,
-                    currentIds.includes(item.id) ? styles.chipActive : styles.chipInactive,
-                    globalStyles[`background${upperFirst(camelCase(item.color))}`],
+            <div data-popup-wide-grid>
+              {sections.map(({ group, labels: sectionLabels }) => (
+                <React.Fragment key={group ? group.id : 'ungrouped'}>
+                  {group && (
+                    <div className={styles.groupHeader}>
+                      <span className={styles.groupName}>{group.name}</span>
+                      {group.isExclusive && (
+                        <span className={styles.groupBadge}>{t('common.exclusiveLabelGroup')}</span>
+                      )}
+                    </div>
                   )}
-                  onClick={() => handleChipToggle(item)}
-                >
-                  {item.name || item.color}
-                </span>
+                  <div className={styles.chipGrid}>
+                    {sectionLabels.map((item) => (
+                      /* eslint-disable-next-line jsx-a11y/click-events-have-key-events,
+                                            jsx-a11y/no-static-element-interactions */
+                      <span
+                        key={item.id}
+                        data-label-id={item.id}
+                        className={classNames(
+                          styles.chip,
+                          currentIds.includes(item.id) ? styles.chipActive : styles.chipInactive,
+                          globalStyles[`background${upperFirst(camelCase(item.color))}`],
+                        )}
+                        onClick={() => handleChipToggle(item)}
+                      >
+                        {item.name || item.color}
+                      </span>
+                    ))}
+                  </div>
+                </React.Fragment>
               ))}
             </div>
           )}

@@ -228,9 +228,18 @@ module.exports.routes = {
   'PATCH /api/board-memberships/:id': 'board-memberships/update',
   'DELETE /api/board-memberships/:id': 'board-memberships/delete',
 
+  'GET /api/boards/:boardId/labels': 'labels/index-in-board',
   'POST /api/boards/:boardId/labels': 'labels/create',
+  'GET /api/projects/:projectId/labels': 'labels/index-in-project',
+  'POST /api/projects/:projectId/labels': 'labels/create-in-project',
+  'POST /api/labels/:id/promote': 'labels/promote',
   'PATCH /api/labels/:id': 'labels/update',
   'DELETE /api/labels/:id': 'labels/delete',
+
+  'POST /api/boards/:boardId/label-groups': 'label-groups/create-in-board',
+  'POST /api/projects/:projectId/label-groups': 'label-groups/create-in-project',
+  'PATCH /api/label-groups/:id': 'label-groups/update',
+  'DELETE /api/label-groups/:id': 'label-groups/delete',
 
   'POST /api/boards/:boardId/lists': 'lists/create',
   'GET /api/lists/:id': 'lists/show',
