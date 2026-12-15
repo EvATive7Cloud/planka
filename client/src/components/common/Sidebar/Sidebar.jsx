@@ -3,7 +3,7 @@
  * Licensed under the Fair Use License: https://github.com/plankanban/planka/blob/master/LICENSE.md
  */
 
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
@@ -35,7 +35,7 @@ const BoardItem = React.memo(({ id }) => {
       title={board.name}
       className={classNames(styles.boardLink, isActive && styles.itemActive)}
     >
-      <Icon name="columns" className={styles.boardIcon} />
+      <Icon fitted name="columns" className={styles.boardIcon} />
       <span className={styles.itemText}>{board.name}</span>
     </Link>
   );
@@ -45,101 +45,124 @@ BoardItem.propTypes = {
   id: PropTypes.string.isRequired,
 };
 
-const ProjectItem = React.memo(({ id, isActive, isExpanded, onToggle }) => {
-  const selectProjectById = useMemo(() => selectors.makeSelectProjectById(), []);
-  const selectBoardIdsByProjectId = useMemo(() => selectors.makeSelectBoardIdsByProjectId(), []);
+const ProjectItem = React.memo(
+  ({ id, isActive, isRowActive, isCollapsed, isExpanded, onToggle }) => {
+    const selectProjectById = useMemo(() => selectors.makeSelectProjectById(), []);
+    const selectBoardIdsByProjectId = useMemo(() => selectors.makeSelectBoardIdsByProjectId(), []);
 
-  const project = useSelector((state) => selectProjectById(state, id));
-  const boardIds = useSelector((state) => selectBoardIdsByProjectId(state, id));
+    const project = useSelector((state) => selectProjectById(state, id));
+    const boardIds = useSelector((state) => selectBoardIdsByProjectId(state, id));
 
-  const canEdit = useSelector((state) => {
-    if (!isActive) {
-      return false;
+    const canEdit = useSelector((state) => {
+      if (!isActive) {
+        return false;
+      }
+
+      const { role } = selectors.selectCurrentUser(state);
+      if (role === UserRoles.ADMIN && !project.ownerProjectManagerId) {
+        return true;
+      }
+
+      return selectors.selectIsCurrentUserManagerForCurrentProject(state);
+    });
+
+    const dispatch = useDispatch();
+    const [t] = useTranslation();
+
+    const hasBoards = boardIds.length > 0;
+    const isProjectExpanded = !isCollapsed && hasBoards && isExpanded;
+
+    const handleToggleClick = useCallback(
+      (event) => {
+        event.stopPropagation();
+        event.preventDefault();
+        if (hasBoards) {
+          onToggle(id);
+        }
+      },
+      [hasBoards, id, onToggle],
+    );
+
+    const handleSettingsClick = useCallback(
+      (event) => {
+        event.stopPropagation();
+        event.preventDefault();
+        dispatch(entryActions.openProjectSettingsModal());
+      },
+      [dispatch],
+    );
+
+    if (!project) {
+      return null;
     }
 
-    const { role } = selectors.selectCurrentUser(state);
-    if (role === UserRoles.ADMIN && !project.ownerProjectManagerId) {
-      return true;
+    const projectTarget = hasBoards
+      ? Paths.BOARDS.replace(':id', boardIds[0])
+      : Paths.PROJECTS.replace(':id', id);
+
+    if (isCollapsed) {
+      return (
+        <div className={styles.project}>
+          <Link
+            to={projectTarget}
+            title={project.name}
+            className={classNames(styles.collapsedProjectLink, isActive && styles.itemActive)}
+          >
+            {project.name.trim().charAt(0).toUpperCase()}
+          </Link>
+        </div>
+      );
     }
 
-    return selectors.selectIsCurrentUserManagerForCurrentProject(state);
-  });
-
-  const dispatch = useDispatch();
-  const [t] = useTranslation();
-
-  const handleSettingsClick = useCallback(
-    (event) => {
-      event.stopPropagation();
-      event.preventDefault();
-      dispatch(entryActions.openProjectSettingsModal());
-    },
-    [dispatch],
-  );
-
-  if (!project) {
-    return null;
-  }
-
-  return (
-    <div className={styles.project}>
-      <div
-        className={classNames(styles.projectRow, isActive && styles.itemActive)}
-        role="button"
-        tabIndex={0}
-        onClick={() => onToggle(id)}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            onToggle(id);
-          }
-        }}
-      >
-        <Icon
-          name={isExpanded ? 'caret down' : 'caret right'}
-          className={styles.caretIcon}
-          onClick={(event) => {
-            event.stopPropagation();
-            onToggle(id);
-          }}
-        />
-        <Link
-          to={
-            boardIds.length > 0
-              ? Paths.BOARDS.replace(':id', boardIds[0])
-              : Paths.PROJECTS.replace(':id', id)
-          }
-          className={styles.projectLink}
-          title={project.name}
-        >
-          {project.name}
-        </Link>
-        {canEdit && (
+    return (
+      <div className={styles.project}>
+        <div className={classNames(styles.projectRow, isRowActive && styles.itemActive)}>
           <button
             type="button"
-            className={styles.settingsButton}
-            aria-label={t('common.openProjectSettings')}
-            title={t('common.openProjectSettings')}
-            onClick={handleSettingsClick}
+            className={classNames(styles.caretButton, !hasBoards && styles.caretButtonDisabled)}
+            aria-expanded={hasBoards ? isProjectExpanded : undefined}
+            aria-label={project.name}
+            tabIndex={hasBoards ? 0 : -1}
+            onClick={handleToggleClick}
           >
-            <Icon fitted name="setting" size="small" />
+            <Icon
+              fitted
+              name={isProjectExpanded ? 'caret down' : 'caret right'}
+              className={styles.caretIcon}
+            />
           </button>
+          <Link to={projectTarget} className={styles.projectLink} title={project.name}>
+            {project.name}
+          </Link>
+          {canEdit && (
+            <button
+              type="button"
+              className={styles.settingsButton}
+              aria-label={t('common.openProjectSettings')}
+              title={t('common.openProjectSettings')}
+              onClick={handleSettingsClick}
+            >
+              <Icon fitted name="setting" />
+            </button>
+          )}
+        </div>
+        {isProjectExpanded && (
+          <div className={styles.boards}>
+            {boardIds.map((boardId) => (
+              <BoardItem key={boardId} id={boardId} />
+            ))}
+          </div>
         )}
       </div>
-      {isExpanded && boardIds.length > 0 && (
-        <div className={styles.boards}>
-          {boardIds.map((boardId) => (
-            <BoardItem key={boardId} id={boardId} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-});
+    );
+  },
+);
 
 ProjectItem.propTypes = {
   id: PropTypes.string.isRequired,
   isActive: PropTypes.bool.isRequired,
+  isRowActive: PropTypes.bool.isRequired,
+  isCollapsed: PropTypes.bool.isRequired,
   isExpanded: PropTypes.bool.isRequired,
   onToggle: PropTypes.func.isRequired,
 };
@@ -148,7 +171,9 @@ const Sidebar = React.memo(() => {
   const user = useSelector(selectors.selectCurrentUser);
   const projectIds = useSelector(selectors.selectProjectIdsForCurrentUser);
   const favoriteProjectIds = useSelector(selectors.selectFavoriteProjectIdsForCurrentUser);
-  const { projectId: currentProjectId } = useSelector(selectors.selectPath);
+  const { projectId: currentProjectId, boardId: currentBoardId } = useSelector(
+    selectors.selectPath,
+  );
 
   const isCollapsed = user.isSidebarCollapsed;
 
@@ -158,6 +183,16 @@ const Sidebar = React.memo(() => {
   const [expandedProjectIds, setExpandedProjectIds] = useState(() =>
     currentProjectId ? [currentProjectId] : [],
   );
+
+  useEffect(() => {
+    if (!currentProjectId) {
+      return;
+    }
+
+    setExpandedProjectIds((ids) =>
+      ids.includes(currentProjectId) ? ids : [...ids, currentProjectId],
+    );
+  }, [currentProjectId]);
 
   const handleToggleProject = useCallback((id) => {
     setExpandedProjectIds((ids) =>
@@ -173,12 +208,9 @@ const Sidebar = React.memo(() => {
     dispatch(entryActions.openUserSettingsModal());
   }, [dispatch]);
 
-  const expandedIds = currentProjectId
-    ? [...new Set([...expandedProjectIds, currentProjectId])]
-    : expandedProjectIds;
-
   const favoriteProjectIdSet = new Set(favoriteProjectIds);
   const remainingProjectIds = projectIds.filter((id) => !favoriteProjectIdSet.has(id));
+  const collapsedProjectIds = [...favoriteProjectIds, ...remainingProjectIds];
 
   return (
     <aside className={classNames(styles.wrapper, isCollapsed && styles.wrapperCollapsed)}>
@@ -195,36 +227,58 @@ const Sidebar = React.memo(() => {
         {!isCollapsed && <span className={styles.sectionTitle}>{t('common.projects')}</span>}
       </div>
       <div className={styles.scroll}>
-        {!isCollapsed && favoriteProjectIds.length > 0 && (
+        {isCollapsed ? (
           <div className={styles.section}>
-            <div className={styles.sectionLabel}>{t('common.favorites')}</div>
-            {favoriteProjectIds.map((id) => (
+            {collapsedProjectIds.map((id) => (
               <ProjectItem
                 key={id}
                 id={id}
                 isActive={id === currentProjectId}
-                isExpanded={expandedIds.includes(id)}
+                isRowActive={id === currentProjectId}
+                isCollapsed
+                isExpanded={false}
                 onToggle={handleToggleProject}
               />
             ))}
           </div>
+        ) : (
+          <>
+            {favoriteProjectIds.length > 0 && (
+              <div className={styles.section}>
+                <div className={styles.sectionLabel}>{t('common.favorites')}</div>
+                {favoriteProjectIds.map((id) => (
+                  <ProjectItem
+                    key={id}
+                    id={id}
+                    isActive={id === currentProjectId}
+                    isRowActive={id === currentProjectId && !currentBoardId}
+                    isCollapsed={false}
+                    isExpanded={expandedProjectIds.includes(id)}
+                    onToggle={handleToggleProject}
+                  />
+                ))}
+              </div>
+            )}
+            {remainingProjectIds.length > 0 && (
+              <div className={styles.section}>
+                {favoriteProjectIds.length > 0 && (
+                  <div className={styles.sectionLabel}>{t('common.projects')}</div>
+                )}
+                {remainingProjectIds.map((id) => (
+                  <ProjectItem
+                    key={id}
+                    id={id}
+                    isActive={id === currentProjectId}
+                    isRowActive={id === currentProjectId && !currentBoardId}
+                    isCollapsed={false}
+                    isExpanded={expandedProjectIds.includes(id)}
+                    onToggle={handleToggleProject}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
-        <div className={styles.section}>
-          {!isCollapsed && (
-            <div className={styles.sectionLabel}>
-              {favoriteProjectIds.length > 0 && t('common.projects')}
-            </div>
-          )}
-          {remainingProjectIds.map((id) => (
-            <ProjectItem
-              key={id}
-              id={id}
-              isActive={id === currentProjectId}
-              isExpanded={expandedIds.includes(id)}
-              onToggle={handleToggleProject}
-            />
-          ))}
-        </div>
       </div>
       <div className={styles.footer}>
         <button
@@ -236,8 +290,8 @@ const Sidebar = React.memo(() => {
           <UserAvatar id={user.id} size="small" />
           {!isCollapsed && (
             <span className={styles.userName}>
-              {user.name}
-              <Icon name="setting" className={styles.userSettingsIcon} />
+              <span className={styles.itemText}>{user.name}</span>
+              <Icon fitted name="setting" className={styles.userSettingsIcon} />
             </span>
           )}
         </button>
