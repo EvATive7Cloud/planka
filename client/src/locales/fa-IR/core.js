@@ -5,6 +5,7 @@ import markdownEditor from './markdown-editor.json';
 import appearance from '../en-US/appearance';
 import labels from '../en-US/labels';
 import recurrence from '../en-US/recurrence';
+import filters from '../en-US/filters';
 import cardActivity from '../en-US/card-activity';
 
 export default {
@@ -28,6 +29,7 @@ export default {
       ...appearance,
       ...labels,
       ...recurrence.common,
+      ...filters,
       aboutApp_title: 'درباره برنامه',
       aboutPlanka_title: 'درباره PLANKA',
       accessToken: 'رمز دسترسی',

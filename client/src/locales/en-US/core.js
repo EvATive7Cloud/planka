@@ -2,6 +2,7 @@ import markdownEditor from './markdown-editor.json';
 import appearance from './appearance';
 import labels from './labels';
 import recurrence from './recurrence';
+import filters from './filters';
 import cardActivity from './card-activity';
 
 export default {
@@ -23,6 +24,7 @@ export default {
       ...appearance,
       ...labels,
       ...recurrence.common,
+      ...filters,
       aboutApp_title: 'About the App',
       aboutPlanka_title: 'About PLANKA',
       accessToken: 'Access token',

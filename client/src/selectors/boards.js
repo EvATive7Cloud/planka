@@ -577,6 +577,24 @@ export const selectFilterListIdsForCurrentBoard = createSelector(
   },
 );
 
+export const selectFilterDueFilterForCurrentBoard = createSelector(
+  orm,
+  (state) => selectPath(state).boardId,
+  ({ Board }, id) => {
+    if (!id) {
+      return id;
+    }
+
+    const boardModel = Board.withId(id);
+
+    if (!boardModel) {
+      return boardModel;
+    }
+
+    return boardModel.filterDueFilter;
+  },
+);
+
 export const selectIsBoardWithIdExists = createSelector(
   orm,
   (_, id) => id,
@@ -616,5 +634,6 @@ export default {
   selectFilterLabelIdsForCurrentBoard,
   selectFilterExcludedLabelIdsForCurrentBoard,
   selectFilterListIdsForCurrentBoard,
+  selectFilterDueFilterForCurrentBoard,
   selectIsBoardWithIdExists,
 };

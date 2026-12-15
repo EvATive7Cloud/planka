@@ -8,6 +8,7 @@ import { attr, fk, many } from 'redux-orm';
 import BaseModel from './BaseModel';
 import buildSearchParts from '../utils/build-search-parts';
 import filterCardLabels from '../utils/filter-card-labels';
+import filterCardsByDue from '../utils/filter-cards-by-due';
 import { isListKanban } from '../utils/record-helpers';
 import { recallBoardView } from '../utils/board-view-memory';
 import ActionTypes from '../constants/ActionTypes';
@@ -73,6 +74,9 @@ export default class extends BaseModel {
     filterExcludedLabels: many('Label', 'filterExcludedBoards'),
     filterNoMember: attr({
       getDefault: () => false,
+    }),
+    filterDueFilter: attr({
+      getDefault: () => null,
     }),
     filterLists: many('List', 'filterBoards'),
   };
@@ -324,6 +328,12 @@ export default class extends BaseModel {
         boardModel.update({ filterNoMember: false });
         break;
       }
+      case ActionTypes.DUE_FILTER_IN_BOARD_UPDATE:
+        Board.withId(payload.boardId).update({
+          filterDueFilter: payload.value || null,
+        });
+
+        break;
       default:
     }
   }
@@ -452,6 +462,10 @@ export default class extends BaseModel {
       cardModels = cardModels.filter((cardModel) => cardModel.users.toRefArray().length === 0);
     }
 
+    if (this.filterDueFilter) {
+      cardModels = filterCardsByDue(cardModels, this.filterDueFilter);
+    }
+
     const filterListIds = this.filterLists.toRefArray().map((list) => list.id);
 
     if (filterListIds.length > 0) {
@@ -515,6 +529,7 @@ export default class extends BaseModel {
     this.filterLabels.clear();
     this.filterExcludedLabels.clear();
     this.filterLists.clear();
+    this.update({ filterDueFilter: null });
   }
 
   deleteRelated(exceptMemberUserId, soft) {

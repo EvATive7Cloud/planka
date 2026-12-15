@@ -41,11 +41,13 @@ const getByListId = async (listId, { exceptIdOrIds, sort = ['position', 'id'] } 
 
 const getByEndlessListId = async (
   listId,
-  { before, search, userIds, labelIds, excludedLabelIds },
+  { before, search, userIds, labelIds, excludedLabelIds, dueFrom, dueTo, dueState, hasDueDate },
 ) => {
   const hasExcludedLabelIds = excludedLabelIds && excludedLabelIds.length > 0;
+  const hasDueDateFilter = hasDueDate === 'true' || hasDueDate === 'false';
+  const hasDueFilters = !!(dueFrom || dueTo || dueState || hasDueDateFilter);
 
-  if (search || userIds || labelIds || hasExcludedLabelIds) {
+  if (search || userIds || labelIds || hasExcludedLabelIds || hasDueFilters) {
     if (userIds && userIds.length === 0) {
       return [];
     }
@@ -126,6 +128,27 @@ const getByEndlessListId = async (
         WHERE excluded_card_label.card_id = card.id
           AND excluded_card_label.label_id IN (${inValues.join(', ')})
       )`;
+    }
+
+    if (hasDueDateFilter) {
+      query +=
+        hasDueDate === 'true' ? ' AND card.due_date IS NOT NULL' : ' AND card.due_date IS NULL';
+    }
+
+    if (dueFrom) {
+      queryValues.push(dueFrom);
+      query += ` AND card.due_date >= $${queryValues.length}`;
+    }
+
+    if (dueTo) {
+      queryValues.push(dueTo);
+      query += ` AND card.due_date < $${queryValues.length}`;
+    }
+
+    if (dueState === 'completed') {
+      query += ' AND card.is_due_completed IS TRUE';
+    } else if (dueState === 'incomplete') {
+      query += ' AND card.due_date IS NOT NULL AND card.is_due_completed IS NOT TRUE';
     }
 
     // Must match the cursor built from the last returned card, otherwise the

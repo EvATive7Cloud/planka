@@ -4,10 +4,74 @@
  */
 
 :global(#app) {
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .filterRow {
+    align-items: center;
+    display: flex;
+  }
+
   .filter {
     align-items: center;
     display: inline-flex;
     margin-right: 8px;
+  }
+
+  .dueSelect {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
+    cursor: pointer;
+    font-size: 12px;
+    height: 22px;
+    line-height: 18px;
+    padding: 0 4px;
+
+    &:hover {
+      background: var(--bg-surface-3);
+    }
+  }
+
+  .savedFilterTabs {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .savedFilterTab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    cursor: pointer;
+    flex: 0 0 auto;
+    font-size: 12px;
+    line-height: 18px;
+    padding: 1px 8px;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--bg-hover);
+      color: var(--text-1);
+    }
+  }
+
+  .savedFilterTabActive {
+    background: var(--bg-active);
+    border-color: var(--border-1);
+    color: var(--text-1);
+    font-weight: 500;
   }
 
   .filterButton {

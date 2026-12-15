@@ -240,6 +240,10 @@ module.exports.routes = {
   'POST /api/projects/:projectId/label-groups': 'label-groups/create-in-project',
   'PATCH /api/label-groups/:id': 'label-groups/update',
   'DELETE /api/label-groups/:id': 'label-groups/delete',
+  'GET /api/boards/:boardId/saved-filters': 'saved-filters/index',
+  'POST /api/boards/:boardId/saved-filters': 'saved-filters/create',
+  'PATCH /api/saved-filters/:id': 'saved-filters/update',
+  'DELETE /api/saved-filters/:id': 'saved-filters/delete',
 
   'POST /api/boards/:boardId/lists': 'lists/create',
   'GET /api/lists/:id': 'lists/show',

@@ -19,6 +19,7 @@ import boards from './boards';
 import boardMemberships from './board-memberships';
 import labels from './labels';
 import labelGroups from './label-groups';
+import savedFilters from './saved-filters';
 import lists from './lists';
 import cards from './cards';
 import cardRecurrences from './card-recurrences';
@@ -53,6 +54,7 @@ export default {
   ...boardMemberships,
   ...labels,
   ...labelGroups,
+  ...savedFilters,
   ...lists,
   ...cards,
   ...cardRecurrences,

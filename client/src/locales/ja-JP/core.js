@@ -5,6 +5,7 @@ import markdownEditor from './markdown-editor.json';
 import appearance from './appearance';
 import labels from './labels';
 import recurrence from './recurrence';
+import filters from './filters';
 
 export default {
   dateFns,
@@ -26,6 +27,7 @@ export default {
       ...appearance,
       ...labels,
       ...recurrence.common,
+      ...filters,
       cardHistory: {
         updateCard: 'カードを更新しました',
         addLabelToCard: 'ラベルを追加しました',

@@ -167,6 +167,15 @@ const handleBoardDelete = (board) => ({
   },
 });
 
+const updateDueFilterInBoard = (boardId, value, currentListId) => ({
+  type: ActionTypes.DUE_FILTER_IN_BOARD_UPDATE,
+  payload: {
+    boardId,
+    value,
+    currentListId,
+  },
+});
+
 export default {
   createBoard,
   handleBoardCreate,
@@ -177,4 +186,5 @@ export default {
   searchInBoard,
   deleteBoard,
   handleBoardDelete,
+  updateDueFilterInBoard,
 };

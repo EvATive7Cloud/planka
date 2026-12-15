@@ -16,8 +16,9 @@ import { Input, Tooltip } from '../../../lib/custom-ui';
 
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
+import api from '../../../api';
 import { useNestedRef } from '../../../hooks';
-import { BoardViews, LabelFilterModes } from '../../../constants/Enums';
+import { BoardViews, DueFilterModes, LabelFilterModes } from '../../../constants/Enums';
 import UserAvatar from '../../users/UserAvatar';
 import BoardMembershipsStep from '../../board-memberships/BoardMembershipsStep';
 import LabelChip from '../../labels/LabelChip';
@@ -26,11 +27,11 @@ import ListsFilterStep from '../../lists/ListsFilterStep';
 import SaveFilterStep from './SaveFilterStep';
 import SavedFiltersStep from './SavedFiltersStep';
 import {
-  addSavedFilter,
   clearLastFilter,
+  clearSavedFilters,
+  normalizeFilter,
   readLastFilter,
   readSavedFilters,
-  removeSavedFilter,
   writeLastFilter,
 } from './useFilterStorage';
 
@@ -38,6 +39,16 @@ import styles from './Filters.module.scss';
 
 // Membership comparison — order carries no meaning for a filter selection.
 const sameIds = (a, b) => a.length === b.length && a.every((id) => b.includes(id));
+
+const sortSavedFilters = (items) =>
+  [...items].sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
+
+const toSavedFilterFromServer = (item) => ({
+  id: item.id,
+  name: item.name,
+  position: item.position,
+  ...normalizeFilter(item.criteria || {}),
+});
 
 const FilterListChip = React.memo(({ id, onClick }) => {
   const selectListById = useMemo(() => selectors.makeSelectListById(), []);
@@ -70,7 +81,9 @@ const Filters = React.memo(() => {
   const labelIds = useSelector(selectors.selectFilterLabelIdsForCurrentBoard);
   const excludedLabelIds = useSelector(selectors.selectFilterExcludedLabelIdsForCurrentBoard);
   const listIds = useSelector(selectors.selectFilterListIdsForCurrentBoard);
+  const dueFilter = useSelector(selectors.selectFilterDueFilterForCurrentBoard);
   const currentUserId = useSelector(selectors.selectCurrentUserId);
+  const accessToken = useSelector(selectors.selectAccessToken);
 
   const withCurrentUserSelector = useSelector(
     (state) => !!selectors.selectCurrentUserMembershipForCurrentBoard(state),
@@ -80,10 +93,11 @@ const Filters = React.memo(() => {
   const [t] = useTranslation();
   const [search, setSearch] = useState(board.search);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  // Cache-buster for the two localStorage buckets below. Bumping it after a
-  // write re-runs the memos that read them, which is all the syncing they
-  // need — nothing here watches storage, so another window's snapshot never
-  // arrives uninvited.
+  const [savedFilters, setSavedFilters] = useState([]);
+  // Cache-buster for the localStorage last-filter snapshot. Bumping it after a
+  // write re-runs the memo that reads it, which is all the syncing it needs —
+  // nothing here watches storage, so another window's snapshot never arrives
+  // uninvited.
   const [storageRev, setStorageRev] = useState(0);
 
   const debouncedSearch = useMemo(
@@ -115,6 +129,78 @@ const Filters = React.memo(() => {
     }
   }, [filterFocusNonce, searchFieldRef]);
 
+  useEffect(() => {
+    let isCancelled = false;
+
+    const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined;
+
+    const loadSavedFilters = async () => {
+      try {
+        const { items } = await api.getSavedFilters(board.id, headers);
+
+        if (isCancelled) {
+          return;
+        }
+
+        const serverItems = (Array.isArray(items) ? items : []).map(toSavedFilterFromServer);
+        const localItems = readSavedFilters(currentUserId, board.id);
+
+        let uploadedItems = [];
+        let hasUploadFailure = false;
+
+        if (localItems.length > 0) {
+          const existingNames = new Set(serverItems.map((item) => item.name));
+          const pendingItems = localItems.filter((item) => !existingNames.has(item.name));
+          const basePosition = serverItems.reduce(
+            (maxPosition, item) => Math.max(maxPosition, item.position),
+            0,
+          );
+
+          const results = await Promise.all(
+            pendingItems.map(async (item, index) => {
+              try {
+                const { item: createdItem } = await api.createSavedFilter(
+                  board.id,
+                  {
+                    name: item.name,
+                    criteria: normalizeFilter(item),
+                    position: basePosition + (index + 1) * 65536,
+                  },
+                  headers,
+                );
+
+                return toSavedFilterFromServer(createdItem);
+              } catch {
+                hasUploadFailure = true;
+                return null;
+              }
+            }),
+          );
+
+          uploadedItems = results.filter(Boolean);
+        }
+
+        if (!isCancelled) {
+          if (!hasUploadFailure) {
+            clearSavedFilters(currentUserId, board.id);
+          }
+
+          setSavedFilters(sortSavedFilters([...serverItems, ...uploadedItems]));
+        }
+      } catch {
+        if (!isCancelled) {
+          setSavedFilters([]);
+        }
+      }
+    };
+
+    loadSavedFilters();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [accessToken, board.id, currentUserId]);
+
   const labelModes = useMemo(
     () => ({
       ...labelIds.reduce(
@@ -145,8 +231,9 @@ const Filters = React.memo(() => {
       excludedLabelIds,
       listIds,
       noMember: !!board.filterNoMember,
+      dueFilter: dueFilter || null,
     }),
-    [board.filterNoMember, board.search, excludedLabelIds, labelIds, listIds, userIds],
+    [board.filterNoMember, board.search, dueFilter, excludedLabelIds, labelIds, listIds, userIds],
   );
 
   const hasFilter =
@@ -155,13 +242,8 @@ const Filters = React.memo(() => {
     excludedLabelIds.length > 0 ||
     listIds.length > 0 ||
     !!board.filterNoMember ||
+    !!dueFilter ||
     currentFilter.search.length > 0;
-
-  const savedFilters = useMemo(
-    () => readSavedFilters(currentUserId, board.id),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [board.id, currentUserId, storageRev],
-  );
 
   // Only looked up while the board is unfiltered, and only to decide whether
   // the restore button is worth showing. Reading it never applies it.
@@ -181,6 +263,7 @@ const Filters = React.memo(() => {
         sameIds(item.excludedLabelIds || [], currentFilter.excludedLabelIds) &&
         sameIds(item.listIds || [], currentFilter.listIds) &&
         !!item.noMember === currentFilter.noMember &&
+        (item.dueFilter || null) === currentFilter.dueFilter &&
         (item.search || '') === currentFilter.search,
     );
 
@@ -274,6 +357,14 @@ const Filters = React.memo(() => {
     [dispatch, invalidateLastFilter],
   );
 
+  const handleDueFilterChange = useCallback(
+    ({ currentTarget: { value } }) => {
+      dispatch(entryActions.updateDueFilterInCurrentBoard(value || null));
+      invalidateLastFilter();
+    },
+    [dispatch, invalidateLastFilter],
+  );
+
   const handleSearchChange = useCallback(
     (_, { value }) => {
       setSearch(value);
@@ -332,6 +423,10 @@ const Filters = React.memo(() => {
       dispatch(entryActions.removeNoMemberFromFilterInCurrentBoard());
     }
 
+    if (dueFilter) {
+      dispatch(entryActions.updateDueFilterInCurrentBoard(null));
+    }
+
     debouncedSearch.cancel();
     setSearch('');
 
@@ -343,6 +438,7 @@ const Filters = React.memo(() => {
     board.search,
     debouncedSearch,
     dispatch,
+    dueFilter,
     excludedLabelIds,
     labelIds,
     listIds,
@@ -373,6 +469,10 @@ const Filters = React.memo(() => {
       (filter.listIds || []).forEach((listId) => {
         dispatch(entryActions.addListToFilterInCurrentBoard(listId));
       });
+
+      if (filter.dueFilter) {
+        dispatch(entryActions.updateDueFilterInCurrentBoard(filter.dueFilter));
+      }
 
       if (filter.search) {
         debouncedSearch.cancel();
@@ -411,24 +511,55 @@ const Filters = React.memo(() => {
   );
 
   const handleSavedFilterRemove = useCallback(
-    (id) => {
-      removeSavedFilter(currentUserId, board.id, id);
-      setStorageRev((prevStorageRev) => prevStorageRev + 1);
+    async (id) => {
+      const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined;
+
+      try {
+        await api.deleteSavedFilter(id, headers);
+        setSavedFilters((prevSavedFilters) => prevSavedFilters.filter((item) => item.id !== id));
+      } catch {
+        // The filter stays in the list so the deletion can be retried.
+      }
     },
-    [board.id, currentUserId],
+    [accessToken],
   );
 
   const handleSaveFilter = useCallback(
-    (name) => {
-      addSavedFilter(currentUserId, board.id, {
-        name,
-        ...currentFilter,
-      });
+    async (name) => {
+      const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined;
+      const criteria = normalizeFilter(currentFilter);
+      const existing = savedFilters.find((item) => item.name === name);
 
-      setStorageRev((prevStorageRev) => prevStorageRev + 1);
+      try {
+        if (existing) {
+          const { item } = await api.updateSavedFilter(existing.id, { criteria }, headers);
+
+          setSavedFilters((prevSavedFilters) =>
+            sortSavedFilters(
+              prevSavedFilters.map((savedFilter) =>
+                savedFilter.id === existing.id ? toSavedFilterFromServer(item) : savedFilter,
+              ),
+            ),
+          );
+        } else {
+          const { item } = await api.createSavedFilter(board.id, { name, criteria }, headers);
+
+          setSavedFilters((prevSavedFilters) =>
+            sortSavedFilters([...prevSavedFilters, toSavedFilterFromServer(item)]),
+          );
+        }
+      } catch {
+        // Nothing is added locally when the server rejects the save.
+      }
     },
-    [board.id, currentFilter, currentUserId],
+    [accessToken, board.id, currentFilter, savedFilters],
   );
+
+  const handleAllSavedFiltersClick = useCallback(() => {
+    if (hasFilter) {
+      clearCurrentFilter();
+    }
+  }, [clearCurrentFilter, hasFilter]);
 
   useDidUpdate(() => {
     setSearch(board.search);
@@ -444,166 +575,212 @@ const Filters = React.memo(() => {
   const isListView = board.view === BoardViews.LIST;
 
   return (
-    <>
-      <span className={styles.filter}>
-        <BoardMembershipsPopup
-          currentUserIds={userIds}
-          title="common.filterByMembers"
-          onUserSelect={handleUserSelect}
-          onUserDeselect={handleUserDeselect}
-        >
-          <button type="button" className={styles.filterButton}>
-            <span className={styles.filterTitle}>{`${t('common.members')}:`}</span>
-            {userIds.length === 0 && <span className={styles.filterLabel}>{t('common.all')}</span>}
-          </button>
-        </BoardMembershipsPopup>
-        <button
-          type="button"
-          className={classNames(styles.filterButton, styles.filterLabel)}
-          onClick={handleNoMemberClick}
-        >
-          {t('common.noMember')}
-        </button>
-        {userIds.length === 0 && withCurrentUserSelector && (
-          <Tooltip content={t('action.filterByCurrentUser')}>
-            <button type="button" className={styles.filterButton} onClick={handleCurrentUserSelect}>
-              <span className={styles.filterLabel}>
-                <Icon fitted name="target" className={styles.filterLabelIcon} />
-              </span>
-            </button>
-          </Tooltip>
-        )}
-        {userIds.map((userId) => (
-          <span key={userId} className={styles.filterItem}>
-            <UserAvatar id={userId} size="tiny" onClick={handleUserClick} />
-          </span>
-        ))}
-      </span>
-      <span className={styles.filter}>
-        <LabelsPopup
-          currentIds={[]}
-          currentModes={labelModes}
-          isFilterModeEnabled
-          title="common.filterByLabels"
-          onModeChange={handleLabelModeChange}
-        >
-          <button type="button" className={styles.filterButton}>
-            <span className={styles.filterTitle}>{`${t('common.labels')}:`}</span>
-            {labelIds.length === 0 && excludedLabelIds.length === 0 && (
-              <span className={styles.filterLabel}>{t('common.all')}</span>
-            )}
-          </button>
-        </LabelsPopup>
-        {labelIds.map((labelId) => (
-          <span key={labelId} className={styles.filterItem}>
-            <LabelChip id={labelId} size="small" onClick={handleLabelClick} />
-          </span>
-        ))}
-        {excludedLabelIds.map((labelId) => (
-          <span key={labelId} className={styles.filterItem}>
-            <LabelChip id={labelId} size="small" isExcluded onClick={handleLabelClick} />
-          </span>
-        ))}
-      </span>
-      {isListView && (
+    <div className={styles.filters}>
+      <div className={styles.filterRow}>
         <span className={styles.filter}>
-          <ListsFilterPopup
-            currentIds={listIds}
-            title="common.filterByLists"
-            onSelect={handleListSelect}
-            onDeselect={handleListDeselect}
+          <BoardMembershipsPopup
+            currentUserIds={userIds}
+            title="common.filterByMembers"
+            onUserSelect={handleUserSelect}
+            onUserDeselect={handleUserDeselect}
           >
             <button type="button" className={styles.filterButton}>
-              <span className={styles.filterTitle}>{`${t('common.lists')}:`}</span>
-              {listIds.length === 0 && (
+              <span className={styles.filterTitle}>{`${t('common.members')}:`}</span>
+              {userIds.length === 0 && (
                 <span className={styles.filterLabel}>{t('common.all')}</span>
               )}
             </button>
-          </ListsFilterPopup>
-          {listIds.map((listId) => (
-            <FilterListChip key={listId} id={listId} onClick={handleListDeselect} />
+          </BoardMembershipsPopup>
+          <button
+            type="button"
+            className={classNames(styles.filterButton, styles.filterLabel)}
+            onClick={handleNoMemberClick}
+          >
+            {t('common.noMember')}
+          </button>
+          {userIds.length === 0 && withCurrentUserSelector && (
+            <Tooltip content={t('action.filterByCurrentUser')}>
+              <button
+                type="button"
+                className={styles.filterButton}
+                onClick={handleCurrentUserSelect}
+              >
+                <span className={styles.filterLabel}>
+                  <Icon fitted name="target" className={styles.filterLabelIcon} />
+                </span>
+              </button>
+            </Tooltip>
+          )}
+          {userIds.map((userId) => (
+            <span key={userId} className={styles.filterItem}>
+              <UserAvatar id={userId} size="tiny" onClick={handleUserClick} />
+            </span>
           ))}
         </span>
-      )}
-      <span className={styles.filter}>
-        <Input
-          ref={handleSearchFieldRef}
-          value={search}
-          placeholder={t('common.searchCards')}
-          maxLength={128}
-          icon={
-            isSearchActive ? (
-              <Icon link name="cancel" onClick={handleCancelSearchClick} />
-            ) : (
-              'search'
-            )
-          }
-          className={classNames(styles.search, !isSearchActive && styles.searchInactive)}
-          onFocus={handleSearchFocus}
-          onKeyDown={handleSearchKeyDown}
-          onChange={handleSearchChange}
-          onBlur={handleSearchBlur}
-        />
-      </span>
-      <span className={styles.filter}>
-        {hasFilter && (
-          <Tooltip content={t('common.clearFilter')}>
-            <button type="button" className={styles.filterButton} onClick={handleClearClick}>
-              <span className={styles.filterLabel}>
-                <Icon fitted name="close" className={styles.filterLabelIcon} />
-              </span>
+        <span className={styles.filter}>
+          <LabelsPopup
+            currentIds={[]}
+            currentModes={labelModes}
+            isFilterModeEnabled
+            title="common.filterByLabels"
+            onModeChange={handleLabelModeChange}
+          >
+            <button type="button" className={styles.filterButton}>
+              <span className={styles.filterTitle}>{`${t('common.labels')}:`}</span>
+              {labelIds.length === 0 && excludedLabelIds.length === 0 && (
+                <span className={styles.filterLabel}>{t('common.all')}</span>
+              )}
             </button>
-          </Tooltip>
+          </LabelsPopup>
+          {labelIds.map((labelId) => (
+            <span key={labelId} className={styles.filterItem}>
+              <LabelChip id={labelId} size="small" onClick={handleLabelClick} />
+            </span>
+          ))}
+          {excludedLabelIds.map((labelId) => (
+            <span key={labelId} className={styles.filterItem}>
+              <LabelChip id={labelId} size="small" isExcluded onClick={handleLabelClick} />
+            </span>
+          ))}
+        </span>
+        {isListView && (
+          <span className={styles.filter}>
+            <ListsFilterPopup
+              currentIds={listIds}
+              title="common.filterByLists"
+              onSelect={handleListSelect}
+              onDeselect={handleListDeselect}
+            >
+              <button type="button" className={styles.filterButton}>
+                <span className={styles.filterTitle}>{`${t('common.lists')}:`}</span>
+                {listIds.length === 0 && (
+                  <span className={styles.filterLabel}>{t('common.all')}</span>
+                )}
+              </button>
+            </ListsFilterPopup>
+            {listIds.map((listId) => (
+              <FilterListChip key={listId} id={listId} onClick={handleListDeselect} />
+            ))}
+          </span>
         )}
-        {/* Takes the place of the clear button once the filter is gone, and
+        <span className={styles.filter}>
+          <span className={styles.filterTitle}>{`${t('common.dueFilter')}:`}</span>
+          <select
+            value={dueFilter || ''}
+            title={t('common.dueFilter')}
+            className={styles.dueSelect}
+            onChange={handleDueFilterChange}
+          >
+            <option value="">{t('common.all')}</option>
+            <option value={DueFilterModes.OVERDUE}>{t('common.dueFilterOverdue')}</option>
+            <option value={DueFilterModes.TODAY}>{t('common.dueFilterToday')}</option>
+            <option value={DueFilterModes.THIS_WEEK}>{t('common.dueFilterThisWeek')}</option>
+            <option value={DueFilterModes.NO_DUE_DATE}>{t('common.dueFilterNoDueDate')}</option>
+            <option value={DueFilterModes.DUE_COMPLETED}>{t('common.dueFilterCompleted')}</option>
+          </select>
+        </span>
+        <span className={styles.filter}>
+          <Input
+            ref={handleSearchFieldRef}
+            value={search}
+            placeholder={t('common.searchCards')}
+            maxLength={128}
+            icon={
+              isSearchActive ? (
+                <Icon link name="cancel" onClick={handleCancelSearchClick} />
+              ) : (
+                'search'
+              )
+            }
+            className={classNames(styles.search, !isSearchActive && styles.searchInactive)}
+            onFocus={handleSearchFocus}
+            onKeyDown={handleSearchKeyDown}
+            onChange={handleSearchChange}
+            onBlur={handleSearchBlur}
+          />
+        </span>
+        <span className={styles.filter}>
+          {hasFilter && (
+            <Tooltip content={t('common.clearFilter')}>
+              <button type="button" className={styles.filterButton} onClick={handleClearClick}>
+                <span className={styles.filterLabel}>
+                  <Icon fitted name="close" className={styles.filterLabelIcon} />
+                </span>
+              </button>
+            </Tooltip>
+          )}
+          {/* Takes the place of the clear button once the filter is gone, and
             only while there is something to put back. */}
-        {!hasFilter && !!lastFilter && (
-          <Tooltip content={t('common.restoreFilter')}>
-            <button type="button" className={styles.filterButton} onClick={handleRestoreClick}>
-              <span className={styles.filterLabel}>
-                <Icon fitted name="undo" className={styles.filterLabelIcon} />
-              </span>
-            </button>
-          </Tooltip>
-        )}
-        {/* No Tooltip around either popup trigger: usePopup clones its
+          {!hasFilter && !!lastFilter && (
+            <Tooltip content={t('common.restoreFilter')}>
+              <button type="button" className={styles.filterButton} onClick={handleRestoreClick}>
+                <span className={styles.filterLabel}>
+                  <Icon fitted name="undo" className={styles.filterLabelIcon} />
+                </span>
+              </button>
+            </Tooltip>
+          )}
+          {/* No Tooltip around either popup trigger: usePopup clones its
             immediate child to attach the click handler, so anything wrapped
             around the button swallows the open. */}
-        {hasFilter && (
-          <SaveFilterPopup onSave={handleSaveFilter}>
+          {hasFilter && (
+            <SaveFilterPopup onSave={handleSaveFilter}>
+              <button
+                type="button"
+                title={t('common.saveFilter', {
+                  context: 'title',
+                })}
+                className={styles.filterButton}
+              >
+                <span className={styles.filterLabel}>
+                  <Icon fitted name="bookmark outline" className={styles.filterLabelIcon} />
+                </span>
+              </button>
+            </SaveFilterPopup>
+          )}
+          <SavedFiltersPopup
+            items={savedFilters}
+            activeId={activeSavedFilterId}
+            onApply={handleSavedFilterApply}
+            onRemove={handleSavedFilterRemove}
+          >
             <button
               type="button"
-              title={t('common.saveFilter', {
+              title={t('common.savedFilters', {
                 context: 'title',
               })}
               className={styles.filterButton}
             >
               <span className={styles.filterLabel}>
-                <Icon fitted name="bookmark outline" className={styles.filterLabelIcon} />
+                <Icon fitted name="bookmark" className={styles.filterLabelIcon} />
               </span>
             </button>
-          </SaveFilterPopup>
-        )}
-        <SavedFiltersPopup
-          items={savedFilters}
-          activeId={activeSavedFilterId}
-          onApply={handleSavedFilterApply}
-          onRemove={handleSavedFilterRemove}
+          </SavedFiltersPopup>
+        </span>
+      </div>
+      <div className={styles.savedFilterTabs}>
+        <button
+          type="button"
+          className={classNames(styles.savedFilterTab, !hasFilter && styles.savedFilterTabActive)}
+          onClick={handleAllSavedFiltersClick}
         >
+          {t('common.all')}
+        </button>
+        {savedFilters.map((item) => (
           <button
+            key={item.id}
             type="button"
-            title={t('common.savedFilters', {
-              context: 'title',
-            })}
-            className={styles.filterButton}
+            className={classNames(
+              styles.savedFilterTab,
+              item.id === activeSavedFilterId && styles.savedFilterTabActive,
+            )}
+            onClick={() => handleSavedFilterApply(item)}
           >
-            <span className={styles.filterLabel}>
-              <Icon fitted name="bookmark" className={styles.filterLabelIcon} />
-            </span>
+            {item.name}
           </button>
-        </SavedFiltersPopup>
-      </span>
-    </>
+        ))}
+      </div>
+    </div>
   );
 });
 

@@ -197,6 +197,24 @@ module.exports = {
     userIds: idsInput,
     labelIds: idsInput,
     excludedLabelIds: idsInput,
+    dueFrom: {
+      type: 'string',
+      maxLength: 40,
+      custom: (value) => moment(value, moment.ISO_8601, true).isValid(),
+    },
+    dueTo: {
+      type: 'string',
+      maxLength: 40,
+      custom: (value) => moment(value, moment.ISO_8601, true).isValid(),
+    },
+    dueState: {
+      type: 'string',
+      isIn: ['completed', 'incomplete'],
+    },
+    hasDueDate: {
+      type: 'string',
+      isIn: ['true', 'false'],
+    },
   },
 
   exits: {
@@ -276,12 +294,20 @@ module.exports = {
       id: inputs.before.id,
     };
 
+    const dueFrom =
+      inputs.dueFrom && moment.utc(inputs.dueFrom, moment.ISO_8601, true).toISOString();
+    const dueTo = inputs.dueTo && moment.utc(inputs.dueTo, moment.ISO_8601, true).toISOString();
+
     const cards = await Card.qm.getByEndlessListId(list.id, {
       before,
       search: inputs.search,
       userIds: filterUserIds,
       labelIds: filterLabelIds,
       excludedLabelIds: filterExcludedLabelIds,
+      dueFrom,
+      dueTo,
+      dueState: inputs.dueState,
+      hasDueDate: inputs.hasDueDate,
     });
 
     const cardIds = sails.helpers.utils.mapRecords(cards);
