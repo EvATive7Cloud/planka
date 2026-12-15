@@ -117,6 +117,18 @@
         opacity: 0;
       }
     }
+
+    // Touch screens have no hover, so keep the list actions button visible.
+    @media (hover: none), only screen and (width <= 768px) {
+      .headerButton:global(.ui.button) {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .headerIconHidable {
+        opacity: 0;
+      }
+    }
   }
 
   .headerEditable {
