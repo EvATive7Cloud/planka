@@ -21,6 +21,16 @@ export default class extends BaseModel {
       as: 'board',
       relatedName: 'labels',
     }),
+    projectId: fk({
+      to: 'Project',
+      as: 'project',
+      relatedName: 'labels',
+    }),
+    groupId: fk({
+      to: 'LabelGroup',
+      as: 'group',
+      relatedName: 'labels',
+    }),
   };
 
   static reducer({ type, payload }, Label) {
@@ -49,6 +59,12 @@ export default class extends BaseModel {
 
         break;
       case ActionTypes.BOARD_FETCH__SUCCESS:
+        payload.labels.forEach((label) => {
+          Label.upsert(label);
+        });
+
+        break;
+      case ActionTypes.LABELS_FETCH__SUCCESS:
         payload.labels.forEach((label) => {
           Label.upsert(label);
         });
@@ -96,25 +112,43 @@ export default class extends BaseModel {
   }
 
   deleteRelated() {
-    this.board.cards.toModelArray().forEach((cardModel) => {
+    const boardModels = [];
+
+    if (this.boardId) {
+      const boardModel = this.board;
+
+      if (boardModel) {
+        boardModels.push(boardModel);
+      }
+    } else {
+      const projectModel = this.project;
+
+      if (projectModel) {
+        boardModels.push(...projectModel.boards.toModelArray());
+      }
+    }
+
+    boardModels.forEach((boardModel) => {
+      boardModel.cards.toModelArray().forEach((cardModel) => {
+        try {
+          cardModel.labels.remove(this.id);
+        } catch {
+          /* empty */
+        }
+      });
+
       try {
-        cardModel.labels.remove(this.id);
+        boardModel.filterLabels.remove(this.id);
+      } catch {
+        /* empty */
+      }
+
+      try {
+        boardModel.filterExcludedLabels.remove(this.id);
       } catch {
         /* empty */
       }
     });
-
-    try {
-      this.board.filterLabels.remove(this.id);
-    } catch {
-      /* empty */
-    }
-
-    try {
-      this.board.filterExcludedLabels.remove(this.id);
-    } catch {
-      /* empty */
-    }
   }
 
   deleteWithRelated() {

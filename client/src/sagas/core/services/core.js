@@ -34,6 +34,7 @@ export function* initializeCore() {
     boards,
     boardMemberships,
     labels,
+    labelGroups,
     lists,
     cards,
     cardMemberships,
@@ -77,6 +78,7 @@ export function* initializeCore() {
       customFieldValues,
       notifications,
       notificationServices,
+      labelGroups,
     ),
   );
 }

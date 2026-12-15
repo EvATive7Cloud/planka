@@ -21,6 +21,7 @@ export function* fetchBoardByCurrentPath() {
   let projects;
   let boardMemberships;
   let labels;
+  let labelGroups;
   let lists;
   let cards;
   let cardMemberships1;
@@ -69,6 +70,7 @@ export function* fetchBoardByCurrentPath() {
           projects,
           boardMemberships,
           labels,
+          labelGroups,
           lists,
           cards,
           users: users2,
@@ -90,6 +92,7 @@ export function* fetchBoardByCurrentPath() {
     card,
     boardMemberships,
     labels,
+    labelGroups,
     lists,
     cards,
     project: projects[0],

@@ -44,6 +44,67 @@ export function* createLabelInCurrentBoard(data) {
   yield call(createLabel, boardId, data);
 }
 
+export function* createLabelInProject(projectId, data) {
+  const localId = yield call(createLocalId);
+
+  const nextData = {
+    ...data,
+    position: yield select(selectors.selectNextProjectLabelPosition, projectId),
+  };
+
+  yield put(
+    actions.createLabel({
+      ...nextData,
+      projectId,
+      id: localId,
+    }),
+  );
+
+  let label;
+  try {
+    ({ item: label } = yield call(request, api.createLabelInProject, projectId, nextData));
+  } catch (error) {
+    yield put(actions.createLabel.failure(localId, error));
+    return;
+  }
+
+  yield put(actions.createLabel.success(localId, label));
+}
+
+export function* createLabelInCurrentProject(data) {
+  const { projectId } = yield select(selectors.selectPath);
+
+  yield call(createLabelInProject, projectId, data);
+}
+
+export function* fetchLabelsInCurrentProject() {
+  const { projectId } = yield select(selectors.selectPath);
+
+  let labels;
+  let labelGroups;
+  try {
+    ({
+      items: labels,
+      included: { labelGroups },
+    } = yield call(request, api.getLabelsInProject, projectId));
+  } catch {
+    return;
+  }
+
+  yield put(actions.fetchLabels.success(labels, labelGroups));
+}
+
+export function* promoteLabel(id) {
+  let label;
+  try {
+    ({ item: label } = yield call(request, api.promoteLabel, id));
+  } catch {
+    return;
+  }
+
+  yield put(actions.handleLabelUpdate(label));
+}
+
 export function* createLabelFromCard(cardId, data) {
   const localId = yield call(createLocalId);
   const { boardId } = yield select(selectors.selectCardById, cardId);
@@ -135,16 +196,22 @@ export function* addLabelToCard(id, cardId) {
   yield put(actions.addLabelToCard(id, cardId));
 
   let cardLabel;
+  let removedCardLabels;
   try {
-    ({ item: cardLabel } = yield call(request, api.createCardLabel, cardId, {
-      labelId: id,
-    }));
+    ({ item: cardLabel, included: { removedCardLabels } = {} } = yield call(
+      request,
+      api.createCardLabel,
+      cardId,
+      {
+        labelId: id,
+      },
+    ));
   } catch (error) {
     yield put(actions.addLabelToCard.failure(id, cardId, error));
     return;
   }
 
-  yield put(actions.addLabelToCard.success(cardLabel));
+  yield put(actions.addLabelToCard.success(cardLabel, removedCardLabels));
 }
 
 export function* addLabelToCurrentCard(id) {
@@ -220,6 +287,10 @@ export function* updateLabelFilterInCurrentBoard(id, mode) {
 export default {
   createLabel,
   createLabelInCurrentBoard,
+  createLabelInProject,
+  createLabelInCurrentProject,
+  fetchLabelsInCurrentProject,
+  promoteLabel,
   createLabelFromCard,
   handleLabelCreate,
   updateLabel,

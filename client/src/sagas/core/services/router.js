@@ -78,6 +78,7 @@ export function* handleLocationChange() {
   let projects;
   let boardMemberships;
   let labels;
+  let labelGroups;
   let lists;
   let cards;
   let cardMemberships1;
@@ -126,6 +127,7 @@ export function* handleLocationChange() {
                 projects,
                 boardMemberships,
                 labels,
+                labelGroups,
                 lists,
                 cards,
                 users: users1,
@@ -187,6 +189,7 @@ export function* handleLocationChange() {
                     projects,
                     boardMemberships,
                     labels,
+                    labelGroups,
                     lists,
                     cards,
                     users: users2,
@@ -251,6 +254,7 @@ export function* handleLocationChange() {
       mergeRecords(customFields1, customFields2),
       mergeRecords(customFieldValues1, customFieldValues2),
       notificationsToDelete,
+      labelGroups,
     ),
   );
 }

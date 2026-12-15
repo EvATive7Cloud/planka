@@ -153,6 +153,18 @@ const createSocketEventsChannel = () =>
       emit(entryActions.handleLabelDelete(item));
     };
 
+    const handleLabelGroupCreate = ({ item }) => {
+      emit(entryActions.handleLabelGroupCreate(item));
+    };
+
+    const handleLabelGroupUpdate = ({ item }) => {
+      emit(entryActions.handleLabelGroupUpdate(item));
+    };
+
+    const handleLabelGroupDelete = ({ item }) => {
+      emit(entryActions.handleLabelGroupDelete(item));
+    };
+
     const handleCardsUpdate = api.makeHandleCardsUpdate(
       ({ items, included: { activities } = {} }) => {
         emit(entryActions.handleCardsUpdate(items, activities));
@@ -342,6 +354,10 @@ const createSocketEventsChannel = () =>
     socket.on('labelUpdate', handleLabelUpdate);
     socket.on('labelDelete', handleLabelDelete);
 
+    socket.on('labelGroupCreate', handleLabelGroupCreate);
+    socket.on('labelGroupUpdate', handleLabelGroupUpdate);
+    socket.on('labelGroupDelete', handleLabelGroupDelete);
+
     socket.on('cardsUpdate', handleCardsUpdate);
     socket.on('cardCreate', handleCardCreate);
     socket.on('cardUpdate', handleCardUpdate);
@@ -438,6 +454,10 @@ const createSocketEventsChannel = () =>
       socket.off('labelCreate', handleLabelCreate);
       socket.off('labelUpdate', handleLabelUpdate);
       socket.off('labelDelete', handleLabelDelete);
+
+      socket.off('labelGroupCreate', handleLabelGroupCreate);
+      socket.off('labelGroupUpdate', handleLabelGroupUpdate);
+      socket.off('labelGroupDelete', handleLabelGroupDelete);
 
       socket.off('cardsUpdate', handleCardsUpdate);
       socket.off('cardCreate', handleCardCreate);

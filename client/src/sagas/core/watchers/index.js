@@ -18,6 +18,7 @@ import baseCustomFieldGroups from './base-custom-field-groups';
 import boards from './boards';
 import boardMemberships from './board-memberships';
 import labels from './labels';
+import labelGroups from './label-groups';
 import lists from './lists';
 import cards from './cards';
 import taskLists from './task-lists';
@@ -47,6 +48,7 @@ export default [
   boards,
   boardMemberships,
   labels,
+  labelGroups,
   lists,
   cards,
   taskLists,

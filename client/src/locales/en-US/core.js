@@ -1,5 +1,6 @@
 import markdownEditor from './markdown-editor.json';
 import appearance from './appearance';
+import labels from './labels';
 import cardActivity from './card-activity';
 
 export default {
@@ -19,6 +20,7 @@ export default {
     common: {
       ...cardActivity,
       ...appearance,
+      ...labels,
       aboutApp_title: 'About the App',
       aboutPlanka_title: 'About PLANKA',
       accessToken: 'Access token',

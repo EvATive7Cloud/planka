@@ -34,6 +34,7 @@ export function* handleSocketReconnect() {
   let boards;
   let boardMemberships;
   let labels;
+  let labelGroups;
   let lists;
   let cards;
   let cardMemberships;
@@ -62,6 +63,7 @@ export function* handleSocketReconnect() {
       boards,
       boardMemberships,
       labels,
+      labelGroups,
       lists,
       cards,
       cardMemberships,
@@ -106,6 +108,7 @@ export function* handleSocketReconnect() {
       customFieldValues,
       notifications,
       notificationServices,
+      labelGroups,
     ),
   );
 

@@ -207,6 +207,16 @@ export const selectCurrentUserMembershipForCurrentBoard = createSelector(
   },
 );
 
+const sortLabelRecords = (records) =>
+  records.sort(
+    (first, second) =>
+      first.position - second.position ||
+      first.id.length - second.id.length ||
+      first.id.localeCompare(second.id),
+  );
+
+// Labels that can be used on a board: its own labels plus the labels defined
+// for the project the board belongs to.
 export const selectLabelsForCurrentBoard = createSelector(
   orm,
   (state) => selectPath(state).boardId,
@@ -221,7 +231,77 @@ export const selectLabelsForCurrentBoard = createSelector(
       return boardModel;
     }
 
-    return boardModel.getLabelsQuerySet().toRefArray();
+    const projectModel = boardModel.project;
+
+    return sortLabelRecords([
+      ...boardModel.getLabelsQuerySet().toRefArray(),
+      ...(projectModel ? projectModel.getLabelsQuerySet().toRefArray() : []),
+    ]);
+  },
+);
+
+export const selectLabelGroupsForCurrentBoard = createSelector(
+  orm,
+  (state) => selectPath(state).boardId,
+  ({ Board }, id) => {
+    if (!id) {
+      return id;
+    }
+
+    const boardModel = Board.withId(id);
+
+    if (!boardModel) {
+      return boardModel;
+    }
+
+    const projectModel = boardModel.project;
+
+    return sortLabelRecords([
+      ...boardModel.getLabelGroupsQuerySet().toRefArray(),
+      ...(projectModel ? projectModel.getLabelGroupsQuerySet().toRefArray() : []),
+    ]);
+  },
+);
+
+export const selectLabelGroupsByBoardId = createSelector(
+  orm,
+  (_, id) => id,
+  ({ Board }, id) => {
+    const boardModel = Board.withId(id);
+
+    if (!boardModel) {
+      return [];
+    }
+
+    return boardModel.getLabelGroupsQuerySet().toRefArray();
+  },
+);
+
+export const selectLabelsByProjectId = createSelector(
+  orm,
+  (_, id) => id,
+  ({ Project }, id) => {
+    const projectModel = Project.withId(id);
+
+    if (!projectModel) {
+      return [];
+    }
+
+    return projectModel.getLabelsQuerySet().toRefArray();
+  },
+);
+
+export const selectLabelGroupsByProjectId = createSelector(
+  orm,
+  (_, id) => id,
+  ({ Project }, id) => {
+    const projectModel = Project.withId(id);
+
+    if (!projectModel) {
+      return [];
+    }
+
+    return projectModel.getLabelGroupsQuerySet().toRefArray();
   },
 );
 
@@ -519,6 +599,10 @@ export default {
   selectMemberUserIdsForCurrentBoard,
   selectCurrentUserMembershipForCurrentBoard,
   selectLabelsForCurrentBoard,
+  selectLabelGroupsForCurrentBoard,
+  selectLabelGroupsByBoardId,
+  selectLabelsByProjectId,
+  selectLabelGroupsByProjectId,
   selectArchiveListIdForCurrentBoard,
   selectTrashListIdForCurrentBoard,
   selectKanbanListIdsForCurrentBoard,
